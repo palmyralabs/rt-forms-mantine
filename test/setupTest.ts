@@ -27,3 +27,15 @@ Object.defineProperty(window, 'matchMedia', {
       dispatchEvent: vi.fn(),
     })),
   })
+
+if (!(document as any).fonts) {
+    Object.defineProperty(document, 'fonts', {
+        writable: true,
+        configurable: true,
+        value: {
+            addEventListener: vi.fn(),
+            removeEventListener: vi.fn(),
+            ready: Promise.resolve(),
+        },
+    });
+}
