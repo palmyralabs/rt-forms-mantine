@@ -12,9 +12,7 @@ import { useGridFilter } from "./base/useGridFilter";
 import { IGridInlineEditProps } from "./base/useGridInlineEdit";
 import { IGridExpansionProps } from "./base/useGridExpansion";
 
-type GridXProps<ControlPropsType> =
-    GridXOptions<ControlPropsType>
-    & { ref?: RefObject<IPageQueryable> }
+type GridXExtraProps =
     & { onFetchFailure?: (error: any) => void }
     & { filter?: any }
     & {
@@ -40,6 +38,7 @@ type GridXProps<ControlPropsType> =
         loader?: ReactNode,
         loadingText?: string,
         paginationOptions?: {
+            variant?: 'default' | 'secondary',
             compact?: boolean,
             responsive?: boolean,
             compactWidth?: number,
@@ -71,6 +70,11 @@ type GridXProps<ControlPropsType> =
     }
     & IGridInlineEditProps
     & IGridExpansionProps;
+
+type GridXProps<ControlPropsType> =
+    GridXOptions<ControlPropsType>
+    & { ref?: RefObject<IPageQueryable> }
+    & GridXExtraProps;
 
 function GridX<ControlPropsType>(props: GridXProps<ControlPropsType>) {
     const internalRef = useRef<IPageQueryable>(null);
@@ -145,4 +149,4 @@ function GridX<ControlPropsType>(props: GridXProps<ControlPropsType>) {
 }
 
 export { GridX };
-export type { GridXProps };
+export type { GridXProps, GridXExtraProps };

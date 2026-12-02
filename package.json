@@ -2,6 +2,7 @@
   "name": "@palmyralabs/rt-forms-mantine",
   "private": false,
   "version": "0.3.0",
+  "prepare": "vite build",
   "description": "Mantine UI bindings for Palmyra rt-forms: form fields, grid and menu components",
   "license": "MIT",
   "repository": {

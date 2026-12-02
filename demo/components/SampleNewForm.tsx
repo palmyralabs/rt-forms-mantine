@@ -142,13 +142,14 @@ const SampleNewForm = () => {
                         <MantineServerLookup attribute="userLookup" label="User (ServerLookup)"
                             lookupOptions={{ labelAttribute: 'email', idAttribute: 'id' }}
                             queryOptions={{ endPoint: lookupEndPoint as any, labelAttribute: 'email', idAttribute: 'id' }}
+                            transformResult={(res: any) => { return res ?? res?.result ?? res?.data ?? res?.records ?? []; }}
                             getOptionLabel={(d) => `${d.displayName} - ${d.email}`}
                             renderOption={(d) => (
                                 <Text component="span" size="sm">
                                     <Text component="span" fw={600}>{d.displayName}</Text>{' '}
                                     <Text component="span" c="grape" size="xs">{d.email}</Text>
                                 </Text>
-                            )} />
+                            )}/>
 
                         {/* <SmartLookup attribute="smartUser" label="User (SmartLookup — add new)"
                             endPoint={lookupEndPoint} idAttribute="id" labelAttribute="email"
@@ -168,14 +169,19 @@ const SampleNewForm = () => {
                         <SmartLookup attribute="smartUser" label="User (SmartLookup — add new)"
                             endPoint={lookupEndPoint} idAttribute="id" labelAttribute="userType"
                             queryAttribute="userType" searchable clearable fetchLimit={15}
-                            multiple display="popover"
-                            // allowAdd={false}
-                            getOptionLabel={(d) => `${d.userType} - ${d.id}`}
+                            transformResult={(res: any) => res?.result ?? res?.data ?? res?.records ?? []}
+                            display="popover"
+                            // allowAdd={false} 
+                            getOptionLabel={(d) => `${d.userType.userType} - ${d.id}`}
                             addTitle={(t) => `Create "${t}"`}
                             getCreatedRecord={(res, data) => ({ id: (res?.id ?? res?.result?.id ?? ('new-' + Date.now())), ...data })}
                             renderAddForm={({ data, setData }) => (
                                 <AddUserForm1 data={data} setData={setData} />
                             )}
+                            onSave={(data, searchText) => {
+                                console.log('onSave', data, searchText);
+                                return Promise.resolve({ id: 'new-' + Date.now(), ...data });
+                            }}
                             createLabel="Save user" cancelLabel="Discard"
                             onSaveSuccess={(rec) => console.log('save success', rec)}
                             onSaveFailure={(e) => console.log('save failure', e?.message)}

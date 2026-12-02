@@ -80,7 +80,7 @@ const urlParamsStore: GridStateStore = {
 
 const noopStore: GridStateStore = { read: () => ({}), write: () => { } };
 
-let globalMode: GridPersistenceMode = 'sessionStorage';
+let globalMode: GridPersistenceMode = 'none';
 
 
 export const configureGridPersistence = (cfg: { mode?: GridPersistenceMode }) => {

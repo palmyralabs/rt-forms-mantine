@@ -7,6 +7,7 @@ import { FiChevronLeft, FiChevronRight } from "react-icons/fi";
 import './SelectablePagination.css';
 
 interface IPaginationOptions {
+    variant?: 'default' | 'secondary';
     compact?: boolean;
     responsive?: boolean;
     compactWidth?: number;
@@ -42,6 +43,7 @@ function SelectablePagination(o: DataGridPluginOptions & { ref?: RefObject<{ ref
     if (!pageQuery) return null;
 
     const opts: IPaginationOptions = (o as any).paginationOptions || {};
+    const isSecondary = (opts.variant || 'default') === 'secondary';
     const responsive = opts.responsive !== false;
     const compactWidth = opts.compactWidth || 640;
     const pageSizePosition = opts.pageSizePosition || 'right';
@@ -60,7 +62,9 @@ function SelectablePagination(o: DataGridPluginOptions & { ref?: RefObject<{ ref
     const minPage = o.ignoreSinglePage ? 1 : 0;
     if (isNaN(totalPages) || totalPages <= minPage) return null;
 
-    const compact = !!opts.compact || (responsive && width > 0 && width < compactWidth);
+    const compact = !!opts.compact || (isSecondary && responsive && width > 0 && width < compactWidth);
+    const paginationRadius = (opts.radius as any) ?? (isSecondary ? 'xl' : 'sm');
+    const paginationWithEdges = opts.withEdges ?? isSecondary;
 
     const goto = (page1Based: number) => {
         const target = page1Based - 1;
@@ -141,9 +145,9 @@ function SelectablePagination(o: DataGridPluginOptions & { ref?: RefObject<{ ref
                             onChange={goto}
                             disabled={loading}
                             size={(opts.size as any) || 'sm'}
-                            radius={(opts.radius as any) || 'xl'}
+                            radius={paginationRadius}
                             withControls={opts.withControls !== false}
-                            withEdges={opts.withEdges !== false}
+                            withEdges={paginationWithEdges}
                             siblings={opts.siblings ?? 1}
                             boundaries={opts.boundaries ?? 1} />
                     )}

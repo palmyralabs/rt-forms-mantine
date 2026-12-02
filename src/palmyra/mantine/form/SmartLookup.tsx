@@ -1,4 +1,4 @@
-import { Button, ComboboxItem, Group, Modal, MultiSelect, Paper, Popover, Select, SelectProps, Text } from '@mantine/core';
+import { Button, CloseButton, ComboboxItem, Group, Modal, MultiSelect, Paper, Popover, Select, SelectProps, Text } from '@mantine/core';
 import { FieldDecorator, getFieldHandler, IFormFieldError, ISelectField, StoreFactoryContext, useFieldManager } from '@palmyralabs/rt-forms';
 import { delayGenerator } from '@palmyralabs/ts-utils';
 import { ReactNode, Ref, useContext, useEffect, useImperativeHandle, useMemo, useRef, useState } from 'react';
@@ -18,6 +18,7 @@ interface IAddFormParams {
 }
 
 interface ISmartLookupProps {
+    transformResult?: (response: any) => any[];
     renderAddForm?: (params: IAddFormParams) => ReactNode;
     allowAdd?: boolean | ((searchText: string) => boolean);
     multiple?: boolean;
@@ -26,6 +27,7 @@ interface ISmartLookupProps {
     addTitle?: string | ((searchText: string) => string);
     createEndPoint?: string;
     getCreatePayload?: (data: any, searchText: string) => any;
+    onSave?: (data: any, searchText: string) => Promise<any>;
     getCreatedRecord?: (response: any, data: any) => any;
     createLabel?: string;
     cancelLabel?: string;
@@ -105,7 +107,9 @@ function SmartLookup(props: ILookupSelectDefinition & ISmartLookupProps & Omit<S
 
             store.query(req)
                 .then((res: any) => {
-                    const rows: any[] = Array.isArray(res) ? res : (res?.result || res?.data || res?.items || []);
+                    const rows: any[] = props.transformResult
+                        ? (props.transformResult(res) || [])
+                        : (Array.isArray(res) ? res : (res?.result || res?.data || res?.items || []));
                     const opts = rows.map(toOption);
                     offsetRef.current = offset + rows.length;
                     hasMoreRef.current = rows.length === pageSize;
@@ -136,7 +140,9 @@ function SmartLookup(props: ILookupSelectDefinition & ISmartLookupProps & Omit<S
             missing.forEach((id) => {
                 store.query({ filter: { [idAttribute]: id }, limit: 1 })
                     .then((res: any) => {
-                        const rows: any[] = Array.isArray(res) ? res : (res?.result || res?.data || res?.items || []);
+                        const rows: any[] = props.transformResult
+                            ? (props.transformResult(res) || [])
+                            : (Array.isArray(res) ? res : (res?.result || res?.data || res?.items || []));
                         if (rows.length > 0) {
                             const opt = toOption(rows[0]);
                             setOptions((prev) => dedupe([opt, ...prev]));
@@ -229,13 +235,21 @@ function SmartLookup(props: ILookupSelectDefinition & ISmartLookupProps & Omit<S
     };
 
     const onCreate = () => {
-        const createEndPoint = props.createEndPoint || props.endPoint;
-        if (!createEndPoint || !storeFactory?.getFormStore) return;
         const payload = props.getCreatePayload ? props.getCreatePayload(formData, searchText) : formData;
+        const createEndPoint = props.createEndPoint || props.endPoint;
+
+        let savePromise: Promise<any> | null = null;
+        if (props.onSave) {
+            savePromise = Promise.resolve(props.onSave(payload, searchText));
+        } else if (createEndPoint && storeFactory?.getFormStore) {
+            const store: any = storeFactory.getFormStore({}, createEndPoint, idAttribute);
+            savePromise = Promise.resolve(store.post(payload));
+        }
+        if (!savePromise) return;
+
         setCreating(true);
         try {
-            const store: any = storeFactory.getFormStore({}, createEndPoint, idAttribute);
-            Promise.resolve(store.post(payload))
+            savePromise
                 .then((res: any) => {
                     let record: any;
                     if (props.getCreatedRecord) {
@@ -299,6 +313,13 @@ function SmartLookup(props: ILookupSelectDefinition & ISmartLookupProps & Omit<S
         ? <MultiSelect {...commonProps} value={selectedValues} onChange={onMultiChange} />
         : <Select {...commonProps} value={singleValue} onChange={onSingleChange as any} />;
 
+    const formHeader = (
+        <Group justify="space-between" align="center" wrap="nowrap" mb="xs">
+            <Text size="sm" fw={600}>{title}</Text>
+            <CloseButton size="sm" aria-label="Close" onClick={closeAdd} />
+        </Group>
+    );
+
     const formInner = (
         <>
             {props.renderAddForm && props.renderAddForm({ searchText, data: formData, setData: setFormData })}
@@ -318,7 +339,7 @@ function SmartLookup(props: ILookupSelectDefinition & ISmartLookupProps & Omit<S
                     withinPortal shadow="md" trapFocus>
                     <Popover.Target><div>{selectEl}</div></Popover.Target>
                     <Popover.Dropdown>
-                        <Text size="sm" fw={600} mb="xs">{title}</Text>
+                        {formHeader}
                         {formInner}
                     </Popover.Dropdown>
                 </Popover>
@@ -326,7 +347,7 @@ function SmartLookup(props: ILookupSelectDefinition & ISmartLookupProps & Omit<S
 
             {display === 'inline' && addEnabled && addOpen && (
                 <Paper withBorder radius="sm" p="sm" mt={6} shadow="xs" className="py-smartlookup-addform">
-                    <Text size="sm" fw={600} mb="xs">{title}</Text>
+                    {formHeader}
                     {formInner}
                 </Paper>
             )}

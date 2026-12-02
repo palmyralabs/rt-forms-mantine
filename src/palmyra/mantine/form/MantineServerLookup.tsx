@@ -36,7 +36,10 @@ function MantineServerLookup(props: IServerLookupDefinition & Omit<AutocompleteP
             if (!store?.query) return;
             store.query({ filter: { [idAttr]: value } })
                 .then((res: any) => {
-                    const rec = res?.result?.[0];
+                    const rows: any[] = (props as any).transformResult
+                        ? ((props as any).transformResult(res) || [])
+                        : (res?.result || []);
+                    const rec = rows?.[0];
                     if (rec && typeof rec === 'object') setValue(rec);
                 })
                 .catch(() => { });

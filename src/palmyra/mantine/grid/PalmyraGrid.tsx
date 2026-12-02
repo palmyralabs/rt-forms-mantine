@@ -1,13 +1,12 @@
 import { IPageQueryable, IPalmyraGrid, PalmyraGridOptions } from "@palmyralabs/rt-forms";
 import { topic } from "@palmyralabs/ts-utils";
 import { RefObject, useEffect, useRef } from "react";
-import { GridX } from "./GridX";
+import { GridX, GridXExtraProps } from "./GridX";
 
 type PalmyraGridProps<ControlPropsType> =
     PalmyraGridOptions<ControlPropsType>
     & { ref?: RefObject<IPalmyraGrid> }
-    & { onFetchFailure?: (error: any) => void }
-    & { filter?: any };
+    & GridXExtraProps;
 
 function PalmyraGrid<ControlPropsType>(props: PalmyraGridProps<ControlPropsType>) {
 
