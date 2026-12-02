@@ -8,6 +8,7 @@ interface IAddFormParams {
     setData: (next: Record<string, any>) => void;
 }
 interface ISmartLookupProps {
+    transformResult?: (response: any) => any[];
     renderAddForm?: (params: IAddFormParams) => ReactNode;
     allowAdd?: boolean | ((searchText: string) => boolean);
     multiple?: boolean;
@@ -16,6 +17,7 @@ interface ISmartLookupProps {
     addTitle?: string | ((searchText: string) => string);
     createEndPoint?: string;
     getCreatePayload?: (data: any, searchText: string) => any;
+    onSave?: (data: any, searchText: string) => Promise<any>;
     getCreatedRecord?: (response: any, data: any) => any;
     createLabel?: string;
     cancelLabel?: string;

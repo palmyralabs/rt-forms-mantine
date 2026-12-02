@@ -2,9 +2,7 @@ import { GridXOptions, IPageQueryable } from '@palmyralabs/rt-forms';
 import { JSX, ReactNode, RefObject } from 'react';
 import { IGridInlineEditProps } from './base/useGridInlineEdit';
 import { IGridExpansionProps } from './base/useGridExpansion';
-type GridXProps<ControlPropsType> = GridXOptions<ControlPropsType> & {
-    ref?: RefObject<IPageQueryable>;
-} & {
+type GridXExtraProps = {
     onFetchFailure?: (error: any) => void;
 } & {
     filter?: any;
@@ -34,6 +32,7 @@ type GridXProps<ControlPropsType> = GridXOptions<ControlPropsType> & {
     loader?: ReactNode;
     loadingText?: string;
     paginationOptions?: {
+        variant?: 'default' | 'secondary';
         compact?: boolean;
         responsive?: boolean;
         compactWidth?: number;
@@ -72,6 +71,9 @@ type GridXProps<ControlPropsType> = GridXOptions<ControlPropsType> & {
     stickyHeader?: boolean;
     maxHeight?: number | string;
 } & IGridInlineEditProps & IGridExpansionProps;
+type GridXProps<ControlPropsType> = GridXOptions<ControlPropsType> & {
+    ref?: RefObject<IPageQueryable>;
+} & GridXExtraProps;
 declare function GridX<ControlPropsType>(props: GridXProps<ControlPropsType>): JSX.Element;
 export { GridX };
-export type { GridXProps };
+export type { GridXProps, GridXExtraProps };

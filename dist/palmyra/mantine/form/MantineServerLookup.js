@@ -17,7 +17,7 @@ function _(_) {
 				let e = _.lookupOptions?.idAttribute || "id", t = z?.getLookupStore?.({}, _.queryOptions.endPoint, e);
 				if (!t?.query) return;
 				t.query({ filter: { [e]: L } }).then((e) => {
-					let t = e?.result?.[0];
+					let t = (_.transformResult ? _.transformResult(e) || [] : e?.result || [])?.[0];
 					t && typeof t == "object" && C(t);
 				}).catch(() => {});
 			} catch (e) {

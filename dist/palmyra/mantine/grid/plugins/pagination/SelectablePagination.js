@@ -10,22 +10,22 @@ function h(h) {
 	if (l(h.ref, () => ({ refresh() {
 		g(() => y((e) => e + 1));
 	} }), [h.ref]), !v) return null;
-	let C = h.paginationOptions || {}, w = C.responsive !== !1, T = C.compactWidth || 640, E = C.pageSizePosition || "right", D = !!C.keyboardNavigation, O = C.align || "apart", k = Array.isArray(h.pageSize) ? h.pageSize : h.pageSize ? [h.pageSize] : [20], A = v.getTotalRecords?.() || 0, j = v.getQueryLimit?.()?.limit || k[0] || 20, M = v.getPageNo?.() || 0, N = Math.ceil(A / j) || 0, P = A ? M * j + 1 : 0, F = Math.min((M + 1) * j, A), I = C.disableOnLoading !== !1 && !!v.isLoading, L = +!!h.ignoreSinglePage;
-	if (isNaN(N) || N <= L) return null;
-	let R = !!C.compact || w && S > 0 && S < T, z = (e) => {
+	let C = h.paginationOptions || {}, w = (C.variant || "default") === "secondary", T = C.responsive !== !1, E = C.compactWidth || 640, D = C.pageSizePosition || "right", O = !!C.keyboardNavigation, k = C.align || "apart", A = Array.isArray(h.pageSize) ? h.pageSize : h.pageSize ? [h.pageSize] : [20], j = v.getTotalRecords?.() || 0, M = v.getQueryLimit?.()?.limit || A[0] || 20, N = v.getPageNo?.() || 0, P = Math.ceil(j / M) || 0, F = j ? N * M + 1 : 0, I = Math.min((N + 1) * M, j), L = C.disableOnLoading !== !1 && !!v.isLoading, R = +!!h.ignoreSinglePage;
+	if (isNaN(P) || P <= R) return null;
+	let z = !!C.compact || w && T && S > 0 && S < E, B = C.radius ?? (w ? "xl" : "sm"), V = C.withEdges ?? w, H = (e) => {
 		let t = e - 1;
-		e < 1 || e > N || t !== (v.getPageNo?.() || 0) && v.gotoPage(t);
-	}, B = (e) => {
+		e < 1 || e > P || t !== (v.getPageNo?.() || 0) && v.gotoPage(t);
+	}, U = (e) => {
 		if (!e) return;
 		let t = parseInt(e, 10);
-		t !== (v.getQueryLimit?.()?.limit || j) && v.setPageSize(t);
-	}, V = (e) => {
+		t !== (v.getQueryLimit?.()?.limit || M) && v.setPageSize(t);
+	}, W = (e) => {
 		x(e);
 		let t = Number(e);
-		t >= 1 && t <= N && _(() => z(t));
-	}, H = D ? (e) => {
-		e.key === "ArrowLeft" || e.key === "PageUp" ? (e.preventDefault(), z(M)) : e.key === "ArrowRight" || e.key === "PageDown" ? (e.preventDefault(), z(M + 2)) : e.key === "Home" ? (e.preventDefault(), z(1)) : e.key === "End" && (e.preventDefault(), z(N));
-	} : void 0, U = C.showPageSize !== !1 && k.length > 1, W = C.showRange !== !1, G = O === "apart" ? "space-between" : O === "center" ? "center" : O === "right" ? "flex-end" : "flex-start", K = "py-pagination-controls" + (O === "apart" ? "" : " py-pagination-controls-inline"), q = U ? /* @__PURE__ */ f(r, {
+		t >= 1 && t <= P && _(() => H(t));
+	}, G = O ? (e) => {
+		e.key === "ArrowLeft" || e.key === "PageUp" ? (e.preventDefault(), H(N)) : e.key === "ArrowRight" || e.key === "PageDown" ? (e.preventDefault(), H(N + 2)) : e.key === "Home" ? (e.preventDefault(), H(1)) : e.key === "End" && (e.preventDefault(), H(P));
+	} : void 0, K = C.showPageSize !== !1 && A.length > 1, q = C.showRange !== !1, J = k === "apart" ? "space-between" : k === "center" ? "center" : k === "right" ? "flex-end" : "flex-start", Y = "py-pagination-controls" + (k === "apart" ? "" : " py-pagination-controls-inline"), X = K ? /* @__PURE__ */ f(r, {
 		gap: 6,
 		wrap: "nowrap",
 		children: [/* @__PURE__ */ d(s, {
@@ -35,13 +35,13 @@ function h(h) {
 		}), /* @__PURE__ */ d(o, {
 			size: "xs",
 			className: "py-pagination-size",
-			value: String(j),
-			onChange: B,
-			disabled: I,
+			value: String(M),
+			onChange: U,
+			disabled: L,
 			checkIconPosition: "right",
 			allowDeselect: !1,
 			comboboxProps: { withinPortal: !0 },
-			data: k.map((e) => ({
+			data: A.map((e) => ({
 				value: String(e),
 				label: String(e)
 			}))
@@ -50,47 +50,47 @@ function h(h) {
 	return /* @__PURE__ */ d("div", {
 		className: "py-pagination-wrapper",
 		children: /* @__PURE__ */ f(r, {
-			justify: G,
+			justify: J,
 			align: "center",
 			wrap: "wrap",
 			gap: "sm",
 			w: "100%",
-			tabIndex: D ? 0 : void 0,
-			onKeyDown: H,
+			tabIndex: O ? 0 : void 0,
+			onKeyDown: G,
 			className: "py-pagination",
 			children: [/* @__PURE__ */ f(r, {
 				gap: "md",
 				wrap: "nowrap",
-				children: [!R && E === "left" && q, !R && W && /* @__PURE__ */ f(s, {
+				children: [!z && D === "left" && X, !z && q && /* @__PURE__ */ f(s, {
 					size: "sm",
 					c: "dimmed",
 					className: "py-pagination-info",
 					children: [
 						"Showing ",
 						/* @__PURE__ */ f("b", { children: [
-							P,
+							F,
 							" – ",
-							F
+							I
 						] }),
 						" of ",
-						/* @__PURE__ */ d("b", { children: A })
+						/* @__PURE__ */ d("b", { children: j })
 					]
 				})]
 			}), /* @__PURE__ */ f(r, {
 				gap: "md",
 				wrap: "nowrap",
-				className: K,
+				className: Y,
 				children: [
-					!R && E === "right" && q,
-					R ? /* @__PURE__ */ f(r, {
+					!z && D === "right" && X,
+					z ? /* @__PURE__ */ f(r, {
 						gap: 6,
 						wrap: "nowrap",
 						children: [
 							/* @__PURE__ */ d(n, {
 								variant: "default",
 								size: "md",
-								disabled: I || M <= 0,
-								onClick: () => z(M),
+								disabled: L || N <= 0,
+								onClick: () => H(N),
 								"aria-label": "Previous page",
 								children: /* @__PURE__ */ d(e, { size: 16 })
 							}),
@@ -99,33 +99,33 @@ function h(h) {
 								fw: 500,
 								children: [
 									"Page ",
-									M + 1,
+									N + 1,
 									" / ",
-									N
+									P
 								]
 							}),
 							/* @__PURE__ */ d(n, {
 								variant: "default",
 								size: "md",
-								disabled: I || M + 1 >= N,
-								onClick: () => z(M + 2),
+								disabled: L || N + 1 >= P,
+								onClick: () => H(N + 2),
 								"aria-label": "Next page",
 								children: /* @__PURE__ */ d(t, { size: 16 })
 							})
 						]
 					}) : /* @__PURE__ */ d(a, {
-						total: N,
-						value: M + 1,
-						onChange: z,
-						disabled: I,
+						total: P,
+						value: N + 1,
+						onChange: H,
+						disabled: L,
 						size: C.size || "sm",
-						radius: C.radius || "xl",
+						radius: B,
 						withControls: C.withControls !== !1,
-						withEdges: C.withEdges !== !1,
+						withEdges: V,
 						siblings: C.siblings ?? 1,
 						boundaries: C.boundaries ?? 1
 					}),
-					!R && C.showGoTo && /* @__PURE__ */ f(r, {
+					!z && C.showGoTo && /* @__PURE__ */ f(r, {
 						gap: 6,
 						wrap: "nowrap",
 						children: [/* @__PURE__ */ d(s, {
@@ -136,10 +136,10 @@ function h(h) {
 							size: "xs",
 							className: "py-pagination-goto",
 							min: 1,
-							max: N,
+							max: P,
 							value: b,
-							onChange: V,
-							disabled: I,
+							onChange: W,
+							disabled: L,
 							hideControls: !0,
 							clampBehavior: "strict"
 						})]

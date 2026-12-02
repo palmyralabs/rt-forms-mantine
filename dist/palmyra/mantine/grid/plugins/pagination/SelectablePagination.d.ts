@@ -1,6 +1,7 @@
 import { DataGridPluginOptions } from '@palmyralabs/rt-forms';
 import { RefObject } from 'react';
 interface IPaginationOptions {
+    variant?: 'default' | 'secondary';
     compact?: boolean;
     responsive?: boolean;
     compactWidth?: number;

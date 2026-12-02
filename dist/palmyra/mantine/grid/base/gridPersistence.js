@@ -38,7 +38,7 @@ var e = "py-grid:", t = (e) => {
 }, o = {
 	read: () => ({}),
 	write: () => {}
-}, s = "sessionStorage", c = (e) => {
+}, s = "none", c = (e) => {
 	e && e.mode && (s = e.mode);
 }, l = () => s, u = (e) => {
 	switch (e || s) {
