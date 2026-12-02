@@ -1,107 +1,65 @@
-import { jsx as e, jsxs as C, Fragment as j } from "react/jsx-runtime";
-import { factory as A, useInputProps as O, CloseButton as R, Modal as T, Input as s, Popover as d } from "@mantine/core";
-const D = {}, q = A((P) => {
-  const {
-    inputProps: a,
-    wrapperProps: f,
-    placeholder: b,
-    classNames: i,
-    styles: v,
-    unstyled: o,
-    popoverProps: n,
-    modalProps: w,
-    dropdownType: p,
-    children: c,
-    formattedValue: I,
-    dropdownHandlers: u,
-    dropdownOpened: h,
-    onClick: k,
-    clearable: B,
-    onClear: m,
-    clearButtonProps: x,
-    rightSection: z,
-    shouldClear: F,
-    readOnly: r,
-    disabled: g,
-    value: l,
-    name: H,
-    form: M,
-    type: N,
-    ...S
-  } = O("PickerInputBase", D, P), V = z || (B && F && !r && !g ? /* @__PURE__ */ e(
-    R,
-    {
-      variant: "transparent",
-      onClick: m,
-      unstyled: o,
-      size: a.size || "sm",
-      ...x
-    }
-  ) : null), y = () => {
-    N === "range" && Array.isArray(l) && l[0] && !l[1] && m(), u.close();
-  };
-  return /* @__PURE__ */ C(j, { children: [
-    p === "modal" && !r && /* @__PURE__ */ e(
-      T,
-      {
-        opened: h,
-        onClose: y,
-        withCloseButton: !1,
-        size: "auto",
-        "data-dates-modal": !0,
-        unstyled: o,
-        ...w,
-        children: c
-      }
-    ),
-    /* @__PURE__ */ e(s.Wrapper, { ...f, children: /* @__PURE__ */ C(
-      d,
-      {
-        position: "bottom-start",
-        opened: h,
-        trapFocus: !0,
-        returnFocus: !0,
-        unstyled: o,
-        ...n,
-        disabled: n?.disabled || p === "modal" || r,
-        onChange: (t) => {
-          t || (n?.onClose?.(), y());
-        },
-        children: [
-          /* @__PURE__ */ e(d.Target, { children: /* @__PURE__ */ e(
-            s,
-            {
-              "data-dates-input": !0,
-              "data-read-only": r || void 0,
-              disabled: g,
-              component: "button",
-              type: "button",
-              multiline: !0,
-              onClick: (t) => {
-                k?.(t), u.toggle();
-              },
-              rightSection: V,
-              ...a,
-              classNames: { ...i },
-              ...S,
-              children: I || /* @__PURE__ */ e(
-                s.Placeholder,
-                {
-                  error: a.error,
-                  unstyled: o,
-                  className: i?.placeholder,
-                  style: v?.placeholder,
-                  children: b
-                }
-              )
-            }
-          ) }),
-          /* @__PURE__ */ e(d.Dropdown, { "data-dates-dropdown": !0, children: c })
-        ]
-      }
-    ) })
-  ] });
+import { CloseButton as e, Input as t, Modal as n, Popover as r, factory as i, useInputProps as a } from "@mantine/core";
+import { Fragment as o, jsx as s, jsxs as c } from "react/jsx-runtime";
+//#region src/palmyra/mantine/form/internal/PickerInputBase.tsx
+var l = {}, u = i((i) => {
+	let { inputProps: u, wrapperProps: d, placeholder: f, classNames: p, styles: m, unstyled: h, popoverProps: g, modalProps: _, dropdownType: v, children: y, formattedValue: b, dropdownHandlers: x, dropdownOpened: S, onClick: C, clearable: w, onClear: T, clearButtonProps: E, rightSection: D, shouldClear: O, readOnly: k, disabled: A, value: j, name: M, form: N, type: P, ...F } = a("PickerInputBase", l, i), I = D || (w && O && !k && !A ? /* @__PURE__ */ s(e, {
+		variant: "transparent",
+		onClick: T,
+		unstyled: h,
+		size: u.size || "sm",
+		...E
+	}) : null), L = () => {
+		P === "range" && Array.isArray(j) && j[0] && !j[1] && T(), x.close();
+	};
+	return /* @__PURE__ */ c(o, { children: [v === "modal" && !k && /* @__PURE__ */ s(n, {
+		opened: S,
+		onClose: L,
+		withCloseButton: !1,
+		size: "auto",
+		"data-dates-modal": !0,
+		unstyled: h,
+		..._,
+		children: y
+	}), /* @__PURE__ */ s(t.Wrapper, {
+		...d,
+		children: /* @__PURE__ */ c(r, {
+			position: "bottom-start",
+			opened: S,
+			trapFocus: !0,
+			returnFocus: !0,
+			unstyled: h,
+			...g,
+			disabled: g?.disabled || v === "modal" || k,
+			onChange: (e) => {
+				e || (g?.onClose?.(), L());
+			},
+			children: [/* @__PURE__ */ s(r.Target, { children: /* @__PURE__ */ s(t, {
+				"data-dates-input": !0,
+				"data-read-only": k || void 0,
+				disabled: A,
+				component: "button",
+				type: "button",
+				multiline: !0,
+				onClick: (e) => {
+					C?.(e), x.toggle();
+				},
+				rightSection: I,
+				...u,
+				classNames: { ...p },
+				...F,
+				children: b || /* @__PURE__ */ s(t.Placeholder, {
+					error: u.error,
+					unstyled: h,
+					className: p?.placeholder,
+					style: m?.placeholder,
+					children: f
+				})
+			}) }), /* @__PURE__ */ s(r.Dropdown, {
+				"data-dates-dropdown": !0,
+				children: y
+			})]
+		})
+	})] });
 });
-export {
-  q as PickerInputBase
-};
+//#endregion
+export { u as PickerInputBase };

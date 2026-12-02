@@ -1,43 +1,36 @@
-import { jsx as o, Fragment as d } from "react/jsx-runtime";
-import { Calendar as C } from "@mantine/dates";
-import { useFieldManager as g, getFieldHandler as h, FieldDecorator as F } from "@palmyralabs/rt-forms";
-import { useRef as b, useImperativeHandle as v } from "react";
-import { getFieldLabel as D } from "./util.js";
-function x(e) {
-  const r = g(e.attribute, e), { getError: i, getValue: a, setValue: s, mutateOptions: u, refreshError: c } = r, m = i(), f = b(null);
-  v(e.ref, () => ({
-    ...h(r),
-    focus() {
-      f.current.focus();
-    },
-    setCurrent() {
-    }
-  }), [r]);
-  var t = r.getFieldProps();
-  t.onChange = (l) => {
-    e.readOnly || (s(l), e.onChange && e.onChange(l));
-  }, t.onBlur = c;
-  var n;
-  return a() != "" && (Array.isArray(a()) ? n = [new Date(a()[0]), new Date(a()[1])] : n = new Date(a())), /* @__PURE__ */ o(d, { children: !u.visible && /* @__PURE__ */ o(
-    F,
-    {
-      label: D(e),
-      customContainerClass: e.customContainerClass,
-      colspan: e.colspan,
-      customFieldClass: e.customFieldClass,
-      customLabelClass: e.customLabelClass,
-      children: /* @__PURE__ */ o(
-        C,
-        {
-          defaultValue: e.defaultValue,
-          ...t,
-          value: n,
-          error: m.message
-        }
-      )
-    }
-  ) });
+import { getFieldLabel as e } from "./util.js";
+import { FieldDecorator as t, getFieldHandler as n, useFieldManager as r } from "@palmyralabs/rt-forms";
+import { useImperativeHandle as i, useRef as a } from "react";
+import { Fragment as o, jsx as s } from "react/jsx-runtime";
+import { Calendar as c } from "@mantine/dates";
+//#region src/palmyra/mantine/form/MantineCalendar.tsx
+function l(l) {
+	let u = r(l.attribute, l), { getError: d, getValue: f, setValue: p, mutateOptions: m, refreshError: h } = u, g = d(), _ = a(null);
+	i(l.ref, () => ({
+		...n(u),
+		focus() {
+			_.current.focus();
+		},
+		setCurrent() {}
+	}), [u]);
+	var v = u.getFieldProps();
+	v.onChange = (e) => {
+		l.readOnly || (p(e), l.onChange && l.onChange(e));
+	}, v.onBlur = h;
+	var y;
+	return f() != "" && (y = Array.isArray(f()) ? [new Date(f()[0]), new Date(f()[1])] : new Date(f())), /* @__PURE__ */ s(o, { children: !m.visible && /* @__PURE__ */ s(t, {
+		label: e(l),
+		customContainerClass: l.customContainerClass,
+		colspan: l.colspan,
+		customFieldClass: l.customFieldClass,
+		customLabelClass: l.customLabelClass,
+		children: /* @__PURE__ */ s(c, {
+			defaultValue: l.defaultValue,
+			...v,
+			value: y,
+			error: g.message
+		})
+	}) });
 }
-export {
-  x as MantineCalendar
-};
+//#endregion
+export { l as MantineCalendar };

@@ -4,5 +4,5 @@ import { Ref } from 'react';
 import { ISelectDefinition } from './types';
 declare function MantineMultiSelect(props: ISelectDefinition & Omit<MultiSelectProps, 'ref'> & {
     ref?: Ref<ISelectField>;
-}): import("react/jsx-runtime").JSX.Element;
+}): import('react').JSX.Element;
 export { MantineMultiSelect };

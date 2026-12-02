@@ -1,12 +1,18 @@
-import { jsx as e, Fragment as t, jsxs as c } from "react/jsx-runtime";
-import { Accordion as n } from "@mantine/core";
-import '../../../assets/SectionContainer.css';const d = (i) => {
-  const r = i.title || "";
-  return /* @__PURE__ */ e(t, { children: /* @__PURE__ */ e("div", { className: "section-container", children: /* @__PURE__ */ e(n, { ...i, children: /* @__PURE__ */ c(n.Item, { value: r, children: [
-    /* @__PURE__ */ e(n.Control, { children: r }),
-    /* @__PURE__ */ e(n.Panel, { children: i.children })
-  ] }, r) }) }) });
+import { Accordion as e } from "@mantine/core";
+import { Fragment as t, jsx as n, jsxs as r } from "react/jsx-runtime";
+import '../../../assets/SectionContainer.css';//#region src/palmyra/mantine/container/SectionContainer.tsx
+var i = (i) => {
+	let a = i.title || "";
+	return /* @__PURE__ */ n(t, { children: /* @__PURE__ */ n("div", {
+		className: "section-container",
+		children: /* @__PURE__ */ n(e, {
+			...i,
+			children: /* @__PURE__ */ r(e.Item, {
+				value: a,
+				children: [/* @__PURE__ */ n(e.Control, { children: a }), /* @__PURE__ */ n(e.Panel, { children: i.children })]
+			}, a)
+		})
+	}) });
 };
-export {
-  d as SectionContainer
-};
+//#endregion
+export { i as SectionContainer };

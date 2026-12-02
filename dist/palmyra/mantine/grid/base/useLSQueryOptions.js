@@ -1,41 +1,35 @@
-import { getGridStore as S } from "./gridPersistence.js";
-const p = (s) => {
-  const r = s.pageSize ? s.pageSize : 15, a = r instanceof Array ? r[0] : r, l = S(s.mode), o = () => {
-    l.write(s.lsKey, t);
-  }, n = () => l.read(s.lsKey) || {}, t = n();
-  return t.limit == null && (t.limit = a), {
-    getLSOptions: () => t,
-    setSortColumns: (e) => {
-      e ? t.sort = e : delete t.sort, o();
-    },
-    setQuickSearch: (e) => {
-      t.offset = 0, o();
-    },
-    setFilter: (e) => {
-      e ? t.filter = e : delete t.filter, t.offset = 0, o();
-    },
-    setPage: (e) => {
-      const c = n().limit || a || 15, i = e || 0;
-      t.offset = i * c, o();
-    },
-    setPageSize: (e) => {
-      const c = n().offset || 0, i = e > 0 || e == -1 ? e : 15, f = Math.floor(c / i) * i;
-      t.limit = i, t.offset = f, o();
-    },
-    resetSortOptions: () => {
-    },
-    resetQuickSearch: () => {
-    },
-    resetFilter: () => {
-    },
-    resetPage: () => {
-    },
-    reset: () => {
-    },
-    resetPageSize: () => {
-    }
-  };
+import { getGridStore as e } from "./gridPersistence.js";
+//#region src/palmyra/mantine/grid/base/useLSQueryOptions.tsx
+var t = (t) => {
+	let n = t.pageSize ? t.pageSize : 15, r = n instanceof Array ? n[0] : n, i = e(t.mode), a = () => {
+		i.write(t.lsKey, s);
+	}, o = () => i.read(t.lsKey) || {}, s = o();
+	return s.limit ??= r, {
+		getLSOptions: () => s,
+		setSortColumns: (e) => {
+			e ? s.sort = e : delete s.sort, a();
+		},
+		setQuickSearch: (e) => {
+			s.offset = 0, a();
+		},
+		setFilter: (e) => {
+			e ? s.filter = e : delete s.filter, s.offset = 0, a();
+		},
+		setPage: (e) => {
+			let t = o().limit || r || 15;
+			s.offset = (e || 0) * t, a();
+		},
+		setPageSize: (e) => {
+			let t = o().offset || 0, n = e > 0 || e == -1 ? e : 15, r = Math.floor(t / n) * n;
+			s.limit = n, s.offset = r, a();
+		},
+		resetSortOptions: () => {},
+		resetQuickSearch: () => {},
+		resetFilter: () => {},
+		resetPage: () => {},
+		reset: () => {},
+		resetPageSize: () => {}
+	};
 };
-export {
-  p as useLSQueryOptions
-};
+//#endregion
+export { t as useLSQueryOptions };

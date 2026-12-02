@@ -5,5 +5,5 @@ import { IServerAutoCompleteDefinition } from './types';
 declare function MantineServerAutoComplete(props: IServerAutoCompleteDefinition & Omit<AutocompleteProps, 'ref'> & {
     onChange?: (value: string, data?: any) => void;
     ref?: Ref<IServerLookupField>;
-}): import("react/jsx-runtime").JSX.Element;
+}): import('react').JSX.Element;
 export { MantineServerAutoComplete };

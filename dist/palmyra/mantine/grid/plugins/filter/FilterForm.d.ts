@@ -4,5 +4,5 @@ interface FilterOptions extends DataGridPluginOptions {
     column?: 1 | 2 | 3;
     defaultFilter?: Record<string, any>;
 }
-declare const FilterForm: (o: FilterOptions) => import("react/jsx-runtime").JSX.Element;
+declare const FilterForm: (o: FilterOptions) => import('react').JSX.Element;
 export { FilterForm };

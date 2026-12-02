@@ -1,46 +1,40 @@
-import { jsx as n, Fragment as f } from "react/jsx-runtime";
-import { NumberInput as g } from "@mantine/core";
-import { useFieldManager as C, getFieldHandler as b, FieldDecorator as h } from "@palmyralabs/rt-forms";
-import { useRef as F, useImperativeHandle as v } from "react";
-import { getFieldLabel as V } from "./util.js";
-function I(e) {
-  const l = C(e.attribute, e), { getError: u, getValue: i, setValue: o, mutateOptions: s, refreshError: B } = l, c = u(), r = F(null), m = e.variant || "default";
-  var d = i();
-  v(e.ref, () => ({
-    ...b(l),
-    focus() {
-      r.current.focus();
-    }
-  }), [l]);
-  var t = l.getFieldProps();
-  return t.onChange = (a) => {
-    e.readOnly || (o(a), e.onChange && e.onChange(a));
-  }, t.onBlur = (a) => {
-    e.onBlur && e.onBlur(a);
-  }, /* @__PURE__ */ n(f, { children: !s.visible && /* @__PURE__ */ n(
-    h,
-    {
-      label: V(e),
-      customContainerClass: e.customContainerClass,
-      colspan: e.colspan,
-      customFieldClass: e.customFieldClass,
-      customLabelClass: e.customLabelClass,
-      children: /* @__PURE__ */ n(
-        g,
-        {
-          defaultValue: e.defaultValue,
-          label: e.label,
-          variant: m,
-          ref: r,
-          ...t,
-          placeholder: e.placeholder,
-          value: d,
-          error: c.message
-        }
-      )
-    }
-  ) });
+import { getFieldLabel as e } from "./util.js";
+import { NumberInput as t } from "@mantine/core";
+import { FieldDecorator as n, getFieldHandler as r, useFieldManager as i } from "@palmyralabs/rt-forms";
+import { useImperativeHandle as a, useRef as o } from "react";
+import { Fragment as s, jsx as c } from "react/jsx-runtime";
+//#region src/palmyra/mantine/form/MantineNumberField.tsx
+function l(l) {
+	let u = i(l.attribute, l), { getError: d, getValue: f, setValue: p, mutateOptions: m, refreshError: h } = u, g = d(), _ = o(null), v = l.variant || "default";
+	var y = f();
+	a(l.ref, () => ({
+		...r(u),
+		focus() {
+			_.current.focus();
+		}
+	}), [u]);
+	var b = u.getFieldProps();
+	return b.onChange = (e) => {
+		l.readOnly || (p(e), l.onChange && l.onChange(e));
+	}, b.onBlur = (e) => {
+		l.onBlur && l.onBlur(e);
+	}, /* @__PURE__ */ c(s, { children: !m.visible && /* @__PURE__ */ c(n, {
+		label: e(l),
+		customContainerClass: l.customContainerClass,
+		colspan: l.colspan,
+		customFieldClass: l.customFieldClass,
+		customLabelClass: l.customLabelClass,
+		children: /* @__PURE__ */ c(t, {
+			defaultValue: l.defaultValue,
+			label: l.label,
+			variant: v,
+			ref: _,
+			...b,
+			placeholder: l.placeholder,
+			value: y,
+			error: g.message
+		})
+	}) });
 }
-export {
-  I as MantineNumberField
-};
+//#endregion
+export { l as MantineNumberField };

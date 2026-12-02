@@ -1,25 +1,21 @@
-import { jsx as r } from "react/jsx-runtime";
-import { NoopGridCustomizer as s, generateColumns as u, EmptyChildTable as d } from "@palmyralabs/rt-forms";
-import b from "./base/BaseTable.js";
-function y(o) {
-  const { columns: i, EmptyChild: e } = o, l = e || d, n = o.customizer || s, m = (i || []).filter((t) => !t.hideColumn), a = u(m, n), c = o.onRowClick ? (t) => {
-    o.onRowClick(t);
-  } : () => {
-  }, C = o.rowData;
-  return /* @__PURE__ */ r(
-    b,
-    {
-      columnDefs: a,
-      EmptyChild: l,
-      customizer: n,
-      rowData: C,
-      onRowClick: c,
-      onColumnSort: o.setSortColumns,
-      tableOptions: o.tableOptions,
-      onTableReady: o.onTableReady
-    }
-  );
+import e from "./base/BaseTable.js";
+import { EmptyChildTable as t, NoopGridCustomizer as n, generateColumns as r } from "@palmyralabs/rt-forms";
+import { jsx as i } from "react/jsx-runtime";
+//#region src/palmyra/mantine/grid/StaticGrid.tsx
+function a(a) {
+	let { columns: o, EmptyChild: s } = a, c = s || t, l = a.customizer || n, u = (o || []).filter((e) => !e.hideColumn), d = r(u, l), f = a.onRowClick ? (e) => {
+		a.onRowClick(e);
+	} : () => {}, p = a.rowData;
+	return /* @__PURE__ */ i(e, {
+		columnDefs: d,
+		EmptyChild: c,
+		customizer: l,
+		rowData: p,
+		onRowClick: f,
+		onColumnSort: a.setSortColumns,
+		tableOptions: a.tableOptions,
+		onTableReady: a.onTableReady
+	});
 }
-export {
-  y as StaticGrid
-};
+//#endregion
+export { a as StaticGrid };

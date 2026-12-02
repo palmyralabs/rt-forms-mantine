@@ -6,6 +6,6 @@ interface TriStateCheckBoxProps extends CheckboxProps {
     checkLabel?: string;
     value?: any;
 }
-declare const TriStateCheckBox: (props: TriStateCheckBoxProps) => import("react/jsx-runtime").JSX.Element;
+declare const TriStateCheckBox: (props: TriStateCheckBoxProps) => import('react').JSX.Element;
 export { TriStateCheckBox };
 export type { TriStateCheckBoxProps };

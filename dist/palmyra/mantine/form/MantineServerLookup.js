@@ -1,97 +1,87 @@
-import { jsx as n, Fragment as B } from "react/jsx-runtime";
-import { useDisclosure as H } from "@mantine/hooks";
-import { useServerLookupFieldManager as P, StoreFactoryContext as T, getFieldHandler as G, FieldDecorator as K } from "@palmyralabs/rt-forms";
-import { delayGenerator as z } from "@palmyralabs/ts-utils";
-import { useRef as b, useState as J, useContext as N, useEffect as Q, useImperativeHandle as U } from "react";
-import { a as W } from "../../../chunks/index.js";
-import { R as X } from "../../../chunks/index4.js";
-import { ServerLookup as Y } from "./internal/ServerLookup.js";
-import { getFieldLabel as Z } from "./util.js";
-function ae(e) {
-  const l = z(e.queryOptions.delay || 200), O = b(null), a = P(e.attribute, e), {
-    getError: k,
-    getValue: v,
-    setValue: s,
-    options: F,
-    getFieldProps: L,
-    setSearchText: d,
-    refreshOptions: f,
-    getOptionValue: m,
-    getOptionKey: S,
-    refreshError: w
-  } = a, x = k(), [g, i] = J(!1), [C, { open: h, close: c }] = H(!1), t = v(), D = t ? m(t) : "", I = N(T), y = b(void 0);
-  Q(() => {
-    if (!(t == null || t === "") && typeof t != "object" && y.current !== t) {
-      y.current = t;
-      try {
-        const o = e.lookupOptions?.idAttribute || "id", r = I?.getLookupStore?.({}, e.queryOptions.endPoint, o);
-        if (!r?.query) return;
-        r.query({ filter: { [o]: t } }).then((A) => {
-          const u = A?.result?.[0];
-          u && typeof u == "object" && s(u);
-        }).catch(() => {
-        });
-      } catch (o) {
-        console.error("Error resolving lookup value", o);
-      }
-    }
-  }, [t]);
-  const R = () => {
-    i(!0), C ? c() : (h(), l(f));
-  };
-  U(e.ref, () => ({
-    ...G(a),
-    focus() {
-      O.current.focus();
-    }
-  }), [a]);
-  const V = {
-    onValueChange: (o, r) => {
-      s(o), e.onChange && e.onChange(r, o), c();
-    },
-    onChange: (o) => {
-      l(d, o), e.onChange && e.onChange(o);
-    },
-    onDropdownOpen: () => {
-      g || h(), i(!1), l(f);
-    },
-    onDropdownClose: () => {
-      g || c(), i(!1);
-    },
-    onBlur: (o) => {
-      w(), e.onBlur && e.onBlur(o);
-    }
-  }, q = () => {
-    s(null), d?.(""), e.onChange && e.onChange("", null);
-  }, E = e.readOnly, M = e.disabled, j = t && !E && !M ? /* @__PURE__ */ n(X, { onClick: q, style: { cursor: "pointer" } }) : /* @__PURE__ */ n(W, { onClick: R, style: { cursor: "pointer" } });
-  return /* @__PURE__ */ n(B, { children: /* @__PURE__ */ n(
-    K,
-    {
-      label: Z(e),
-      customContainerClass: e.customContainerClass,
-      colspan: e.colspan,
-      customFieldClass: e.customFieldClass,
-      customLabelClass: e.customLabelClass,
-      children: /* @__PURE__ */ n(
-        Y,
-        {
-          readOnly: e.readOnly,
-          rightSection: j,
-          ...L(),
-          value: D,
-          getOptionKey: S,
-          getOptionValue: m,
-          noOptionsLabel: e.noOptionsLabel,
-          data: F,
-          dropdownOpened: C,
-          label: e.label,
-          error: x.message,
-          ...V
-        }
-      )
-    }
-  ) });
+import { getFieldLabel as e } from "./util.js";
+import { t } from "../../../chunks/io.js";
+import { t as n } from "../../../chunks/rx.js";
+import { ServerLookup as r } from "./internal/ServerLookup.js";
+import { FieldDecorator as i, StoreFactoryContext as a, getFieldHandler as o, useServerLookupFieldManager as s } from "@palmyralabs/rt-forms";
+import { useContext as c, useEffect as l, useImperativeHandle as u, useRef as d, useState as f } from "react";
+import { Fragment as p, jsx as m } from "react/jsx-runtime";
+import { delayGenerator as h } from "@palmyralabs/ts-utils";
+import { useDisclosure as g } from "@mantine/hooks";
+//#region src/palmyra/mantine/form/MantineServerLookup.tsx
+function _(_) {
+	let v = h(_.queryOptions.delay || 200), y = d(null), b = s(_.attribute, _), { getError: x, getValue: S, setValue: C, options: w, getFieldProps: T, setSearchText: E, refreshOptions: D, getOptionValue: O, getOptionKey: k, refreshError: A } = b, j = x(), [M, N] = f(!1), [P, { open: F, close: I }] = g(!1), L = S(), R = L ? _.getOptionLabel ? _.getOptionLabel(L) : O(L) : "", z = c(a), B = d(void 0);
+	l(() => {
+		if (L != null && L !== "" && typeof L != "object" && B.current !== L) {
+			B.current = L;
+			try {
+				let e = _.lookupOptions?.idAttribute || "id", t = z?.getLookupStore?.({}, _.queryOptions.endPoint, e);
+				if (!t?.query) return;
+				t.query({ filter: { [e]: L } }).then((e) => {
+					let t = e?.result?.[0];
+					t && typeof t == "object" && C(t);
+				}).catch(() => {});
+			} catch (e) {
+				console.error("Error resolving lookup value", e);
+			}
+		}
+	}, [L]);
+	let V = () => {
+		N(!0), P ? I() : (F(), v(D));
+	};
+	u(_.ref, () => ({
+		...o(b),
+		focus() {
+			y.current.focus();
+		}
+	}), [b]);
+	let H = {
+		onValueChange: (e, t) => {
+			C(e), _.onChange && _.onChange(t, e), I();
+		},
+		onChange: (e) => {
+			v(E, e), _.onChange && _.onChange(e);
+		},
+		onDropdownOpen: () => {
+			M || F(), N(!1), v(D);
+		},
+		onDropdownClose: () => {
+			M || I(), N(!1);
+		},
+		onBlur: (e) => {
+			A(), _.onBlur && _.onBlur(e);
+		}
+	}, U = () => {
+		C(null), E?.(""), _.onChange && _.onChange("", null);
+	}, W = _.readOnly, G = _.disabled, K = L && !W && !G ? /* @__PURE__ */ m(n, {
+		onClick: U,
+		style: { cursor: "pointer" }
+	}) : /* @__PURE__ */ m(t, {
+		onClick: V,
+		style: { cursor: "pointer" }
+	});
+	return /* @__PURE__ */ m(p, { children: /* @__PURE__ */ m(i, {
+		label: e(_),
+		customContainerClass: _.customContainerClass,
+		colspan: _.colspan,
+		customFieldClass: _.customFieldClass,
+		customLabelClass: _.customLabelClass,
+		children: /* @__PURE__ */ m(r, {
+			readOnly: _.readOnly,
+			rightSection: K,
+			...T(),
+			value: R,
+			getOptionKey: k,
+			getOptionValue: O,
+			getOptionLabel: _.getOptionLabel,
+			renderOption: _.renderOption,
+			noOptionsLabel: _.noOptionsLabel,
+			data: w,
+			dropdownOpened: P,
+			label: _.label,
+			error: j.message,
+			...H
+		})
+	}) });
 }
-export {
-  ae as MantineServerLookup
-};
+//#endregion
+export { _ as MantineServerLookup };

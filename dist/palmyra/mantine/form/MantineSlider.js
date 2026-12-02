@@ -1,55 +1,50 @@
-import { jsx as a, Fragment as C, jsxs as b } from "react/jsx-runtime";
-import { Slider as h } from "@mantine/core";
-import { useFieldManager as F, getFieldHandler as v, FieldDecorator as x } from "@palmyralabs/rt-forms";
-import { useRef as O, useImperativeHandle as V } from "react";
-import { getFieldLabel as B } from "./util.js";
-function R(e) {
-  const l = F(e.attribute, e), { getError: r, getValue: o, setValue: s, mutateOptions: u, refreshError: L } = l, c = r(), m = e.label || "", d = e.min || 0, f = e.max || 100, i = O(null);
-  V(e.ref, () => ({
-    ...v(l),
-    focus() {
-      i.current.focus();
-    },
-    getOptions() {
-    },
-    setOptions(M) {
-    }
-  }), [l]);
-  var n = l.getFieldProps();
-  n.onChange = (t) => {
-    e.readOnly || (s(t), e.onChange && e.onChange(t));
-  };
-  var g = o();
-  return n.onBlur = (t) => {
-    e.onBlur && e.onBlur(t);
-  }, /* @__PURE__ */ a(C, { children: !u.visible && /* @__PURE__ */ a(
-    x,
-    {
-      label: B(e),
-      customContainerClass: e.customContainerClass,
-      colspan: e.colspan,
-      customFieldClass: e.customFieldClass,
-      customLabelClass: e.customLabelClass,
-      children: /* @__PURE__ */ b("div", { style: { width: "100%", textAlign: "center" }, children: [
-        m,
-        /* @__PURE__ */ a(
-          h,
-          {
-            ...n,
-            ref: i,
-            defaultValue: e.defaultValue,
-            value: g,
-            label: e.labelName,
-            min: d,
-            max: f,
-            size: e.size,
-            error: c.message
-          }
-        )
-      ] })
-    }
-  ) });
+import { getFieldLabel as e } from "./util.js";
+import { Slider as t } from "@mantine/core";
+import { FieldDecorator as n, getFieldHandler as r, useFieldManager as i } from "@palmyralabs/rt-forms";
+import { useImperativeHandle as a, useRef as o } from "react";
+import { Fragment as s, jsx as c, jsxs as l } from "react/jsx-runtime";
+//#region src/palmyra/mantine/form/MantineSlider.tsx
+function u(u) {
+	let d = i(u.attribute, u), { getError: f, getValue: p, setValue: m, mutateOptions: h, refreshError: g } = d, _ = f(), v = u.label || "", y = u.min || 0, b = u.max || 100, x = o(null);
+	a(u.ref, () => ({
+		...r(d),
+		focus() {
+			x.current.focus();
+		},
+		getOptions() {},
+		setOptions(e) {}
+	}), [d]);
+	var S = d.getFieldProps();
+	S.onChange = (e) => {
+		u.readOnly || (m(e), u.onChange && u.onChange(e));
+	};
+	var C = p();
+	return S.onBlur = (e) => {
+		u.onBlur && u.onBlur(e);
+	}, /* @__PURE__ */ c(s, { children: !h.visible && /* @__PURE__ */ c(n, {
+		label: e(u),
+		customContainerClass: u.customContainerClass,
+		colspan: u.colspan,
+		customFieldClass: u.customFieldClass,
+		customLabelClass: u.customLabelClass,
+		children: /* @__PURE__ */ l("div", {
+			style: {
+				width: "100%",
+				textAlign: "center"
+			},
+			children: [v, /* @__PURE__ */ c(t, {
+				...S,
+				ref: x,
+				defaultValue: u.defaultValue,
+				value: C,
+				label: u.labelName,
+				min: y,
+				max: b,
+				size: u.size,
+				error: _.message
+			})]
+		})
+	}) });
 }
-export {
-  R as MantineSlider
-};
+//#endregion
+export { u as MantineSlider };

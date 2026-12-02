@@ -1,11 +1,77 @@
 import { GridXOptions, IPageQueryable } from '@palmyralabs/rt-forms';
-import { RefObject } from 'react';
+import { JSX, ReactNode, RefObject } from 'react';
+import { IGridInlineEditProps } from './base/useGridInlineEdit';
+import { IGridExpansionProps } from './base/useGridExpansion';
 type GridXProps<ControlPropsType> = GridXOptions<ControlPropsType> & {
     ref?: RefObject<IPageQueryable>;
 } & {
     onFetchFailure?: (error: any) => void;
 } & {
     filter?: any;
-};
-declare function GridX<ControlPropsType>(props: GridXProps<ControlPropsType>): import("react/jsx-runtime").JSX.Element;
+} & {
+    selectable?: 'single' | 'multi' | boolean;
+    idProperty?: string;
+    checkboxPosition?: 'first' | 'last';
+    selectAllPages?: boolean;
+    maxSelected?: number;
+    defaultSelectedIds?: (string | number)[];
+    defaultSelected?: (row: any) => boolean;
+    defaultSelectBy?: {
+        attribute: string;
+        values: any[];
+    };
+    isRowSelectable?: (row: any) => boolean;
+    onSelectionChange?: (rows: any[]) => void;
+    selectionRef?: RefObject<{
+        selectedRows: any[];
+        selectedIds: string[];
+        clear: () => void;
+        selectIds: (ids: (string | number)[]) => void;
+        selectAllPages: () => Promise<void>;
+    }>;
+    paginationPosition?: 'top' | 'bottom' | 'both';
+    loadingOverlay?: boolean;
+    loader?: ReactNode;
+    loadingText?: string;
+    paginationOptions?: {
+        compact?: boolean;
+        responsive?: boolean;
+        compactWidth?: number;
+        pageSizePosition?: 'left' | 'right';
+        keyboardNavigation?: boolean;
+        showGoTo?: boolean;
+        disableOnLoading?: boolean;
+        showRange?: boolean;
+        showPageSize?: boolean;
+        align?: 'left' | 'center' | 'right' | 'apart';
+        size?: string;
+        radius?: string;
+        withEdges?: boolean;
+        withControls?: boolean;
+        siblings?: number;
+        boundaries?: number;
+    };
+    aggregations?: Record<string, 'sum' | 'avg' | 'count' | 'min' | 'max' | ((rows: any[], attribute: string) => any)>;
+    summaryLabel?: string;
+    groupBy?: string;
+    groupCollapsible?: boolean;
+    defaultCollapsedGroups?: string[];
+    transformResult?: (data: any) => {
+        result: any[];
+        total?: number;
+    };
+    transformRequest?: (config: any) => any;
+    columnPinning?: {
+        left?: string[];
+        right?: string[];
+    };
+    rowPinning?: {
+        top?: string[];
+        bottom?: string[];
+    };
+    stickyHeader?: boolean;
+    maxHeight?: number | string;
+} & IGridInlineEditProps & IGridExpansionProps;
+declare function GridX<ControlPropsType>(props: GridXProps<ControlPropsType>): JSX.Element;
 export { GridX };
+export type { GridXProps };

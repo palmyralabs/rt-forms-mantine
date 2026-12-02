@@ -4,5 +4,5 @@ import { Ref } from 'react';
 import { ITextFieldDefinition } from './types';
 declare function MantineColorInput(props: ITextFieldDefinition & Omit<ColorInputProps, 'ref'> & {
     ref?: Ref<ITextField>;
-}): import("react/jsx-runtime").JSX.Element;
+}): import('react').JSX.Element;
 export { MantineColorInput };

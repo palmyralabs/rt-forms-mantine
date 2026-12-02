@@ -1,26 +1,24 @@
-import { useRef as u, useEffect as c } from "react";
-const o = (e, t) => {
-  const r = u(!0);
-  c(() => {
-    if (r.current) {
-      r.current = !1;
-      return;
-    }
-    return e();
-  }, t);
-}, a = (e, t, r) => {
-  const s = u(!0);
-  let n = "";
-  try {
-    n = JSON.stringify(t);
-  } catch {
-    n = String(t);
-  }
-  c(() => {
-    s.current && (s.current = !1, !r?.applyOnMount) || e?.current?.setFilter?.(t);
-  }, [n]);
+import { useEffect as e, useRef as t } from "react";
+//#region src/palmyra/mantine/grid/base/useGridFilter.ts
+var n = (n, r) => {
+	let i = t(!0);
+	e(() => {
+		if (i.current) {
+			i.current = !1;
+			return;
+		}
+		return n();
+	}, r);
+}, r = (n, r, i) => {
+	let a = t(!0), o = "";
+	try {
+		o = JSON.stringify(r);
+	} catch {
+		o = String(r);
+	}
+	e(() => {
+		a.current && (a.current = !1, !i?.applyOnMount) || n?.current?.setFilter?.(r);
+	}, [o]);
 };
-export {
-  a as useGridFilter,
-  o as useUpdateEffect
-};
+//#endregion
+export { r as useGridFilter, n as useUpdateEffect };

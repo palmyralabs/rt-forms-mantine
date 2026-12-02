@@ -1,6 +1,3 @@
-import { FilterForm as r } from "./filter/FilterForm.js";
-import { SelectablePagination as a } from "./pagination/SelectablePagination.js";
-export {
-  r as FilterForm,
-  a as SelectablePagination
-};
+import { FilterForm as e } from "./filter/FilterForm.js";
+import { SelectablePagination as t } from "./pagination/SelectablePagination.js";
+export { e as FilterForm, t as SelectablePagination };

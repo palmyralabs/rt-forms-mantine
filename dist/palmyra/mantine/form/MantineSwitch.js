@@ -1,76 +1,65 @@
-import { jsx as o, Fragment as v } from "react/jsx-runtime";
-import { Switch as F } from "@mantine/core";
-import { useFieldManager as y, getFieldHandler as M, FieldDecorator as V } from "@palmyralabs/rt-forms";
-import { useMemo as L, useRef as w, useImperativeHandle as B, useEffect as E } from "react";
-import S from "../options/OptionsParser.js";
-import { getFieldLabel as x } from "./util.js";
-function z(e) {
-  const n = L(
-    () => S(e.options, e.label),
-    [e.options, e.label]
-  ), u = (t) => {
-    if (n)
-      return t ? n.checked.value : n.unchecked.value;
-  }, d = (t) => n ? t == n.checked.value : !1, r = y(e.attribute, e, { format: u, parse: d }), { getError: f, getValue: m, setValue: s, mutateOptions: h, refreshError: H } = r, g = f(), a = m(), c = w(null);
-  B(e.ref, () => ({
-    ...M(r),
-    focus() {
-      c.current && (c.current.checked = !0, c.current.focus());
-    },
-    getOptions() {
-    },
-    setOptions(O) {
-    }
-  }), [r]);
-  const k = () => {
-    s(!a);
-  };
-  E(() => {
-    l.onChange = () => i();
-  }, [a]);
-  const i = () => {
-    const t = a ? "checked" : "unchecked";
-    if (n)
-      return n[t].title;
-  }, C = () => {
-    const t = a ? "checked" : "unchecked";
-    if (n)
-      return n[t].value;
-  };
-  var l = r.getFieldProps();
-  l.onChange = (t, O) => {
-    e.readOnly || (s(t.target.checked), e.onChange && e.onChange(t.target.checked));
-  }, l.onBlur = (t) => {
-    e.onBlur && e.onBlur(t);
-  };
-  const b = n ? g.message : "Invalid options, must contain two keys";
-  return /* @__PURE__ */ o(v, { children: !h.visible && /* @__PURE__ */ o(
-    V,
-    {
-      label: x(e),
-      customContainerClass: e.customContainerClass,
-      colspan: e.colspan,
-      customFieldClass: e.customFieldClass,
-      customLabelClass: e.customLabelClass,
-      children: /* @__PURE__ */ o(
-        F,
-        {
-          checked: a,
-          onClick: k,
-          value: C(),
-          label: i(),
-          defaultValue: e.defaultValue,
-          disabled: e.readOnly,
-          error: b,
-          ref: (t) => {
-            c.current = t;
-          },
-          ...l
-        }
-      )
-    }
-  ) });
+import { getFieldLabel as e } from "./util.js";
+import t from "../options/OptionsParser.js";
+import { Switch as n } from "@mantine/core";
+import { FieldDecorator as r, getFieldHandler as i, useFieldManager as a } from "@palmyralabs/rt-forms";
+import { useEffect as o, useImperativeHandle as s, useMemo as c, useRef as l } from "react";
+import { Fragment as u, jsx as d } from "react/jsx-runtime";
+//#region src/palmyra/mantine/form/MantineSwitch.tsx
+function f(f) {
+	let p = c(() => t(f.options, f.label), [f.options, f.label]), m = a(f.attribute, f, {
+		format: (e) => {
+			if (p) return e ? p.checked.value : p.unchecked.value;
+		},
+		parse: (e) => p ? e == p.checked.value : !1
+	}), { getError: h, getValue: g, setValue: _, mutateOptions: v, refreshError: y } = m, b = h(), x = g(), S = l(null);
+	s(f.ref, () => ({
+		...i(m),
+		focus() {
+			S.current && (S.current.checked = !0, S.current.focus());
+		},
+		getOptions() {},
+		setOptions(e) {}
+	}), [m]);
+	let C = () => {
+		_(!x);
+	};
+	o(() => {
+		E.onChange = () => w();
+	}, [x]);
+	let w = () => {
+		let e = x ? "checked" : "unchecked";
+		if (p) return p[e].title;
+	}, T = () => {
+		let e = x ? "checked" : "unchecked";
+		if (p) return p[e].value;
+	};
+	var E = m.getFieldProps();
+	E.onChange = (e, t) => {
+		f.readOnly || (_(e.target.checked), f.onChange && f.onChange(e.target.checked));
+	}, E.onBlur = (e) => {
+		f.onBlur && f.onBlur(e);
+	};
+	let D = p ? b.message : "Invalid options, must contain two keys";
+	return /* @__PURE__ */ d(u, { children: !v.visible && /* @__PURE__ */ d(r, {
+		label: e(f),
+		customContainerClass: f.customContainerClass,
+		colspan: f.colspan,
+		customFieldClass: f.customFieldClass,
+		customLabelClass: f.customLabelClass,
+		children: /* @__PURE__ */ d(n, {
+			checked: x,
+			onClick: C,
+			value: T(),
+			label: w(),
+			defaultValue: f.defaultValue,
+			disabled: f.readOnly,
+			error: D,
+			ref: (e) => {
+				S.current = e;
+			},
+			...E
+		})
+	}) });
 }
-export {
-  z as MantineSwitch
-};
+//#endregion
+export { f as MantineSwitch };

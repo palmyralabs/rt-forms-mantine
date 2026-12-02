@@ -7,5 +7,5 @@ type PalmyraGridProps<ControlPropsType> = PalmyraGridOptions<ControlPropsType> &
 } & {
     filter?: any;
 };
-declare function PalmyraGrid<ControlPropsType>(props: PalmyraGridProps<ControlPropsType>): import("react/jsx-runtime").JSX.Element;
+declare function PalmyraGrid<ControlPropsType>(props: PalmyraGridProps<ControlPropsType>): import('react').JSX.Element;
 export { PalmyraGrid };

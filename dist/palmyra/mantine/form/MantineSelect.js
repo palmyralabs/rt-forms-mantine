@@ -1,57 +1,47 @@
-import { jsx as l, Fragment as b } from "react/jsx-runtime";
-import { Select as F } from "@mantine/core";
-import { useFieldManager as O, getFieldHandler as S, FieldDecorator as y } from "@palmyralabs/rt-forms";
-import { useRef as M, useImperativeHandle as x } from "react";
-import { a as B } from "../../../chunks/index.js";
-import { keyToString as s, getFieldLabel as D } from "./util.js";
-function R(e) {
-  const r = O(e.attribute, e), { getError: u, getValue: c, setValue: i, mutateOptions: d, refreshError: I } = r, m = u(), o = M(null), f = e.variant || "default";
-  var g = c();
-  x(e.ref, () => ({
-    ...S(r),
-    focus() {
-      o && o.current.focus();
-    },
-    setOptions(a) {
-    },
-    getOptions() {
-    }
-  }), [r]);
-  var n = r.getFieldProps();
-  e.readOnly && (n.inputProps = { readOnly: !0 }), n.onChange = (t, a) => {
-    e.readOnly || (i(a ? a.value : null), e.onChange && e.onChange(t, a));
-  }, n.onBlur = (t) => {
-    e.onBlur && e.onBlur(t);
-  };
-  const h = Object.keys(n.options).map((t, a) => {
-    var C = {
-      label: n.options[t],
-      value: s(t)
-    };
-    return C;
-  }), v = e.rightSection ? e.rightSection : /* @__PURE__ */ l(B, {});
-  return /* @__PURE__ */ l(b, { children: !d.visible && /* @__PURE__ */ l(
-    y,
-    {
-      label: D(e),
-      customContainerClass: e.customContainerClass,
-      colspan: e.colspan,
-      customFieldClass: e.customFieldClass,
-      customLabelClass: e.customLabelClass,
-      children: /* @__PURE__ */ l(
-        F,
-        {
-          data: h,
-          value: s(g),
-          ...n,
-          variant: f,
-          error: m.message,
-          rightSection: v
-        }
-      )
-    }
-  ) });
+import { getFieldLabel as e, keyToString as t } from "./util.js";
+import { t as n } from "../../../chunks/io.js";
+import { Select as r } from "@mantine/core";
+import { FieldDecorator as i, getFieldHandler as a, useFieldManager as o } from "@palmyralabs/rt-forms";
+import { useImperativeHandle as s, useRef as c } from "react";
+import { Fragment as l, jsx as u } from "react/jsx-runtime";
+//#region src/palmyra/mantine/form/MantineSelect.tsx
+function d(d) {
+	let f = o(d.attribute, d), { getError: p, getValue: m, setValue: h, mutateOptions: g, refreshError: _ } = f, v = p(), y = c(null), b = d.variant || "default";
+	var x = m();
+	s(d.ref, () => ({
+		...a(f),
+		focus() {
+			y && y.current.focus();
+		},
+		setOptions(e) {},
+		getOptions() {}
+	}), [f]);
+	var S = f.getFieldProps();
+	d.readOnly && (S.inputProps = { readOnly: !0 }), S.onChange = (e, t) => {
+		d.readOnly || (h(t ? t.value : null), d.onChange && d.onChange(e, t));
+	}, S.onBlur = (e) => {
+		d.onBlur && d.onBlur(e);
+	};
+	let C = Object.keys(S.options).map((e, n) => ({
+		label: S.options[e],
+		value: t(e)
+	})), w = x != null && x !== "", T = !!d.clearable && w && !d.readOnly && !d.disabled, E = T ? void 0 : d.rightSection ? d.rightSection : /* @__PURE__ */ u(n, {});
+	return /* @__PURE__ */ u(l, { children: !g.visible && /* @__PURE__ */ u(i, {
+		label: e(d),
+		customContainerClass: d.customContainerClass,
+		colspan: d.colspan,
+		customFieldClass: d.customFieldClass,
+		customLabelClass: d.customLabelClass,
+		children: /* @__PURE__ */ u(r, {
+			data: C,
+			value: t(x),
+			...S,
+			variant: b,
+			error: v.message,
+			clearable: T,
+			rightSection: E
+		})
+	}) });
 }
-export {
-  R as MantineSelect
-};
+//#endregion
+export { d as MantineSelect };

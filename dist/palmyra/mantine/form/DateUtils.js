@@ -1,39 +1,38 @@
-import u from "dayjs";
-const m = () => "DD-MM-YYYY", p = () => "DD-MM-YYYY hh:mm:ss", D = (i) => {
-  const n = i.serverPattern || i.valueFormat || m(), o = i.type, s = (e, t) => e ? u(e, t) : null, l = (e, t) => e && e.isValid && e.isValid() ? e.format(t) : null;
-  return { parse: (e) => {
-    if (o == "range") {
-      if (e && typeof e == "string") {
-        var t, r;
-        const f = e.charAt(0);
-        if (f == ">")
-          t = s(e.slice(1), n);
-        else if (f == "<")
-          r = s(e.slice(1), n);
-        else {
-          const c = e.split("...");
-          t = s(c[0], n), c[1] && (r = s(c[1], n));
-        }
-      }
-      return [t, r];
-    } else
-      return s(e, n);
-  }, format: (e) => {
-    if (o == "range") {
-      if (e) {
-        const t = l(e[0], n), r = l(e[1], n);
-        return t ? r ? t + "..." + r : ">" + t : r ? "<" + r : null;
-      }
-    } else
-      return l(e, n);
-  }, revert: (e) => {
-    const t = (r) => r && r.isValid() && r.toDate() || null;
-    return o == "range" ? [t(e[0]), t(e[1])] : t(e);
-  }, convert: (e) => {
-  } };
+import e from "dayjs";
+//#region src/palmyra/mantine/form/DateUtils.ts
+var t = () => "DD-MM-YYYY", n = () => "DD-MM-YYYY hh:mm:ss", r = (n) => {
+	let r = n.serverPattern || n.valueFormat || t(), i = n.type, a = (t, n) => t ? e(t, n) : null, o = (e, t) => e && e.isValid && e.isValid() ? e.format(t) : null;
+	return {
+		parse: (e) => {
+			if (i == "range") {
+				if (e && typeof e == "string") {
+					var t, n;
+					let i = e.charAt(0);
+					if (i == ">") t = a(e.slice(1), r);
+					else if (i == "<") n = a(e.slice(1), r);
+					else {
+						let i = e.split("...");
+						t = a(i[0], r), i[1] && (n = a(i[1], r));
+					}
+				}
+				return [t, n];
+			}
+			return a(e, r);
+		},
+		format: (e) => {
+			if (i == "range") {
+				if (e) {
+					let t = o(e[0], r), n = o(e[1], r);
+					return t ? n ? t + "..." + n : ">" + t : n ? "<" + n : null;
+				}
+			} else return o(e, r);
+		},
+		revert: (e) => {
+			let t = (e) => e && e.isValid() && e.toDate() || null;
+			return i == "range" ? [t(e[0]), t(e[1])] : t(e);
+		},
+		convert: (e) => {}
+	};
 };
-export {
-  D as DateUtils,
-  m as getDefaultDatePattern,
-  p as getDefaultDateTimePattern
-};
+//#endregion
+export { r as DateUtils, t as getDefaultDatePattern, n as getDefaultDateTimePattern };

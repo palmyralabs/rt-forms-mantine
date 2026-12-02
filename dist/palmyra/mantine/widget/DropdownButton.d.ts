@@ -13,6 +13,6 @@ interface IDropdown {
 }
 declare function DropdownButton(props: IDropdownButtonOptions & {
     ref?: RefObject<IDropdown>;
-}): import("react/jsx-runtime").JSX.Element;
+}): JSX.Element;
 export { DropdownButton };
 export type { IDropdown, IDropdownButtonOptions };

@@ -1,37 +1,36 @@
-import { jsx as n, Fragment as d } from "react/jsx-runtime";
-import { useFieldManager as f, getFieldHandler as g, FieldDecorator as C } from "@palmyralabs/rt-forms";
-import { useRef as h, useImperativeHandle as F } from "react";
-import { TriStateCheckBox as b } from "../ext/TriStateCheckBox.js";
-import { getFieldLabel as v } from "./util.js";
-function E(e) {
-  const r = f(e.attribute, e), { getError: i, getValue: a, setValue: s, mutateOptions: c, refreshError: B } = r, u = a() ? a() : void 0, o = h(null), m = i();
-  F(e.ref, () => ({
-    ...g(r),
-    focus() {
-      o.current.checked = !0, o.current.focus();
-    },
-    setOptions(k) {
-    },
-    getOptions() {
-    }
-  }), [r]);
-  var l = r.getFieldProps();
-  return l.onChange = (t) => {
-    e.readOnly || (s(t), e.onChange && e.onChange(t.currentTarget.checked));
-  }, l.onBlur = (t) => {
-    e.onBlur && e.onBlur(t);
-  }, /* @__PURE__ */ n(d, { children: !c.visible && /* @__PURE__ */ n(
-    C,
-    {
-      label: v(e),
-      customContainerClass: e.customContainerClass,
-      colspan: e.colspan,
-      customFieldClass: e.customFieldClass,
-      customLabelClass: e.customLabelClass,
-      children: /* @__PURE__ */ n(b, { value: u, error: m.message, ...e })
-    }
-  ) });
+import { getFieldLabel as e } from "./util.js";
+import { t } from "../../../chunks/TriStateCheckBox.js";
+import { FieldDecorator as n, getFieldHandler as r, useFieldManager as i } from "@palmyralabs/rt-forms";
+import { useImperativeHandle as a, useRef as o } from "react";
+import { Fragment as s, jsx as c } from "react/jsx-runtime";
+//#region src/palmyra/mantine/form/MantineTriStateCheckBox.tsx
+function l(l) {
+	let u = i(l.attribute, l), { getError: d, getValue: f, setValue: p, mutateOptions: m, refreshError: h } = u, g = f() ? f() : void 0, _ = o(null), v = d();
+	a(l.ref, () => ({
+		...r(u),
+		focus() {
+			_.current.checked = !0, _.current.focus();
+		},
+		setOptions(e) {},
+		getOptions() {}
+	}), [u]);
+	var y = u.getFieldProps();
+	return y.onChange = (e) => {
+		l.readOnly || (p(e), l.onChange && l.onChange(e.currentTarget.checked));
+	}, y.onBlur = (e) => {
+		l.onBlur && l.onBlur(e);
+	}, /* @__PURE__ */ c(s, { children: !m.visible && /* @__PURE__ */ c(n, {
+		label: e(l),
+		customContainerClass: l.customContainerClass,
+		colspan: l.colspan,
+		customFieldClass: l.customFieldClass,
+		customLabelClass: l.customLabelClass,
+		children: /* @__PURE__ */ c(t, {
+			value: g,
+			error: v.message,
+			...l
+		})
+	}) });
 }
-export {
-  E as MantineTriStateCheckBox
-};
+//#endregion
+export { l as MantineTriStateCheckBox };

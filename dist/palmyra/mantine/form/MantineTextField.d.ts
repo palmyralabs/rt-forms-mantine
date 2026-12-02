@@ -4,5 +4,5 @@ import { Ref } from 'react';
 import { ITextFieldDefinition } from './types';
 declare function MantineTextField(props: ITextFieldDefinition & Omit<TextInputProps, 'ref'> & {
     ref?: Ref<ITextField>;
-}): import("react/jsx-runtime").JSX.Element;
+}): import('react').JSX.Element;
 export { MantineTextField };

@@ -1,68 +1,49 @@
-import { jsx as n, jsxs as a } from "react/jsx-runtime";
-import { useEffect as k } from "react";
-import { G as f } from "../../../../chunks/iconBase.js";
-import { useSortColumn as z } from "@palmyralabs/rt-forms";
-import { Table as h } from "@mantine/core";
-import '../../../../assets/ColumnHeader.css';function N(t) {
-  return f({ attr: { viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: "2", strokeLinecap: "round", strokeLinejoin: "round" }, child: [{ tag: "path", attr: { d: "m3 16 4 4 4-4" }, child: [] }, { tag: "path", attr: { d: "M7 20V4" }, child: [] }, { tag: "path", attr: { d: "m21 8-4-4-4 4" }, child: [] }, { tag: "path", attr: { d: "M17 4v16" }, child: [] }] })(t);
-}
-function v(t) {
-  return f({ attr: { viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: "2", strokeLinecap: "round", strokeLinejoin: "round" }, child: [{ tag: "path", attr: { d: "m21 16-4 4-4-4" }, child: [] }, { tag: "path", attr: { d: "M17 20V4" }, child: [] }, { tag: "path", attr: { d: "m3 8 4-4 4 4" }, child: [] }, { tag: "path", attr: { d: "M7 4v16" }, child: [] }] })(t);
-}
-const A = ({ header: t, children: l, sortMode: g, onSortChange: s, resizeEnabled: c }) => {
-  const y = t.column.columnDef.meta?.attribute || t.id, i = t.column.columnDef.meta?.columnDef || {}, o = !!i.disableColumn, b = !!c && i.enableResizing === !0 && !o && (t.column.getCanResize ? t.column.getCanResize() : !0), w = !t.column.columnDef.enableSorting || o, e = c ? t.getSize() : i.width, C = e != null && e !== "" && e !== "auto", r = { width: e || "auto", position: "relative" };
-  C && (r.minWidth = e);
-  const { sortColumn: D, order: d, sortOrder: u } = z({ sortDisabled: w, onSortChange: s, initMode: g });
-  k(() => {
-    s(y, d);
-  }, [d]);
-  const m = "py-dataGrid-header-text" + (t.column.columnDef.meta?.columnDef?.type === "number" ? " py-dataGrid-header-text-type-number" : "") + (o ? " py-dataGrid-header-text-disabled" : ""), p = b ? /* @__PURE__ */ n(
-    "div",
-    {
-      className: "py-grid-resizer" + (t.column.getIsResizing() ? " py-grid-resizer-active" : ""),
-      onMouseDown: t.getResizeHandler(),
-      onTouchStart: t.getResizeHandler(),
-      onClick: (G) => G.stopPropagation()
-    }
-  ) : null;
-  return t.column.columnDef.columns ? /* @__PURE__ */ a(
-    h.Td,
-    {
-      className: "py-baseGrid-header-cell py-baseGrid-header-group-cell",
-      colSpan: t.colSpan,
-      style: r,
-      children: [
-        /* @__PURE__ */ n("div", { className: m + " py-dataGrid-header-text-group", children: l }),
-        p
-      ]
-    },
-    t.id
-  ) : /* @__PURE__ */ a(
-    h.Td,
-    {
-      colSpan: t.colSpan,
-      className: "py-baseGrid-header-cell",
-      style: r,
-      children: [
-        /* @__PURE__ */ a(
-          "div",
-          {
-            className: m,
-            onClick: () => {
-              o || D();
-            },
-            children: [
-              l,
-              u === "asc" ? /* @__PURE__ */ n(v, { className: "py-baseGrid-header-sort-icon" }) : u === "desc" ? /* @__PURE__ */ n(N, { className: "py-baseGrid-header-sort-icon" }) : null
-            ]
-          }
-        ),
-        p
-      ]
-    },
-    t.id
-  );
+import { n as e, t } from "../../../../chunks/lu.js";
+import { Table as n } from "@mantine/core";
+import { useSortColumn as r } from "@palmyralabs/rt-forms";
+import { useEffect as i } from "react";
+import { jsx as a, jsxs as o } from "react/jsx-runtime";
+import '../../../../assets/ColumnHeader.css';//#region src/palmyra/mantine/grid/base/ColumnHeader.tsx
+var s = ({ header: s, children: c, sortMode: l, onSortChange: u, resizeEnabled: d, pinStyle: f, pinClassName: p }) => {
+	let m = s.column.columnDef.meta?.attribute || s.id, h = s.column.columnDef.meta?.columnDef || {}, g = !!h.disableColumn, _ = !!d && h.enableResizing === !0 && !g && (!s.column.getCanResize || s.column.getCanResize()), v = !s.column.columnDef.enableSorting || g, y = d ? s.getSize() : h.width, b = y != null && y !== "" && y !== "auto", x = {
+		width: y || "auto",
+		position: "relative"
+	};
+	b && (x.minWidth = y), f && Object.assign(x, f);
+	let S = p || "", { sortColumn: C, order: w, sortOrder: T } = r({
+		sortDisabled: v,
+		onSortChange: u,
+		initMode: l
+	});
+	i(() => {
+		u(m, w);
+	}, [w]);
+	let E = "py-dataGrid-header-text" + (s.column.columnDef.meta?.columnDef?.type === "number" ? " py-dataGrid-header-text-type-number" : "") + (g ? " py-dataGrid-header-text-disabled" : ""), D = _ ? /* @__PURE__ */ a("div", {
+		className: "py-grid-resizer" + (s.column.getIsResizing() ? " py-grid-resizer-active" : ""),
+		onMouseDown: s.getResizeHandler(),
+		onTouchStart: s.getResizeHandler(),
+		onClick: (e) => e.stopPropagation()
+	}) : null;
+	return s.column.columnDef.columns ? /* @__PURE__ */ o(n.Td, {
+		className: "py-baseGrid-header-cell py-baseGrid-header-group-cell" + S,
+		colSpan: s.colSpan,
+		style: x,
+		children: [/* @__PURE__ */ a("div", {
+			className: E + " py-dataGrid-header-text-group",
+			children: c
+		}), D]
+	}, s.id) : /* @__PURE__ */ o(n.Td, {
+		colSpan: s.colSpan,
+		className: "py-baseGrid-header-cell" + S,
+		style: x,
+		children: [/* @__PURE__ */ o("div", {
+			className: E,
+			onClick: () => {
+				g || C();
+			},
+			children: [c, T === "asc" ? /* @__PURE__ */ a(e, { className: "py-baseGrid-header-sort-icon" }) : T === "desc" ? /* @__PURE__ */ a(t, { className: "py-baseGrid-header-sort-icon" }) : null]
+		}), D]
+	}, s.id);
 };
-export {
-  A as default
-};
+//#endregion
+export { s as default };

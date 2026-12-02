@@ -1,55 +1,47 @@
-import { jsx as r, Fragment as h } from "react/jsx-runtime";
-import { MultiSelect as v } from "@mantine/core";
-import { useFieldManager as F, getFieldHandler as O, FieldDecorator as M } from "@palmyralabs/rt-forms";
-import { useRef as V, useImperativeHandle as x } from "react";
-import { getFieldLabel as y } from "./util.js";
-function R(e) {
-  const i = (t) => t || [], o = (t) => t, a = F(e.attribute, e, { format: o, parse: i }), { getError: s, getValue: u, setValue: c, mutateOptions: d, refreshError: B } = a, f = s(), l = V(null), m = e.variant || "default";
-  x(e.ref, () => ({
-    ...O(a),
-    focus() {
-      l && l.current.focus();
-    },
-    setOptions(C) {
-    },
-    getOptions() {
-    }
-  }), [a]);
-  var n = a.getFieldProps();
-  e.readOnly && (n.inputProps = { readOnly: !0 }), n.onChange = (t) => {
-    e.readOnly || (c(t), e.onChange && e.onChange(t));
-  }, n.onBlur = (t) => {
-    e.onBlur && e.onBlur(t);
-  };
-  const g = Object.keys(n.options).map((t, C) => {
-    var b = {
-      label: n.options[t],
-      value: t
-    };
-    return b;
-  });
-  return /* @__PURE__ */ r(h, { children: !d.visible && /* @__PURE__ */ r(
-    M,
-    {
-      label: y(e),
-      customContainerClass: e.customContainerClass,
-      colspan: e.colspan,
-      customFieldClass: e.customFieldClass,
-      customLabelClass: e.customLabelClass,
-      children: /* @__PURE__ */ r(
-        v,
-        {
-          defaultValue: e?.defaultValue,
-          data: g,
-          value: u(),
-          ...n,
-          variant: m,
-          error: f.message
-        }
-      )
-    }
-  ) });
+import { getFieldLabel as e } from "./util.js";
+import { MultiSelect as t } from "@mantine/core";
+import { FieldDecorator as n, getFieldHandler as r, useFieldManager as i } from "@palmyralabs/rt-forms";
+import { useImperativeHandle as a, useRef as o } from "react";
+import { Fragment as s, jsx as c } from "react/jsx-runtime";
+//#region src/palmyra/mantine/form/MantineMultiSelect.tsx
+function l(l) {
+	let u = i(l.attribute, l, {
+		format: (e) => e,
+		parse: (e) => e || []
+	}), { getError: d, getValue: f, setValue: p, mutateOptions: m, refreshError: h } = u, g = d(), _ = o(null), v = l.variant || "default";
+	a(l.ref, () => ({
+		...r(u),
+		focus() {
+			_ && _.current.focus();
+		},
+		setOptions(e) {},
+		getOptions() {}
+	}), [u]);
+	var y = u.getFieldProps();
+	l.readOnly && (y.inputProps = { readOnly: !0 }), y.onChange = (e) => {
+		l.readOnly || (p(e), l.onChange && l.onChange(e));
+	}, y.onBlur = (e) => {
+		l.onBlur && l.onBlur(e);
+	};
+	let b = Object.keys(y.options).map((e, t) => ({
+		label: y.options[e],
+		value: e
+	}));
+	return /* @__PURE__ */ c(s, { children: !m.visible && /* @__PURE__ */ c(n, {
+		label: e(l),
+		customContainerClass: l.customContainerClass,
+		colspan: l.colspan,
+		customFieldClass: l.customFieldClass,
+		customLabelClass: l.customLabelClass,
+		children: /* @__PURE__ */ c(t, {
+			defaultValue: l?.defaultValue,
+			data: b,
+			value: f(),
+			...y,
+			variant: v,
+			error: g.message
+		})
+	}) });
 }
-export {
-  R as MantineMultiSelect
-};
+//#endregion
+export { l as MantineMultiSelect };

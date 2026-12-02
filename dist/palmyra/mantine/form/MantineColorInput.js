@@ -1,46 +1,40 @@
-import { jsx as a, Fragment as f } from "react/jsx-runtime";
-import { ColorInput as C } from "@mantine/core";
-import { useFieldManager as g, getFieldHandler as h, FieldDecorator as b } from "@palmyralabs/rt-forms";
-import { useRef as F, useImperativeHandle as v } from "react";
-import { getFieldLabel as B } from "./util.js";
-function O(e) {
-  const t = g(e.attribute, e), { getError: o, getValue: i, setValue: u, mutateOptions: s, refreshError: I } = t, c = o(), r = F(null), m = e.variant || "default";
-  v(e.ref, () => ({
-    ...h(t),
-    focus() {
-      r.current.focus();
-    }
-  }), [t]);
-  var n = t.getFieldProps();
-  n.onChange = (l) => {
-    e.readOnly || (u(l), e.onChange && e.onChange(l));
-  }, n.onBlur = (l) => {
-    e.onBlur && e.onBlur(l);
-  };
-  const d = i();
-  return /* @__PURE__ */ a(f, { children: !s.visible && /* @__PURE__ */ a(
-    b,
-    {
-      label: B(e),
-      customContainerClass: e.customContainerClass,
-      colspan: e.colspan,
-      customFieldClass: e.customFieldClass,
-      customLabelClass: e.customLabelClass,
-      children: /* @__PURE__ */ a(
-        C,
-        {
-          label: e.label,
-          variant: m,
-          ref: r,
-          ...n,
-          value: d,
-          placeholder: e.placeholder,
-          error: c.message
-        }
-      )
-    }
-  ) });
+import { getFieldLabel as e } from "./util.js";
+import { ColorInput as t } from "@mantine/core";
+import { FieldDecorator as n, getFieldHandler as r, useFieldManager as i } from "@palmyralabs/rt-forms";
+import { useImperativeHandle as a, useRef as o } from "react";
+import { Fragment as s, jsx as c } from "react/jsx-runtime";
+//#region src/palmyra/mantine/form/MantineColorInput.tsx
+function l(l) {
+	let u = i(l.attribute, l), { getError: d, getValue: f, setValue: p, mutateOptions: m, refreshError: h } = u, g = d(), _ = o(null), v = l.variant || "default";
+	a(l.ref, () => ({
+		...r(u),
+		focus() {
+			_.current.focus();
+		}
+	}), [u]);
+	var y = u.getFieldProps();
+	y.onChange = (e) => {
+		l.readOnly || (p(e), l.onChange && l.onChange(e));
+	}, y.onBlur = (e) => {
+		l.onBlur && l.onBlur(e);
+	};
+	let b = f();
+	return /* @__PURE__ */ c(s, { children: !m.visible && /* @__PURE__ */ c(n, {
+		label: e(l),
+		customContainerClass: l.customContainerClass,
+		colspan: l.colspan,
+		customFieldClass: l.customFieldClass,
+		customLabelClass: l.customLabelClass,
+		children: /* @__PURE__ */ c(t, {
+			label: l.label,
+			variant: v,
+			ref: _,
+			...y,
+			value: b,
+			placeholder: l.placeholder,
+			error: g.message
+		})
+	}) });
 }
-export {
-  O as MantineColorInput
-};
+//#endregion
+export { l as MantineColorInput };

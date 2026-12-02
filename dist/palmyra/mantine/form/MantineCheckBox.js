@@ -1,53 +1,45 @@
-import { jsx as r, Fragment as m } from "react/jsx-runtime";
-import { Checkbox as h } from "@mantine/core";
-import { useFieldManager as g, getFieldHandler as C, FieldDecorator as b } from "@palmyralabs/rt-forms";
-import { useRef as k, useImperativeHandle as F } from "react";
-import { getFieldLabel as O } from "./util.js";
-function M(e) {
-  const a = g(e.attribute, e), { getError: u, getValue: i, setValue: o, mutateOptions: d, refreshError: v } = a, c = i() == !0, l = k(null), s = u();
-  F(e.ref, () => ({
-    ...C(a),
-    focus() {
-      l.current.checked = !0, l.current.focus();
-    },
-    setOptions(f) {
-    },
-    getOptions() {
-    }
-  }), [a]);
-  var n = a.getFieldProps();
-  return n.onChange = (t, f) => {
-    e.readOnly || (o(t.currentTarget.checked), e.onChange && e.onChange(t.currentTarget.checked));
-  }, n.onBlur = (t) => {
-    e.onBlur && e.onBlur(t);
-  }, /* @__PURE__ */ r(m, { children: !d.visible && /* @__PURE__ */ r(
-    b,
-    {
-      label: O(e),
-      customContainerClass: e.customContainerClass,
-      colspan: e.colspan,
-      customFieldClass: e.customFieldClass,
-      customLabelClass: e.customLabelClass,
-      children: /* @__PURE__ */ r(
-        h,
-        {
-          ...n,
-          defaultChecked: e.defaultChecked,
-          checked: c,
-          value: c,
-          defaultValue: e.defaultValue,
-          disabled: e.disabled,
-          readOnly: e.readOnly,
-          ref: (t) => {
-            l.current = t;
-          },
-          label: e.label,
-          error: s.message
-        }
-      )
-    }
-  ) });
+import { getFieldLabel as e } from "./util.js";
+import { Checkbox as t } from "@mantine/core";
+import { FieldDecorator as n, getFieldHandler as r, useFieldManager as i } from "@palmyralabs/rt-forms";
+import { useImperativeHandle as a, useRef as o } from "react";
+import { Fragment as s, jsx as c } from "react/jsx-runtime";
+//#region src/palmyra/mantine/form/MantineCheckBox.tsx
+function l(l) {
+	let u = i(l.attribute, l), { getError: d, getValue: f, setValue: p, mutateOptions: m, refreshError: h } = u, g = f() == 1, _ = o(null), v = d();
+	a(l.ref, () => ({
+		...r(u),
+		focus() {
+			_.current.checked = !0, _.current.focus();
+		},
+		setOptions(e) {},
+		getOptions() {}
+	}), [u]);
+	var y = u.getFieldProps();
+	return y.onChange = (e, t) => {
+		l.readOnly || (p(e.currentTarget.checked), l.onChange && l.onChange(e.currentTarget.checked));
+	}, y.onBlur = (e) => {
+		l.onBlur && l.onBlur(e);
+	}, /* @__PURE__ */ c(s, { children: !m.visible && /* @__PURE__ */ c(n, {
+		label: e(l),
+		customContainerClass: l.customContainerClass,
+		colspan: l.colspan,
+		customFieldClass: l.customFieldClass,
+		customLabelClass: l.customLabelClass,
+		children: /* @__PURE__ */ c(t, {
+			...y,
+			defaultChecked: l.defaultChecked,
+			checked: g,
+			value: g,
+			defaultValue: l.defaultValue,
+			disabled: l.disabled,
+			readOnly: l.readOnly,
+			ref: (e) => {
+				_.current = e;
+			},
+			label: l.label,
+			error: v.message
+		})
+	}) });
 }
-export {
-  M as MantineCheckBox
-};
+//#endregion
+export { l as MantineCheckBox };

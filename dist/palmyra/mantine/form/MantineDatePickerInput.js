@@ -1,51 +1,47 @@
-import { jsx as n, Fragment as y } from "react/jsx-runtime";
-import { DatePickerInput as D } from "@mantine/dates";
-import { useFieldManager as P, getFieldHandler as I, FieldDecorator as B } from "@palmyralabs/rt-forms";
-import i from "dayjs";
-import { useRef as L, useImperativeHandle as M } from "react";
-import { F as R } from "../../../chunks/index3.js";
-import { getDefaultDatePattern as S, DateUtils as V } from "./DateUtils.js";
-import { getFieldLabel as j } from "./util.js";
-function G(e) {
-  const o = e.valueFormat || S(), s = e.type, { parse: u, format: c, revert: m } = V(e), a = P(e.attribute, e, { format: c, parse: u }), { getError: f, getValue: g, setValue: r, mutateOptions: d, refreshError: k } = a, C = f(), F = g(), h = L(null);
-  M(e.ref, () => ({
-    ...I(a),
-    focus() {
-      h.current.focus();
-    },
-    setCurrent() {
-    }
-  }), [a]);
-  var { serverPattern: x, ...l } = a.getFieldProps();
-  l.onChange = (t) => {
-    e.readOnly || (s == "range" ? r(t ? [i(t[0]), i(t[1])] : void 0) : r(t ? i(t) : void 0), e.onChange && e.onChange(t));
-  }, l.onBlur = (t) => {
-    e.onBlur && e.onBlur(t);
-  };
-  const v = m(F), b = e.rightSection ? e.rightSection : /* @__PURE__ */ n(R, {});
-  return /* @__PURE__ */ n(y, { children: !d.visible && /* @__PURE__ */ n(
-    B,
-    {
-      label: j(e),
-      customContainerClass: e.customContainerClass,
-      colspan: e.colspan,
-      customFieldClass: e.customFieldClass,
-      customLabelClass: e.customLabelClass,
-      children: /* @__PURE__ */ n(
-        D,
-        {
-          ...l,
-          value: v,
-          type: e.type,
-          valueFormat: o,
-          error: C.message,
-          label: e.label,
-          rightSection: b
-        }
-      )
-    }
-  ) });
+import { getFieldLabel as e } from "./util.js";
+import { t } from "../../../chunks/fa.js";
+import { DateUtils as n, getDefaultDatePattern as r } from "./DateUtils.js";
+import { FieldDecorator as i, getFieldHandler as a, useFieldManager as o } from "@palmyralabs/rt-forms";
+import { useImperativeHandle as s, useRef as c } from "react";
+import { Fragment as l, jsx as u } from "react/jsx-runtime";
+import { DatePickerInput as d } from "@mantine/dates";
+import f from "dayjs";
+//#region src/palmyra/mantine/form/MantineDatePickerInput.tsx
+function p(p) {
+	let m = p.valueFormat || r(), h = p.type, { parse: g, format: _, revert: v } = n(p), y = o(p.attribute, p, {
+		format: _,
+		parse: g
+	}), { getError: b, getValue: x, setValue: S, mutateOptions: C, refreshError: w } = y, T = b(), E = x(), D = c(null);
+	s(p.ref, () => ({
+		...a(y),
+		focus() {
+			D.current.focus();
+		},
+		setCurrent() {}
+	}), [y]);
+	var { serverPattern: O, ...k } = y.getFieldProps();
+	k.onChange = (e) => {
+		p.readOnly || (S(h == "range" ? e ? [f(e[0]), f(e[1])] : void 0 : e ? f(e) : void 0), p.onChange && p.onChange(e));
+	}, k.onBlur = (e) => {
+		p.onBlur && p.onBlur(e);
+	};
+	let A = v(E), j = p.rightSection ? p.rightSection : /* @__PURE__ */ u(t, {});
+	return /* @__PURE__ */ u(l, { children: !C.visible && /* @__PURE__ */ u(i, {
+		label: e(p),
+		customContainerClass: p.customContainerClass,
+		colspan: p.colspan,
+		customFieldClass: p.customFieldClass,
+		customLabelClass: p.customLabelClass,
+		children: /* @__PURE__ */ u(d, {
+			...k,
+			value: A,
+			type: p.type,
+			valueFormat: m,
+			error: T.message,
+			label: p.label,
+			rightSection: j
+		})
+	}) });
 }
-export {
-  G as MantineDatePickerInput
-};
+//#endregion
+export { p as MantineDatePickerInput };

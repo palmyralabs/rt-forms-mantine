@@ -4,5 +4,5 @@ import { Ref } from 'react';
 import { IDatePickerDefinition } from './types';
 declare function MantineDateTimePicker(props: Omit<IDatePickerDefinition, 'displayPattern'> & Omit<DateTimePickerProps, 'defaultValue' | 'ref'> & {
     ref?: Ref<IDateField>;
-}): import("react/jsx-runtime").JSX.Element;
+}): import('react').JSX.Element;
 export { MantineDateTimePicker };

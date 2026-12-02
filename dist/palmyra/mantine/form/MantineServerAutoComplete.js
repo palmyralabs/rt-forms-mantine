@@ -1,65 +1,49 @@
-import { jsx as n, Fragment as y } from "react/jsx-runtime";
-import { useServerAutoComplete as O, getFieldHandler as v, FieldDecorator as w } from "@palmyralabs/rt-forms";
-import { delayGenerator as A } from "@palmyralabs/ts-utils";
-import { useRef as D, useImperativeHandle as M } from "react";
-import { a as S } from "../../../chunks/index.js";
-import { MantineAutoComplete as V } from "./internal/MantineAutoComplete.js";
-import { getFieldLabel as x } from "./util.js";
-function E(e) {
-  const a = A(e.queryOptions.delay || 250), i = D(null), o = O(e.attribute, e), {
-    getError: c,
-    getValue: u,
-    setValue: r,
-    options: m,
-    getFieldProps: d,
-    setSearchText: C,
-    refreshOptions: g,
-    getOptionValue: f
-  } = o, h = c(), l = u(), F = l || "";
-  M(e.ref, () => ({
-    ...v(o),
-    focus() {
-      i.current.focus();
-    }
-  }), [o]);
-  const b = {
-    onValueChange: (t, s) => {
-      r(s), e.onChange && e.onChange(s, t);
-    },
-    onChange: (t) => {
-      a(C, t), r(t), e.onChange && e.onChange(t);
-    },
-    onDropdownOpen: () => {
-      a(g);
-    },
-    onDropdownClose: () => {
-    }
-  };
-  return /* @__PURE__ */ n(y, { children: /* @__PURE__ */ n(
-    w,
-    {
-      label: x(e),
-      customContainerClass: e.customContainerClass,
-      colspan: e.colspan,
-      customFieldClass: e.customFieldClass,
-      customLabelClass: e.customLabelClass,
-      children: /* @__PURE__ */ n(
-        V,
-        {
-          readOnly: e.readOnly,
-          ...d(),
-          value: F,
-          rightSection: /* @__PURE__ */ n(S, {}),
-          data: m,
-          getOptionValue: f,
-          label: e.label,
-          error: h.message,
-          ...b
-        }
-      )
-    }
-  ) });
+import { getFieldLabel as e } from "./util.js";
+import { t } from "../../../chunks/io.js";
+import { MantineAutoComplete as n } from "./internal/MantineAutoComplete.js";
+import { FieldDecorator as r, getFieldHandler as i, useServerAutoComplete as a } from "@palmyralabs/rt-forms";
+import { useImperativeHandle as o, useRef as s } from "react";
+import { Fragment as c, jsx as l } from "react/jsx-runtime";
+import { delayGenerator as u } from "@palmyralabs/ts-utils";
+//#region src/palmyra/mantine/form/MantineServerAutoComplete.tsx
+function d(d) {
+	let f = u(d.queryOptions.delay || 250), p = s(null), m = a(d.attribute, d), { getError: h, getValue: g, setValue: _, options: v, getFieldProps: y, setSearchText: b, refreshOptions: x, getOptionValue: S } = m, C = h(), w = g() || "";
+	o(d.ref, () => ({
+		...i(m),
+		focus() {
+			p.current.focus();
+		}
+	}), [m]);
+	let T = {
+		onValueChange: (e, t) => {
+			_(t), d.onChange && d.onChange(t, e);
+		},
+		onChange: (e) => {
+			f(b, e), _(e), d.onChange && d.onChange(e);
+		},
+		onDropdownOpen: () => {
+			f(x);
+		},
+		onDropdownClose: () => {}
+	};
+	return /* @__PURE__ */ l(c, { children: /* @__PURE__ */ l(r, {
+		label: e(d),
+		customContainerClass: d.customContainerClass,
+		colspan: d.colspan,
+		customFieldClass: d.customFieldClass,
+		customLabelClass: d.customLabelClass,
+		children: /* @__PURE__ */ l(n, {
+			readOnly: d.readOnly,
+			...y(),
+			value: w,
+			rightSection: /* @__PURE__ */ l(t, {}),
+			data: v,
+			getOptionValue: S,
+			label: d.label,
+			error: C.message,
+			...T
+		})
+	}) });
 }
-export {
-  E as MantineServerAutoComplete
-};
+//#endregion
+export { d as MantineServerAutoComplete };

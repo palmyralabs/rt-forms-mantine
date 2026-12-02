@@ -1,33 +1,28 @@
-import { jsx as m } from "react/jsx-runtime";
-import { Autocomplete as r } from "@mantine/core";
-import { useState as d, useEffect as g, useMemo as h } from "react";
-const v = [], E = (function(e) {
-  const [i, u] = d(e.value), o = e.data || v, { onValueChange: V, getOptionValue: c, ...l } = e;
-  g(() => {
-    u(e.value);
-  }, [e.value]);
-  const f = h(() => {
-    const n = [];
-    return o.forEach((t, s) => {
-      const a = c(t);
-      console.log(a, t), a != null && n.push(a + "");
-    }), n;
-  }, [o]);
-  return /* @__PURE__ */ m(
-    r,
-    {
-      ...l,
-      data: f,
-      value: i,
-      ...{
-        onChange: (n) => {
-          const t = o.find((s) => n == c(s));
-          u(n), t ? e.onValueChange(t, n) : e.onChange && e.onChange(n);
-        }
-      }
-    }
-  );
+import { Autocomplete as e } from "@mantine/core";
+import { useEffect as t, useMemo as n, useState as r } from "react";
+import { jsx as i } from "react/jsx-runtime";
+//#region src/palmyra/mantine/form/internal/MantineAutoComplete.tsx
+var a = [], o = (function(o) {
+	let [s, c] = r(o.value), l = o.data || a, { onValueChange: u, getOptionValue: d, ...f } = o;
+	t(() => {
+		c(o.value);
+	}, [o.value]);
+	let p = n(() => {
+		let e = [];
+		return l.forEach((t, n) => {
+			let r = d(t);
+			console.log(r, t), r != null && e.push(r + "");
+		}), e;
+	}, [l]), m = { onChange: (e) => {
+		let t = l.find((t) => e == d(t));
+		c(e), t ? o.onValueChange(t, e) : o.onChange && o.onChange(e);
+	} };
+	return /* @__PURE__ */ i(e, {
+		...f,
+		data: p,
+		value: s,
+		...m
+	});
 });
-export {
-  E as MantineAutoComplete
-};
+//#endregion
+export { o as MantineAutoComplete };

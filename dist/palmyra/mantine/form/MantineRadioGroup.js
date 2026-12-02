@@ -1,78 +1,63 @@
-import { jsx as t, Fragment as F } from "react/jsx-runtime";
-import { Radio as o, Group as O } from "@mantine/core";
-import { useFieldManager as v, getFieldHandler as V, FieldDecorator as M } from "@palmyralabs/rt-forms";
-import { useRef as R, useImperativeHandle as j } from "react";
-import { getFieldLabel as x } from "./util.js";
-function A(e) {
-  const r = v(e.attribute, e), { getError: m, getValue: c, setValue: g, mutateOptions: b, refreshError: B } = r, s = m(), i = R(null);
-  j(e.ref, () => ({
-    ...V(r),
-    focus() {
-      i.current.focus();
-    },
-    setOptions(a) {
-    },
-    getOptions() {
-    }
-  }), [r]);
-  var u = r.getFieldProps();
-  u.onChange = (l) => {
-    e.readOnly || (g(l), e.onChange && e.onChange(l));
-  }, u.onBlur = (l) => {
-    e.onBlur && e.onBlur(l);
-  };
-  const d = (l) => l == c(), h = (l) => {
-    if (l) {
-      if (l instanceof Array)
-        return l.map((n, C) => /* @__PURE__ */ t(
-          o,
-          {
-            ref: i,
-            label: n.label,
-            value: n.value,
-            error: s.message,
-            defaultValue: e.defaultValue,
-            checked: d(n.value)
-          },
-          n.label + C
-        ));
-      if (typeof l == "object")
-        return Object.keys(l).map((a, f) => /* @__PURE__ */ t(
-          o,
-          {
-            ref: i,
-            label: l[a],
-            value: a,
-            error: s.message,
-            defaultValue: e.defaultValue,
-            checked: d(a)
-          },
-          l[a] + f
-        ));
-    }
-    return /* @__PURE__ */ t("div", { children: "No options provided" });
-  };
-  return /* @__PURE__ */ t(F, { children: !b.visible && /* @__PURE__ */ t(
-    M,
-    {
-      label: x(e),
-      customContainerClass: e.customContainerClass,
-      colspan: e.colspan,
-      customFieldClass: e.customFieldClass,
-      customLabelClass: e.customLabelClass,
-      children: /* @__PURE__ */ t(
-        o.Group,
-        {
-          label: e.label,
-          value: c().toString(),
-          ...u,
-          description: e.description,
-          children: /* @__PURE__ */ t(O, { mt: "xs", children: h(e.options) })
-        }
-      )
-    }
-  ) });
+import { getFieldLabel as e } from "./util.js";
+import { Group as t, Radio as n } from "@mantine/core";
+import { FieldDecorator as r, getFieldHandler as i, useFieldManager as a } from "@palmyralabs/rt-forms";
+import { useImperativeHandle as o, useRef as s } from "react";
+import { Fragment as c, jsx as l } from "react/jsx-runtime";
+//#region src/palmyra/mantine/form/MantineRadioGroup.tsx
+function u(u) {
+	let d = a(u.attribute, u), { getError: f, getValue: p, setValue: m, mutateOptions: h, refreshError: g } = d, _ = f(), v = s(null);
+	o(u.ref, () => ({
+		...i(d),
+		focus() {
+			v.current.focus();
+		},
+		setOptions(e) {},
+		getOptions() {}
+	}), [d]);
+	var y = d.getFieldProps();
+	y.onChange = (e) => {
+		u.readOnly || (m(e), u.onChange && u.onChange(e));
+	}, y.onBlur = (e) => {
+		u.onBlur && u.onBlur(e);
+	};
+	let b = (e) => e == p(), x = (e) => {
+		if (e) {
+			if (e instanceof Array) return e.map((e, t) => /* @__PURE__ */ l(n, {
+				ref: v,
+				label: e.label,
+				value: e.value,
+				error: _.message,
+				defaultValue: u.defaultValue,
+				checked: b(e.value)
+			}, e.label + t));
+			if (typeof e == "object") return Object.keys(e).map((t, r) => /* @__PURE__ */ l(n, {
+				ref: v,
+				label: e[t],
+				value: t,
+				error: _.message,
+				defaultValue: u.defaultValue,
+				checked: b(t)
+			}, e[t] + r));
+		}
+		return /* @__PURE__ */ l("div", { children: "No options provided" });
+	};
+	return /* @__PURE__ */ l(c, { children: !h.visible && /* @__PURE__ */ l(r, {
+		label: e(u),
+		customContainerClass: u.customContainerClass,
+		colspan: u.colspan,
+		customFieldClass: u.customFieldClass,
+		customLabelClass: u.customLabelClass,
+		children: /* @__PURE__ */ l(n.Group, {
+			label: u.label,
+			value: p().toString(),
+			...y,
+			description: u.description,
+			children: /* @__PURE__ */ l(t, {
+				mt: "xs",
+				children: x(u.options)
+			})
+		})
+	}) });
 }
-export {
-  A as MantineRadioGroup
-};
+//#endregion
+export { u as MantineRadioGroup };

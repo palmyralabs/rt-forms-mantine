@@ -5,8 +5,9 @@ interface TextViewAttributeDefinition {
     textAlign?: 'left' | 'right' | 'center';
     variant?: 'standard' | 'outlined' | 'filled';
     viewType?: 'preformatted' | 'normal';
+    copyable?: boolean;
 }
 declare function MantineTextView(props: ITextFieldDefinition & TextViewAttributeDefinition & {
     ref?: Ref<ITextField>;
-}): import("react/jsx-runtime").JSX.Element;
+}): import('react').JSX.Element;
 export { MantineTextView };

@@ -1,44 +1,37 @@
-import { jsx as r, Fragment as d } from "react/jsx-runtime";
-import { useFieldManager as f, getFieldHandler as b, FieldDecorator as g } from "@palmyralabs/rt-forms";
-import { useImperativeHandle as C } from "react";
-import { NumberPickerInput as h } from "./internal/NumberPickerInput.js";
-import { getFieldLabel as F } from "./util.js";
-function P(e) {
-  const a = f(e.attribute, e), { getError: n, getValue: o, setValue: i, mutateOptions: u, refreshError: v } = a, s = n(), c = e.variant || "default";
-  var m = o();
-  C(e.ref, () => ({
-    ...b(a),
-    focus() {
-    }
-  }), [a]);
-  var t = a.getFieldProps();
-  return t.onChange = (l) => {
-    i(l);
-  }, t.onBlur = (l) => {
-    e.onBlur && e.onBlur(l);
-  }, /* @__PURE__ */ r(d, { children: !u.visible && /* @__PURE__ */ r(
-    g,
-    {
-      label: F(e),
-      customContainerClass: e.customContainerClass,
-      colspan: e.colspan,
-      customFieldClass: e.customFieldClass,
-      customLabelClass: e.customLabelClass,
-      children: /* @__PURE__ */ r(
-        h,
-        {
-          defaultValue: e.defaultValue,
-          label: e.label,
-          variant: c,
-          ...t,
-          placeholder: e.placeholder,
-          value: m,
-          error: s.message
-        }
-      )
-    }
-  ) });
+import { getFieldLabel as e } from "./util.js";
+import { NumberPickerInput as t } from "./internal/NumberPickerInput.js";
+import { FieldDecorator as n, getFieldHandler as r, useFieldManager as i } from "@palmyralabs/rt-forms";
+import { useImperativeHandle as a } from "react";
+import { Fragment as o, jsx as s } from "react/jsx-runtime";
+//#region src/palmyra/mantine/form/MantineNumberPickerInput.tsx
+function c(c) {
+	let l = i(c.attribute, c), { getError: u, getValue: d, setValue: f, mutateOptions: p, refreshError: m } = l, h = u(), g = c.variant || "default";
+	var _ = d();
+	a(c.ref, () => ({
+		...r(l),
+		focus() {}
+	}), [l]);
+	var v = l.getFieldProps();
+	return v.onChange = (e) => {
+		f(e);
+	}, v.onBlur = (e) => {
+		c.onBlur && c.onBlur(e);
+	}, /* @__PURE__ */ s(o, { children: !p.visible && /* @__PURE__ */ s(n, {
+		label: e(c),
+		customContainerClass: c.customContainerClass,
+		colspan: c.colspan,
+		customFieldClass: c.customFieldClass,
+		customLabelClass: c.customLabelClass,
+		children: /* @__PURE__ */ s(t, {
+			defaultValue: c.defaultValue,
+			label: c.label,
+			variant: g,
+			...v,
+			placeholder: c.placeholder,
+			value: _,
+			error: h.message
+		})
+	}) });
 }
-export {
-  P as MantineNumberPickerInput
-};
+//#endregion
+export { c as MantineNumberPickerInput };

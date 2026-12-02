@@ -1,18 +1,21 @@
-import { useState as i } from "react";
-import { getPersistedGridFilter as n, stripWildcards as c } from "./gridPersistence.js";
-const d = (r) => {
-  const s = {};
-  return Object.keys(r || {}).forEach((e) => {
-    const t = r[e];
-    s[e] = typeof t == "string" ? c(t) : t;
-  }), s;
-}, u = (r, s = d, e) => {
-  const [t] = i(() => {
-    const o = n(r, e);
-    return { filter: o, formData: s(o) };
-  });
-  return t;
+import { getPersistedGridFilter as e, stripWildcards as t } from "./gridPersistence.js";
+import { useState as n } from "react";
+//#region src/palmyra/mantine/grid/base/usePersistedFilter.ts
+var r = (e) => {
+	let n = {};
+	return Object.keys(e || {}).forEach((r) => {
+		let i = e[r];
+		n[r] = typeof i == "string" ? t(i) : i;
+	}), n;
+}, i = (t, i = r, a) => {
+	let [o] = n(() => {
+		let n = e(t, a);
+		return {
+			filter: n,
+			formData: i(n)
+		};
+	});
+	return o;
 };
-export {
-  u as useGridPersistedFilter
-};
+//#endregion
+export { i as useGridPersistedFilter };

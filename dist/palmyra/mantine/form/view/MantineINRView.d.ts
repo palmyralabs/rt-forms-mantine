@@ -6,8 +6,9 @@ interface TextViewAttributeDefinition {
     variant?: 'standard' | 'outlined' | 'filled';
     valueFormat?: 'amount' | 'number' | 'text' | 'percentage';
     maxFraction?: number;
+    copyable?: boolean;
 }
 declare function MantineINRView(props: ITextFieldDefinition & TextViewAttributeDefinition & {
     ref?: Ref<ITextField>;
-}): import("react/jsx-runtime").JSX.Element;
+}): import('react').JSX.Element;
 export { MantineINRView };

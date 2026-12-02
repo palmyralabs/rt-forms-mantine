@@ -1,3 +1,3 @@
 import { DataGridPluginOptions } from '@palmyralabs/rt-forms';
-declare const DataGridDefaultControls: (props: DataGridPluginOptions) => import("react/jsx-runtime").JSX.Element;
+declare const DataGridDefaultControls: (props: DataGridPluginOptions) => import('react').JSX.Element;
 export { DataGridDefaultControls };

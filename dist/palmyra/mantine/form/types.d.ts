@@ -20,11 +20,14 @@ interface TextViewAttributeDefinition {
     attribute: string;
     textAlign?: 'left' | 'right' | 'center';
     variant?: 'standard' | 'outlined' | 'filled';
+    copyable?: boolean;
 }
 interface MantineInputFieldOptions extends FieldOptions {
     label?: string;
     title?: string;
     attribute: string;
+    description?: string;
+    labelInfo?: string;
 }
 type IRadioGroupOptions = Record<any, any> | Record<string, any> | {
     value: any;
@@ -49,8 +52,26 @@ interface IMonthInputDefinition extends MantineInputFieldOptions, ILayoutOptions
     serverPattern?: string;
     displayPattern?: string;
 }
+interface IYearInputDefinition extends MantineInputFieldOptions, ILayoutOptions, ITextFieldProps {
+    serverPattern?: string;
+    displayPattern?: string;
+}
 interface ICalendarDefinition extends MantineInputFieldOptions, ILayoutOptions, ITextFieldProps {
     serverPattern?: string;
+}
+interface ILookupSelectDefinition extends MantineInputFieldOptions, ILayoutOptions, ITextFieldProps {
+    endPoint: string;
+    idAttribute?: string;
+    labelAttribute?: string;
+    queryAttribute?: string;
+    searchable?: boolean;
+    clearable?: boolean;
+    disabled?: boolean;
+    placeholder?: string;
+    getOptionLabel?: (data: any) => string;
+    renderOption?: (data: any, option: any) => any;
+    fetchLimit?: number;
+    nothingFoundMessage?: string;
 }
 interface ILookupViewOptions extends MantineInputFieldOptions, ILayoutOptions, ITextFieldProps {
     lookupOptions?: {
@@ -89,9 +110,8 @@ interface IServerLookupDefinition extends MantineInputFieldOptions, ILayoutOptio
         storeOptions?: StoreOptions;
     };
     onChange?: (value: string, d?: any) => void;
-    renderOption?: (props: React.HTMLAttributes<HTMLLIElement> & {
-        key: any;
-    }, option: any, ownerState: any) => React.ReactNode;
+    getOptionLabel?: (data: any) => string;
+    renderOption?: (data: any, option?: any) => any;
 }
 interface ISelectDefinition extends MantineInputFieldOptions, ILayoutOptions {
     options?: Record<any, any> | Record<string, any>;
@@ -130,5 +150,5 @@ interface IEventListeners {
     onValueChange: (data: any) => void;
     onSearch?: (searchKey: string, limt?: number, offset?: number) => void;
 }
-export type { ITextFieldDefinition, ISelectDefinition, IDatePickerDefinition, IServerLookupDefinition, ISwitchDefinition, IRadioGroupDefinition, ICheckBoxDefinition, ICheckBoxGroupDefinition, ISliderDefinition, IServerCheckboxDefinition, IRatingDefinition, IDateTimePickerDefinition, IRadioDefinition, ICalendarDefinition, ILookupViewOptions, IServerAutoCompleteDefinition, IPinInputDefinition, IMonthInputDefinition };
+export type { ITextFieldDefinition, ISelectDefinition, IDatePickerDefinition, IServerLookupDefinition, ISwitchDefinition, IRadioGroupDefinition, ICheckBoxDefinition, ICheckBoxGroupDefinition, ISliderDefinition, IServerCheckboxDefinition, IRatingDefinition, IDateTimePickerDefinition, IRadioDefinition, ICalendarDefinition, ILookupViewOptions, IServerAutoCompleteDefinition, IPinInputDefinition, IMonthInputDefinition, IYearInputDefinition, ILookupSelectDefinition };
 export type { MantineInputFieldOptions, IEventListeners, ValueLabel, TextViewAttributeDefinition };

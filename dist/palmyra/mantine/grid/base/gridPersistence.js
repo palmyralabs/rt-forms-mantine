@@ -1,79 +1,66 @@
-const c = "py-grid:";
-const d = (e) => {
-  if (!e) return {};
-  try {
-    return JSON.parse(e);
-  } catch {
-    return {};
-  }
-}, g = (e) => !e || typeof e == "object" && Object.keys(e).length === 0, i = (e) => ({
-  read(t) {
-    try {
-      return d(e().getItem(c + t));
-    } catch {
-      return {};
-    }
-  },
-  write(t, r) {
-    try {
-      const s = e(), o = c + t;
-      g(r) ? s.removeItem(o) : s.setItem(o, JSON.stringify(r));
-    } catch {
-    }
-  }
-}), a = (e) => (e || "grid").replace(/[^a-zA-Z0-9_.-]/g, "_"), u = {
-  read(e) {
-    if (typeof window > "u") return {};
-    try {
-      const t = new URLSearchParams(window.location.search);
-      return d(t.get("gs_" + a(e)));
-    } catch {
-      return {};
-    }
-  },
-  write(e, t) {
-    if (!(typeof window > "u"))
-      try {
-        const r = new URL(window.location.href), s = "gs_" + a(e);
-        g(t) ? r.searchParams.delete(s) : r.searchParams.set(s, JSON.stringify(t)), window.history.replaceState(window.history.state, "", r.toString());
-      } catch {
-      }
-  }
-}, y = { read: () => ({}), write: () => {
-} };
-let n = "sessionStorage";
-const S = (e) => {
-  e && e.mode && (n = e.mode);
-}, m = () => n, w = (e) => {
-  switch (e || n) {
-    case "localStorage":
-      return i(() => window.localStorage);
-    case "urlParams":
-      return u;
-    case "none":
-      return y;
-    case "sessionStorage":
-    default:
-      return i(() => window.sessionStorage);
-  }
-}, l = (e) => e ? typeof e == "string" ? e : e.query || e.get || e.list || JSON.stringify(e) : "grid", h = (e) => {
-  const t = e && e.persist || {}, r = t.mode || n, s = t.key || e && e.lsKey || l(e && e.endPoint);
-  return { enabled: r !== "none", mode: r, key: s };
-}, f = (e) => typeof e == "string" ? e : l(e), R = (e, t) => {
-  try {
-    const r = w(t).read(f(e));
-    return r && r.filter || {};
-  } catch {
-    return {};
-  }
-}, P = (e) => String(e ?? "").replace(/^\*+|\*+$/g, ""), p = (e) => e ? "*" + e + "*" : void 0;
-export {
-  S as configureGridPersistence,
-  p as containsFilter,
-  m as getGridPersistenceMode,
-  w as getGridStore,
-  R as getPersistedGridFilter,
-  f as gridPersistenceKey,
-  h as resolveGridPersistence,
-  P as stripWildcards
-};
+//#region src/palmyra/mantine/grid/base/gridPersistence.ts
+var e = "py-grid:", t = (e) => {
+	if (!e) return {};
+	try {
+		return JSON.parse(e);
+	} catch {
+		return {};
+	}
+}, n = (e) => !e || typeof e == "object" && Object.keys(e).length === 0, r = (r) => ({
+	read(n) {
+		try {
+			return t(r().getItem(e + n));
+		} catch {
+			return {};
+		}
+	},
+	write(t, i) {
+		try {
+			let a = r(), o = e + t;
+			n(i) ? a.removeItem(o) : a.setItem(o, JSON.stringify(i));
+		} catch {}
+	}
+}), i = (e) => (e || "grid").replace(/[^a-zA-Z0-9_.-]/g, "_"), a = {
+	read(e) {
+		if (typeof window > "u") return {};
+		try {
+			return t(new URLSearchParams(window.location.search).get("gs_" + i(e)));
+		} catch {
+			return {};
+		}
+	},
+	write(e, t) {
+		if (typeof window < "u") try {
+			let r = new URL(window.location.href), a = "gs_" + i(e);
+			n(t) ? r.searchParams.delete(a) : r.searchParams.set(a, JSON.stringify(t)), window.history.replaceState(window.history.state, "", r.toString());
+		} catch {}
+	}
+}, o = {
+	read: () => ({}),
+	write: () => {}
+}, s = "sessionStorage", c = (e) => {
+	e && e.mode && (s = e.mode);
+}, l = () => s, u = (e) => {
+	switch (e || s) {
+		case "localStorage": return r(() => window.localStorage);
+		case "urlParams": return a;
+		case "none": return o;
+		default: return r(() => window.sessionStorage);
+	}
+}, d = (e) => e ? typeof e == "string" ? e : e.query || e.get || e.list || JSON.stringify(e) : "grid", f = (e) => {
+	let t = e && e.persist || {}, n = t.mode || s, r = t.key || e && e.lsKey || d(e && e.endPoint);
+	return {
+		enabled: n !== "none",
+		mode: n,
+		key: r
+	};
+}, p = (e) => typeof e == "string" ? e : d(e), m = (e, t) => {
+	try {
+		let n = u(t).read(p(e));
+		return n && n.filter || {};
+	} catch {
+		return {};
+	}
+}, h = (e) => String(e ?? "").replace(/^\*+|\*+$/g, ""), g = (e) => e ? "*" + e + "*" : void 0;
+//#endregion
+export { c as configureGridPersistence, g as containsFilter, l as getGridPersistenceMode, u as getGridStore, m as getPersistedGridFilter, p as gridPersistenceKey, f as resolveGridPersistence, h as stripWildcards };

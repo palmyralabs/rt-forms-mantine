@@ -1,27 +1,24 @@
-import { jsxs as u, Fragment as m, jsx as c } from "react/jsx-runtime";
-import { useState as f } from "react";
-import { TextInput as S, rem as a } from "@mantine/core";
-import { I as d } from "../../../../chunks/index.js";
-const Q = (s) => {
-  const { width: p, queryRef: t, ...r } = s, [i, o] = f(""), n = r.visible != !1, h = (l) => {
-    const e = l.target.value;
-    o(e), t?.current && (e && e.length > 0 ? t.current.setQuickSearch(e + "*") : t.current.setQuickSearch(null));
-  };
-  return /* @__PURE__ */ u(m, { children: [
-    " ",
-    n && /* @__PURE__ */ c(
-      S,
-      {
-        value: i,
-        rightSection: /* @__PURE__ */ c(d, { style: { width: a(18), height: a(18) } }),
-        onChange: h,
-        className: "py-dataGrid-search-field",
-        placeholder: "Quick Search",
-        ...r
-      }
-    )
-  ] });
+import { r as e } from "../../../../chunks/io.js";
+import { TextInput as t, rem as n } from "@mantine/core";
+import { useState as r } from "react";
+import { Fragment as i, jsx as a, jsxs as o } from "react/jsx-runtime";
+//#region src/palmyra/mantine/grid/controls/QuickSearch.tsx
+var s = (s) => {
+	let { width: c, queryRef: l, ...u } = s, [d, f] = r(""), p = u.visible != 0;
+	return /* @__PURE__ */ o(i, { children: [" ", p && /* @__PURE__ */ a(t, {
+		value: d,
+		rightSection: /* @__PURE__ */ a(e, { style: {
+			width: n(18),
+			height: n(18)
+		} }),
+		onChange: (e) => {
+			let t = e.target.value;
+			f(t), l?.current && (t && t.length > 0 ? l.current.setQuickSearch(t + "*") : l.current.setQuickSearch(null));
+		},
+		className: "py-dataGrid-search-field",
+		placeholder: "Quick Search",
+		...u
+	})] });
 };
-export {
-  Q as QuickSearch
-};
+//#endregion
+export { s as QuickSearch };

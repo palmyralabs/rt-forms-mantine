@@ -11,5 +11,5 @@ export interface ColumnChooserButtonProps {
     width?: string;
     searchable?: boolean;
 }
-declare const ColumnChooserButton: (props: ColumnChooserButtonProps) => import("react/jsx-runtime").JSX.Element;
+declare const ColumnChooserButton: (props: ColumnChooserButtonProps) => import('react').JSX.Element;
 export { ColumnChooserButton };

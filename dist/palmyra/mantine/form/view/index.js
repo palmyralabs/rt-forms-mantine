@@ -1,12 +1,7 @@
+import { CopyableValue as e } from "./CopyableValue.js";
 import { MantineTextView as t } from "./MantineTextView.js";
 import { MantineOptionsView as n } from "./MantineOptionsView.js";
-import { MantineDateView as p } from "./MantineDateView.js";
-import { MantineLookupView as x } from "./MantineLookupView.js";
-import { MantineINRView as m } from "./MantineINRView.js";
-export {
-  p as MantineDateView,
-  m as MantineINRView,
-  x as MantineLookupView,
-  n as MantineOptionsView,
-  t as MantineTextView
-};
+import { MantineDateView as r } from "./MantineDateView.js";
+import { MantineLookupView as i } from "./MantineLookupView.js";
+import { t as a } from "../../../../chunks/MantineINRView.js";
+export { e as CopyableValue, r as MantineDateView, a as MantineINRView, i as MantineLookupView, n as MantineOptionsView, t as MantineTextView };

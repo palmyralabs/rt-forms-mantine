@@ -1,3 +1,3 @@
 import { NumberInputProps } from '@mantine/core';
-declare const NumberPickerInput: (props: NumberInputProps) => import("react/jsx-runtime").JSX.Element;
+declare const NumberPickerInput: (props: NumberInputProps) => import('react').JSX.Element;
 export { NumberPickerInput };

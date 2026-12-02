@@ -4,5 +4,6 @@ import { Ref } from 'react';
 import { ITextFieldDefinition } from './types';
 declare function MantineTextArea(props: ITextFieldDefinition & Omit<TextareaProps, 'ref'> & {
     ref?: Ref<ITextField>;
-}): import("react/jsx-runtime").JSX.Element;
+    showCount?: boolean;
+}): import('react').JSX.Element;
 export { MantineTextArea };

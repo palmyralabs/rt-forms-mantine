@@ -4,5 +4,5 @@ import { Ref } from 'react';
 import { IPinInputDefinition } from './types';
 declare function MantinePinInput(props: IPinInputDefinition & Omit<PinInputProps, 'ref'> & {
     ref?: Ref<ITextField>;
-}): import("react/jsx-runtime").JSX.Element;
+}): import('react').JSX.Element;
 export { MantinePinInput };

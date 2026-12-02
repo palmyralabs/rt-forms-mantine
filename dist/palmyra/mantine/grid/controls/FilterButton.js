@@ -1,21 +1,21 @@
-import { jsx as r } from "react/jsx-runtime";
-import { useRef as e } from "react";
-import { T as i } from "../../../../chunks/index2.js";
-import { FilterForm as n } from "../plugins/filter/FilterForm.js";
-import { DropdownButton as m } from "../../widget/DropdownButton.js";
-const c = (t) => {
-  const o = e(null);
-  return /* @__PURE__ */ r(
-    m,
-    {
-      title: "Filter",
-      ref: o,
-      PrefixAdornment: /* @__PURE__ */ r(i, {}),
-      width: t.width || "650",
-      children: /* @__PURE__ */ r(n, { ...t, onClose: () => o.current.close() })
-    }
-  );
+import { n as e } from "../../../../chunks/tb.js";
+import { FilterForm as t } from "../plugins/filter/FilterForm.js";
+import { DropdownButton as n } from "../../widget/DropdownButton.js";
+import { useRef as r } from "react";
+import { jsx as i } from "react/jsx-runtime";
+//#region src/palmyra/mantine/grid/controls/FilterButton.tsx
+var a = (a) => {
+	let o = r(null);
+	return /* @__PURE__ */ i(n, {
+		title: "Filter",
+		ref: o,
+		PrefixAdornment: /* @__PURE__ */ i(e, {}),
+		width: a.width || "650",
+		children: /* @__PURE__ */ i(t, {
+			...a,
+			onClose: () => o.current.close()
+		})
+	});
 };
-export {
-  c as FilterButton
-};
+//#endregion
+export { a as FilterButton };

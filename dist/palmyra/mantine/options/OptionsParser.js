@@ -1,33 +1,35 @@
-const v = (t, i) => {
-  if (t) {
-    var e = Object.keys(t);
-    if (e.length == 2) {
-      const l = Object.values[0];
-      var a = 0, r = 1;
-      return (l == "false" || l == "0" || l == 0 || l == "unchecked") && (a = 1, r = 0), {
-        checked: {
-          title: e[a],
-          value: t[e[a]]
-        },
-        unchecked: {
-          title: e[r],
-          value: t[e[r]]
-        }
-      };
-    } else
-      console.error("invalid options, must contain two keys - sample - "), console.error({ active: 1, inactive: 0 });
-  } else
-    return {
-      checked: {
-        title: i,
-        value: 1
-      },
-      unchecked: {
-        title: i,
-        value: 0
-      }
-    };
+//#region src/palmyra/mantine/options/OptionsParser.ts
+var e = (e, t) => {
+	if (e) {
+		var n = Object.keys(e);
+		if (n.length == 2) {
+			let t = Object.values[0];
+			var r = 0, i = 1;
+			return (t == "false" || t == "0" || t == 0 || t == "unchecked") && (r = 1, i = 0), {
+				checked: {
+					title: n[r],
+					value: e[n[r]]
+				},
+				unchecked: {
+					title: n[i],
+					value: e[n[i]]
+				}
+			};
+		}
+		console.error("invalid options, must contain two keys - sample - "), console.error({
+			active: 1,
+			inactive: 0
+		});
+	} else return {
+		checked: {
+			title: t,
+			value: 1
+		},
+		unchecked: {
+			title: t,
+			value: 0
+		}
+	};
 };
-export {
-  v as default
-};
+//#endregion
+export { e as default };
