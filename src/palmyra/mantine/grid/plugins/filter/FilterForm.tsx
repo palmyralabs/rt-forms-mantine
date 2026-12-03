@@ -12,7 +12,9 @@ import './FilterForm.css';
 interface FilterOptions extends DataGridPluginOptions {
     onClose?: (filter: any) => void,
     column?: 1 | 2 | 3,
-    defaultFilter?: Record<string, any>
+    defaultFilter?: Record<string, any>,
+    onFilter?: (filter: any) => void,
+    onReset?: () => void
 }
 
 const hasValue = (v: any): boolean => {
@@ -26,7 +28,7 @@ const hasValue = (v: any): boolean => {
 
 const FilterForm = (o: FilterOptions) => {
     const formattedFilterValue = o.queryRef.current.getCurrentFilter() || {};
-    const filterRef: RefObject<IForm> = useRef<IForm>(null);
+    const filterRef: RefObject<IForm | null> = useRef<IForm>(null);
     const defaultFilter = o.defaultFilter || {};
 
     const [canAct, setCanAct] = useState<boolean>(
@@ -55,7 +57,7 @@ const FilterForm = (o: FilterOptions) => {
         setValueByKey(k, formattedFilterValue, v);
     })
 
-    const setFilter = (d) => {
+    const setFilter = (d: any) => {
         if (o.queryRef.current) {
             o.queryRef.current.setFilter(d)
             onClose(d);
@@ -67,12 +69,13 @@ const FilterForm = (o: FilterOptions) => {
     const reset = () => {
         if (!hasAnyFieldValue()) return;
         setFilter({});
+        if (o.onReset) o.onReset();
     }
 
     const assignFilter = () => {
         if (!hasAnyFieldValue()) return;
-        const formData = filterRef.current.getData();
-        var filterData = {};
+        const formData = filterRef.current?.getData() || {};
+        var filterData: Record<string, any> = {};
 
         Object.entries(formData).map(([key, value]) => {
             if (hasValue(value)) {
@@ -83,6 +86,7 @@ const FilterForm = (o: FilterOptions) => {
         if (setFilter) {
             setFilter(filterData);
         };
+        if (o.onFilter) o.onFilter(filterData);
     };
 
     const fieldGroupColumn = o.column || 2;

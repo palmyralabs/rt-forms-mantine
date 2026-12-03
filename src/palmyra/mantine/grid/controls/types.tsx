@@ -32,6 +32,8 @@ interface IDataGridDefaultControlConfig {
     filters?: Record<string, any>,
     setFilters?: (filters: any) => void,
     onClearFilters?: () => void,
+    onFilter?: (filter: any) => void,
+    onReset?: () => void,
 }
 
 export type { IPluginBtnControl, IColumnChooserControl, IBackOption, IDataGridDefaultControlConfig }

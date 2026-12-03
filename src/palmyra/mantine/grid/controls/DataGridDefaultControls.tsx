@@ -18,7 +18,7 @@ const DataGridDefaultControls = (props: DataGridPluginOptions) => {
     return (<>
         {o.quickSearch && <QuickSearch width="200" queryRef={o.queryRef}
             columns={o.columns} {...pluginOptions.quickSearch} />}
-        <FilterButton {...o} />
+        <FilterButton {...o} onFilter={pluginOptions.onFilter} onReset={pluginOptions.onReset} />
         {showColumnChooser && <ColumnChooserButton columns={o.columns}
             tableRef={(o as any).tableRef}
             title={columnChooser.title} ungroupedLabel={columnChooser.ungroupedLabel}

@@ -96,7 +96,11 @@ const ServerGrid = () => {
     );
 
     const getOptions = (): IDataGridDefaultControlConfig => {
-        return { export: { disabled: false } }
+        return {
+            export: { disabled: false },
+            onFilter: (filter) => console.log('onFilter', filter),
+            onReset: () => console.log('onReset')
+        }
     }
 
     return <>
