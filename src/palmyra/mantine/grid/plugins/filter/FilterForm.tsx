@@ -4,7 +4,7 @@ import {
     FieldGroupContainer, IForm, PalmyraForm, convertToField
 } from "@palmyralabs/rt-forms";
 import { setValueByKey } from "@palmyralabs/ts-utils";
-import { RefObject, useRef } from "react";
+import { RefObject, useRef, useState } from "react";
 import { TbFilterShare, TbRefresh } from "react-icons/tb";
 import getField from "./FieldGenerator";
 import './FilterForm.css';
@@ -15,12 +15,32 @@ interface FilterOptions extends DataGridPluginOptions {
     defaultFilter?: Record<string, any>
 }
 
+const hasValue = (v: any): boolean => {
+    if (v === null || v === undefined || v === '') return false;
+    if (Array.isArray(v)) return v.some((x) => hasValue(x));
+    if (typeof v === 'object') {
+        return Object.values(v).some((x) => hasValue(x));
+    }
+    return true;
+}
+
 const FilterForm = (o: FilterOptions) => {
     const formattedFilterValue = o.queryRef.current.getCurrentFilter() || {};
     const filterRef: RefObject<IForm> = useRef<IForm>(null);
     const defaultFilter = o.defaultFilter || {};
 
+    const [canAct, setCanAct] = useState<boolean>(
+        () => Object.values(formattedFilterValue || {}).some((v) => hasValue(v))
+    );
+
     const columns: ColumnDefinition[] = convertToField(o.columns);
+
+    const recompute = () => setCanAct(hasAnyFieldValue());
+
+    const hasAnyFieldValue = (): boolean => {
+        const data = filterRef.current?.getData() || {};
+        return Object.values(data).some((v) => hasValue(v));
+    }
 
     const getFilterColumns = () => {
         return columns.map((column: ColumnDefinition, idx) => {
@@ -45,15 +65,17 @@ const FilterForm = (o: FilterOptions) => {
     }
 
     const reset = () => {
+        if (!hasAnyFieldValue()) return;
         setFilter({});
     }
 
     const assignFilter = () => {
+        if (!hasAnyFieldValue()) return;
         const formData = filterRef.current.getData();
         var filterData = {};
 
         Object.entries(formData).map(([key, value]) => {
-            if (value && value != '') {
+            if (hasValue(value)) {
                 filterData[key] = value;
             }
         })
@@ -66,7 +88,8 @@ const FilterForm = (o: FilterOptions) => {
     const fieldGroupColumn = o.column || 2;
 
     return <div onMouseDown={(e) => e.stopPropagation()} className="filter-container">
-        <div className="filter-form-scroll">
+        <div className="filter-form-scroll"
+            onChange={recompute} onInput={recompute} onClick={recompute} onBlur={recompute}>
             <PalmyraForm formData={formattedFilterValue} ref={filterRef}>
                 <FieldGroupContainer columns={fieldGroupColumn}>
                     {getFilterColumns()}
@@ -75,10 +98,10 @@ const FilterForm = (o: FilterOptions) => {
         </div>
 
         <div className="py-filter-button-container fixed-buttons">
-            <Button className='py-reset-button' onClick={reset} leftSection={<TbRefresh size={14} />}>
+            <Button className='py-reset-button' onClick={reset} disabled={!canAct} leftSection={<TbRefresh size={14} />}>
                 Reset
             </Button>
-            <Button className='py-filter-button' onClick={assignFilter} leftSection={<TbFilterShare size={14} />}>
+            <Button className='py-filter-button' onClick={assignFilter} disabled={!canAct} leftSection={<TbFilterShare size={14} />}>
                 Filter
             </Button>
         </div>

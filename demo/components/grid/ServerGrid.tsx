@@ -6,7 +6,7 @@ import { ActionIcon, Badge, Button, CloseButton, Group, Loader, Paper, Segmented
 import { FiChevronLeft, FiChevronRight } from "react-icons/fi";
 
 const GridLoader = () => (
-    <Paper withBorder radius="xl" px="lg" py="sm" shadow="md">
+    <Paper withBorder radius="xl" px="lg" py="sm" shadow="md"> 
         <Group gap="sm" wrap="nowrap">
             <Loader size="sm" type="dots" color="grape" />
             <Text size="sm" fw={600} c="grape">Fetching data, please wait…</Text>
@@ -44,19 +44,20 @@ function MyPagination(o: DataGridPluginOptions & { ref?: RefObject<{ refresh: ()
     );
 }
 
-const columns: (ColumnDefinition & { pin?: 'left' | 'right' })[] = [
+const columns: ColumnDefinition[] = [
     {
         attribute: 'displayName', label: 'name', type: 'string', searchable: true, sortable: true,
-        width: '220px'
+        width: '220px',enableColumnFilter: true
     },
     { attribute: 'loginName', label: 'loginName', type: 'string', searchable: true,
          sortable: true, width: '220px' },
     { attribute: 'phoneNumber', label: 'Phone Number', type: 'string', searchable: true, sortable: true, width: '200px' },
     { attribute: 'email', label: 'Email', type: 'string', width: '240px' },
-    { attribute: 'dob', label: 'Date of Birth', type: 'date', searchable: true, sortable: true, width: '200px' },
+    { attribute: 'dob', label: 'Date of Birth', type: 'date', searchable: true, 
+        sortable: true, width: '200px', serverPattern: 'yyyy-MM-dd' , displayPattern: 'YYYY-MM-DD ', enableColumnFilter: true},
     {
         attribute: 'userType.userType', label: 'User Type', type: 'string', searchable: true,
-        sortable: true, width: '200px'
+        sortable: true, width: '200px',
     }
 ]
 
@@ -136,13 +137,14 @@ const ServerGrid = () => {
                 </Group>
             </Group>
             <GridX key={baseUrl + '|' + endPoint} columns={columns} endPoint={endPoint} lsKey="uniqueKey"
-                filter={gridFilter}
+                filter={gridFilter} 
                 selectable="multi" idProperty="id"
                 defaultSelectBy={{ attribute: 'loginName', values: ['satish', 'adarsh'] }}
-                isRowSelectable={(row: any) => selected.includes(row.id)}
-                onSelectionChange={(rows) => setSelected(rows)}
+                // isRowSelectable={(row: any) => selected.includes(row.id)}
+                // onSelectionChange={(rows) => setSelected(rows)}
                 onRowClick={(row: any) => setViewRow(row)}
-                expandable={!groupBy} accordion expandRef={expandRef}
+                // expandable={!groupBy} 
+                accordion expandRef={expandRef}
                 renderDetail={(row) => (
                     <Group gap="xl">
                         <Text size="sm"><b>Email:</b> {row.email || '—'}</Text>
@@ -159,8 +161,8 @@ const ServerGrid = () => {
                 getPluginOptions={getOptions}
                 DataGridControls={DataGridDefaultControls}
                 // DataGridPagination={MyPagination}
-                paginationPosition="top"
-                paginationOptions={{ pageSizePosition: 'right', keyboardNavigation: true, responsive: true, showGoTo: true, disableOnLoading: true }}
+                // paginationPosition="top" 
+                paginationOptions={{ pageSizePosition: 'right', keyboardNavigation: true, responsive: true, showGoTo: false, disableOnLoading: true ,variant:'default'}}
                 loadingOverlay
                 loader={<GridLoader />}
                 pageSize={[20, 30, 1000]}

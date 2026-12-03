@@ -1,12 +1,10 @@
 import { ColumnDefinition, StoreFactoryContext } from "@palmyralabs/rt-forms";
 import { PalmyraStoreFactory } from "@palmyralabs/palmyra-wire";
-import { useMemo, useRef, useState } from "react";
-import { ActionIcon, Badge, Button, CloseButton, Group, Paper, ScrollArea, SegmentedControl, Switch, Table, Text, TextInput, Tooltip, UnstyledButton } from "@mantine/core";
-import { FiCornerUpLeft, FiCornerUpRight, FiEdit2, FiRotateCcw, FiSave } from "react-icons/fi";
-import { EditedCell, ICellEditorConfig, IEditableGridRef, PalmyraEditGrid, setByPath } from "../../../src/palmyra/mantine/grid";
+import { useMemo, useState } from "react";
+import { Button, Group, SegmentedControl, Switch, Text, TextInput } from "@mantine/core";
+import { FiEdit2 } from "react-icons/fi";
+import { EditGridToolbar, ICellEditorConfig, PalmyraEditGrid, setByPath, useEditGridController } from "../../../src/palmyra/mantine/grid";
 import { LookupConfig } from "../LookupConfig";
-
-const fmt = (v: any) => v == null || v === '' ? '—' : typeof v === 'object' ? JSON.stringify(v) : String(v);
 
 const columns: ColumnDefinition[] = [
     { attribute: 'displayName', label: 'Name', type: 'string', searchable: true, sortable: true },
@@ -62,40 +60,9 @@ const ServerEditGrid = () => {
     };
 
     const [mode, setMode] = useState<'batch' | 'cell'>('batch');
-    const [dirtyCount, setDirtyCount] = useState(0);
-    const [cells, setCells] = useState<EditedCell[]>([]);
-    const [showList, setShowList] = useState(false);
-    const [saving, setSaving] = useState(false);
-    const [invalidCount, setInvalidCount] = useState(0);
-    const [lockAdmin, setLockAdmin] = useState(true);
     const [rowEdit, setRowEdit] = useState(false);
-    const [canUndo, setCanUndo] = useState(false);
-    const [canRedo, setCanRedo] = useState(false);
-    const editGridRef: any = useRef<IEditableGridRef>(null);
 
-    const isCellEditable = (row: any, _attribute: string): boolean => {
-        // if (lockAdmin && String(row.loginName || '').toLowerCase().includes('admin')) return false;
-
-        if (
-            (row.phoneNumber == null || row.phoneNumber === "")) {
-            return true;
-        }
-        return false;
-    };
-
-    const myDiscard = () => editGridRef.current?.discard();
-    const mySave = () => {
-        setSaving(true);
-        Promise.resolve(editGridRef.current?.save())
-            .then(() => console.log('saved via custom button'))
-            .catch((e) => console.log('save failed', e?.message))
-            .finally(() => setSaving(false));
-    };
-
-    const groups = Object.values(cells.reduce((acc: Record<string, { id: string, row: any, cells: EditedCell[] }>, c) => {
-        (acc[c.id] ||= { id: c.id, row: c.row, cells: [] }).cells.push(c);
-        return acc;
-    }, {}));
+    const editCtrl = useEditGridController();
 
     return (
         <StoreFactoryContext.Provider value={storeFactory}>
@@ -106,79 +73,20 @@ const ServerEditGrid = () => {
                     <Text size="sm">Save mode</Text>
                     <SegmentedControl size="xs" value={mode} onChange={(v) => setMode(v as any)}
                         data={[{ label: 'Batch (Save all)', value: 'batch' }, { label: 'Cell (auto-save)', value: 'cell' }]} />
-                    <Switch size="sm" label="Lock admin rows" checked={lockAdmin}
-                        onChange={(e) => setLockAdmin(e.currentTarget.checked)} />
                     <Switch size="sm" label="Full-row edit" checked={rowEdit}
                         onChange={(e) => setRowEdit(e.currentTarget.checked)} />
                 </Group>
-                <Group gap="xs">
-                    <Tooltip label="Undo" withArrow>
-                        <ActionIcon variant="default" size="sm" aria-label="Undo"
-                            disabled={!canUndo} onClick={() => editGridRef.current?.undo()}><FiCornerUpLeft size={14} /></ActionIcon>
-                    </Tooltip>
-                    <Tooltip label="Redo" withArrow>
-                        <ActionIcon variant="default" size="sm" aria-label="Redo"
-                            disabled={!canRedo} onClick={() => editGridRef.current?.redo()}><FiCornerUpRight size={14} /></ActionIcon>
-                    </Tooltip>
-                    {invalidCount > 0 && (
-                        <Badge size="lg" color="red" variant="light">{invalidCount} invalid</Badge>
-                    )}
-                    <UnstyledButton onClick={() => setShowList((s) => !s)} disabled={!dirtyCount}>
-                        <Badge size="lg" variant="light" color={dirtyCount ? 'orange' : 'gray'}>
-                            {dirtyCount} dirty cell{dirtyCount === 1 ? '' : 's'} ▾
-                            {groups.length} dirty row{groups.length === 1 ? '' : 's'} ▾
-                        </Badge>
-                    </UnstyledButton>
-                    <Button size="xs" variant="default" leftSection={<FiRotateCcw size={14} />}
-                        disabled={!dirtyCount || saving} onClick={myDiscard}>My Discard</Button>
-                    <Button size="xs" color="teal" leftSection={<FiSave size={14} />}
-                        loading={saving} disabled={!dirtyCount || invalidCount > 0} onClick={mySave}>My Save</Button>
-                </Group>
+                <EditGridToolbar controller={editCtrl}  compact
+                    getRowLabel={(row, id) => row?.displayName || '#' + id} />
             </Group>
 
-            {showList && groups.length > 0 && (
-                <Paper withBorder radius="md" p="xs" mb="sm">
-                    <Group justify="space-between" mb={6}>
-                        <Text size="sm" fw={600}>Edited rows ({groups.length}) · {cells.length} cells</Text>
-                        <CloseButton size="sm" onClick={() => setShowList(false)} aria-label="Close list" />
-                    </Group>
-                    <ScrollArea.Autosize mah={300}>
-                        <Table withTableBorder withColumnBorders stickyHeader verticalSpacing={4} horizontalSpacing={8}>
-                            <Table.Thead>
-                                <Table.Tr>
-                                    <Table.Th>Row</Table.Th>
-                                    <Table.Th>Field</Table.Th>
-                                    <Table.Th>Old</Table.Th>
-                                    <Table.Th>New</Table.Th>
-                                </Table.Tr>
-                            </Table.Thead>
-                            <Table.Tbody>
-                                {groups.flatMap((g) => g.cells.map((c, idx) => (
-                                    <Table.Tr key={g.id + '::' + c.attribute}>
-                                        {idx === 0 && (
-                                            <Table.Td rowSpan={g.cells.length}>
-                                                <Text size="xs" fw={600}>{g.row?.displayName || '#' + g.id}</Text>
-                                                <Text size="xs" c="dimmed">#{g.id} · {g.cells.length} change{g.cells.length === 1 ? '' : 's'}</Text>
-                                            </Table.Td>
-                                        )}
-                                        <Table.Td><Text size="xs" fw={500}>{c.attribute}</Text></Table.Td>
-                                        <Table.Td><Text size="xs" c="dimmed" td="line-through">{fmt(c.oldValue)}</Text></Table.Td>
-                                        <Table.Td><Text size="xs" fw={600}>{fmt(c.value)}</Text></Table.Td>
-                                    </Table.Tr>
-                                )))}
-                            </Table.Tbody>
-                        </Table>
-                    </ScrollArea.Autosize>
-                </Paper>
-            )}
-
             <PalmyraEditGrid
+                {...editCtrl.gridProps}
                 key={baseUrl + ':' + endPoint + ':' + mode + ':' + rowEdit}
                 columns={columns}
                 endPoint={endPointObj}
                 lsKey="editGridKey"
                 mode={mode} showEditToolbar={false}
-                editGridRef={editGridRef}
                 rowEdit={rowEdit}
                 renderRowActions={({ editing, saving, edit, save, cancel }) => editing
                     ? (
@@ -193,13 +101,6 @@ const ServerEditGrid = () => {
                 onRowSaveSuccess={(_row, changes) => console.log('row saved', changes)}
                 editors={editors} showUndoRedo={false}
                 editableColumns={['displayName', 'phoneNumber', 'dob', 'userType.userType']}
-                // isCellEditable={isCellEditable}
-                onDirtyChange={(rows, editedCells) => {
-                    setDirtyCount(rows.reduce((n, r) => n + Object.keys(r.changes).length, 0));
-                    setCells(editedCells);
-                }}
-                onValidityChange={(errs) => setInvalidCount(errs.length)}
-                onHistoryChange={(h) => { setCanUndo(h.canUndo); setCanRedo(h.canRedo); }}
                 onBatchSave={(rows) => {
                     console.log('batch save', rows);
                     return Promise.all(rows.map((r) => putRow(r.id, r.changes)));
@@ -210,7 +111,7 @@ const ServerEditGrid = () => {
                 quickSearch="code"
                 pagination={{ ignoreSinglePage: false }}
                 paginationPosition="top"
-                paginationOptions={{ pageSizePosition: 'right', responsive: true, showGoTo: true }}
+                paginationOptions={{ pageSizePosition: 'right', responsive: true, showGoTo: true, variant: 'secondary' }}
                 pageSize={[20, 30, 50]} />
         </StoreFactoryContext.Provider>
     );
