@@ -51,7 +51,11 @@ const FilterForm = (o: FilterOptions) => {
 
     const helperContent = helper?.customizedHelper || <HelperGuide />;
 
-    const toggleHelper = () => setShowHelp((prev) => !prev);
+    const toggleHelper = () =>{
+        if(helperView==="inline"){
+         setShowHelp((prev) => !prev)
+        }
+    }
 
     const onFilterCb = plugin?.onFilter || o.onFilter;
     const onResetCb = plugin?.onReset || o.onReset;
