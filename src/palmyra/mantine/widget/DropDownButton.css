@@ -11,7 +11,7 @@
 }
 
 .py-popover-dropdown {
-  max-height: 400px;
+  max-height: min(80vh, 600px);
   overflow-y: auto;
   padding: 0px;
 }

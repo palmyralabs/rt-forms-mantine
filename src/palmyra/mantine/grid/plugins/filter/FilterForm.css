@@ -9,8 +9,26 @@
 .py-filter-button-container {
     padding: 15px 0px;
     display: flex;
-    justify-content: end;
+    align-items: center;
+    justify-content: space-between;
     gap: 10px;
+}
+
+.py-filter-button-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.py-filter-button-right {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+.py-filter-button-left .filter-help-toggle {
+    margin: 0;
 }
 
 .py-filter-button,
@@ -49,12 +67,20 @@
 .fixed-buttons {
     position: sticky;
     bottom: 0;
+    flex-shrink: 0;
     background: #fff;
     padding: 12px;
     border-top: 1px solid #e5e5e5;
     display: flex;
     gap: 10px;
     z-index: 10;
+}
+
+.fixed-buttons.buttons-top {
+    top: 0;
+    bottom: auto;
+    border-top: none;
+    border-bottom: 1px solid #e5e5e5;
 }
 
 .filter-form-header {
@@ -65,10 +91,18 @@
 .filter-container {
     display: flex;
     flex-direction: column;
-    height: 100%;
+    max-height: min(80vh, 600px);
     min-height: 0;
     background: #ffffff;
     overflow: hidden;
+}
+
+.filter-container>div {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
 }
 
 
@@ -175,7 +209,8 @@
 .filter-guide-wrapper.expanded {
     max-height: 650px;
     opacity: 1;
-    overflow-y: auto;
+    overflow-y: visible;
+    flex-shrink: 0;
 }
 
 .filter-guide {
@@ -346,8 +381,8 @@
 }
 
 .filter-form-scroll {
-    height: 100%;
-    overflow-y: auto;
+    flex: 0 0 auto;
+    overflow: visible;
     padding: 12px;
 }
 
@@ -436,5 +471,6 @@
 .filter-guide-wrapper.expanded {
     max-height: 650px;
     opacity: 1;
-    overflow-y: auto;
+    overflow-y: visible;
+    flex-shrink: 0;
 }

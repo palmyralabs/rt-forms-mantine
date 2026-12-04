@@ -1,5 +1,5 @@
 
-import { Button, Drawer, Modal, Popover } from "@mantine/core";
+import { Button, Drawer, Modal, HoverCard } from "@mantine/core";
 import {
     ColumnDefinition, DataGridPluginOptions,
     FieldGroupContainer, IForm, PalmyraForm, convertToField
@@ -10,7 +10,7 @@ import { TbFilterShare, TbRefresh } from "react-icons/tb";
 import getField from "./FieldGenerator";
 import { IFilterGroupController } from "../../base/useFilterGroups";
 import './FilterForm.css';
-import { IPluginHelperControl } from "../../controls";
+import { IPluginHelperControl, FilterButtonPosition } from "../../controls";
 import { HelperGuide } from "./HelperGuide";
 
 interface FilterOptions extends DataGridPluginOptions {
@@ -20,7 +20,8 @@ interface FilterOptions extends DataGridPluginOptions {
     onFilter?: (filter: any, controller?: IFilterGroupController) => void,
     onReset?: (controller?: IFilterGroupController) => void,
     filterController?: IFilterGroupController,
-    helper?: IPluginHelperControl;
+    helper?: IPluginHelperControl,
+    buttonPosition?: FilterButtonPosition,
 }
 
 const hasValue = (v: any): boolean => {
@@ -43,12 +44,16 @@ const FilterForm = (o: FilterOptions) => {
     const [showHelp, setShowHelp] = useState(false);
 
     const plugin = o.getPluginOptions ? o.getPluginOptions() : "";
-    const helper = plugin?.helper || o.helper;
-    const helperView = helper?.viewType || "modal";
+    const helper = plugin?.filter?.helper || plugin?.helper || o.helper;
+    const helperView = helper?.viewType || "popover";
+    const buttonPosition = plugin?.filter?.buttonPosition || o.buttonPosition || "bottom";
 
     const helperContent = helper?.customizedHelper || <HelperGuide />;
 
     const toggleHelper = () => setShowHelp((prev) => !prev);
+
+    const onFilterCb = plugin?.onFilter || o.onFilter;
+    const onResetCb = plugin?.onReset || o.onReset;
 
     const [canAct, setCanAct] = useState<boolean>(
         () => Object.values(formattedFilterValue || {}).some((v) => hasValue(v))
@@ -65,7 +70,10 @@ const FilterForm = (o: FilterOptions) => {
 
     const getFilterColumns = () => {
         return columns.map((column: ColumnDefinition) => {
-            return getField(column, column.label);
+            const col: any = column;
+            const placeholder = col.placeholder
+                || (typeof column.label === 'string' ? `Enter ${column.label}` : undefined);
+            return getField({ ...col, placeholder }, column.label);
         });
     }
 
@@ -101,7 +109,7 @@ const FilterForm = (o: FilterOptions) => {
             setFilter({});
         }
 
-        if (o.onReset) o.onReset(filterController);
+        if (onResetCb) onResetCb(filterController);
     }
 
     const assignFilter = () => {
@@ -118,12 +126,11 @@ const FilterForm = (o: FilterOptions) => {
 
         setFilter(filterData);
 
-        if (o.onFilter) o.onFilter(filterData, filterController);
+        if (onFilterCb) onFilterCb(filterData, filterController);
     };
 
     const fieldGroupColumn = o.column || 2;
 
-    // Common Help Button
     const HelpBtn = (
         <button
             type="button"
@@ -134,46 +141,33 @@ const FilterForm = (o: FilterOptions) => {
         </button>
     );
 
-    const renderHelper = () => {
+    const renderHelpButton = () => {
         if (!helper?.visible) return null;
-
-        if (helperView === "inline") {
-            return (
-                <div>
-                    {HelpBtn}
-                    <div className={`filter-guide-wrapper ${showHelp ? "expanded" : ""}`}>
-                        {helperContent}
-                    </div>
-                </div>
-            );
-        }
 
         if (helperView === "popover") {
             return (
-                <Popover
+                <HoverCard
                     position="bottom-start"
                     shadow="md"
                     width={500}
                     withArrow
                     withinPortal
                     zIndex={999}
-                    trigger="hover"
                     openDelay={200}
                     closeDelay={300}
-                    hoverDelay={200}
                 >
-                    <Popover.Target>
+                    <HoverCard.Target>
                         <span style={{ display: "inline-flex" }}>
                             {HelpBtn}
                         </span>
-                    </Popover.Target>
+                    </HoverCard.Target>
 
-                    <Popover.Dropdown>
+                    <HoverCard.Dropdown>
                         <div className="filter-helper-popup">
                             {helperContent}
                         </div>
-                    </Popover.Dropdown>
-                </Popover>
+                    </HoverCard.Dropdown>
+                </HoverCard>
             );
         }
 
@@ -219,13 +213,50 @@ const FilterForm = (o: FilterOptions) => {
             );
         }
 
-        return null;
+        return HelpBtn;
     };
+
+    const inlineGuide = helper?.visible === true && helperView === "inline"
+        ? (
+            <div className={`filter-guide-wrapper ${showHelp ? "expanded" : ""}`}>
+                {helperContent}
+            </div>
+        )
+        : null;
+
+    const buttonBar = (
+        <div className={`py-filter-button-container fixed-buttons ${buttonPosition === "top" ? "buttons-top" : "buttons-bottom"}`}>
+            <div className="py-filter-button-left">
+                {renderHelpButton()}
+            </div>
+            <div className="py-filter-button-right">
+                <Button
+                    className="py-reset-button"
+                    onClick={reset}
+                    disabled={!canAct}
+                    leftSection={<TbRefresh size={14} />}
+                >
+                    Reset
+                </Button>
+
+                <Button
+                    className="py-filter-button"
+                    onClick={assignFilter}
+                    disabled={!canAct}
+                    leftSection={<TbFilterShare size={14} />}
+                >
+                    Filter
+                </Button>
+            </div>
+        </div>
+    );
 
     return (
         <div onMouseDown={(e) => e.stopPropagation()} className="filter-container">
             <div>
-                {helper?.visible === true && renderHelper()}
+                {buttonPosition === "top" && buttonBar}
+
+                {inlineGuide}
 
                 <div
                     className="filter-form-scroll"
@@ -241,25 +272,7 @@ const FilterForm = (o: FilterOptions) => {
                     </PalmyraForm>
                 </div>
 
-                <div className="py-filter-button-container fixed-buttons">
-                    <Button
-                        className="py-reset-button"
-                        onClick={reset}
-                        disabled={!canAct}
-                        leftSection={<TbRefresh size={14} />}
-                    >
-                        Reset
-                    </Button>
-
-                    <Button
-                        className="py-filter-button"
-                        onClick={assignFilter}
-                        disabled={!canAct}
-                        leftSection={<TbFilterShare size={14} />}
-                    >
-                        Filter
-                    </Button>
-                </div>
+                {buttonPosition !== "top" && buttonBar}
             </div>
         </div>
     );

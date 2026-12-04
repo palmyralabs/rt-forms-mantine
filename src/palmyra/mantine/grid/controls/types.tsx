@@ -22,11 +22,17 @@ interface IBackOption {
     onClick?: () => void,
 }
 
-type HelperViewType = "inline" | "popup" | "modal" | "drawer" | "popover";
+type HelperViewType = "inline" | "modal" | "drawer" | "popover";
 interface IPluginHelperControl {
     visible?: boolean,
     customizedHelper?: ReactNode;
     viewType?: HelperViewType;
+}
+
+type FilterButtonPosition = "top" | "bottom";
+interface IFilterControl extends IPluginBtnControl {
+    helper?: IPluginHelperControl,
+    buttonPosition?: FilterButtonPosition,
 }
 
 interface IDataGridDefaultControlConfig {
@@ -35,6 +41,7 @@ interface IDataGridDefaultControlConfig {
     quickSearch?: IQuickSearchControl,
     columnChooser?: IColumnChooserControl,
 
+    filter?: IFilterControl,
     filterField?: ReactNode,
     customBtn?: ReactNode,
     aclCode?: string,
@@ -45,10 +52,8 @@ interface IDataGridDefaultControlConfig {
     setFilters?: (filters: any) => void,
     onClearFilters?: () => void,
     onFilter?: (filter: any, controller?: IFilterGroupController) => void,
-    onReset?: (controller?: IFilterGroupController) => void,
-    filterHeader?: ReactNode,
-    helper?: IPluginHelperControl;
+    onReset?: (controller?: IFilterGroupController) => void
 }
 
 
-export type { IPluginBtnControl, IQuickSearchControl, IColumnChooserControl, IBackOption, IDataGridDefaultControlConfig, IPluginHelperControl }
+export type { IPluginBtnControl, IQuickSearchControl, IColumnChooserControl, IBackOption, IDataGridDefaultControlConfig, IPluginHelperControl, IFilterControl, FilterButtonPosition }

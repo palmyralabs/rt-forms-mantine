@@ -14,6 +14,8 @@ const DataGridDefaultControls = (props: DataGridPluginOptions) => {
     const columnChooser = pluginOptions.columnChooser || {};
     const showColumnChooser = columnChooser.visible !== false
         && Array.isArray(o.columns) && o.columns.length > 0;
+    const filterCfg = pluginOptions.filter || {};
+    const showFilter = filterCfg.visible !== false;
     const FilterLet: any = pluginOptions?.filterField;
     return (<>
         {o.quickSearch && <QuickSearch width="200" queryRef={o.queryRef}
@@ -24,7 +26,7 @@ const DataGridDefaultControls = (props: DataGridPluginOptions) => {
                 {FilterLet}
             </div>
         )}
-        <FilterButton {...o}  getPluginOptions={getPluginOptions}/>
+        {showFilter && <FilterButton {...o} getPluginOptions={getPluginOptions} />}
         {showColumnChooser && <ColumnChooserButton columns={o.columns}
             tableRef={(o as any).tableRef}
             title={columnChooser.title} ungroupedLabel={columnChooser.ungroupedLabel}

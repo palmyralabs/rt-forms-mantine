@@ -172,6 +172,7 @@ const ServerGrid = () => {
             onReset: () => {
                 console.log('onReset');
             },
+            filter: { helper: { visible: true },buttonPosition:'top' },
             quickSearch: { placeholder: 'Search name, email…' }
         }
     }

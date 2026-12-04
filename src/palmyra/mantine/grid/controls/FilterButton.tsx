@@ -12,8 +12,10 @@ interface IFilterInput extends DataGridPluginOptions{
 
 const FilterButton = (o: IFilterInput) => {
     const buttonRef = useRef<IDropdown>(null);
+    const plugin = o.getPluginOptions ? o.getPluginOptions() : undefined;
+    const filterCfg = plugin?.filter || {};
 
-    return (<DropdownButton title="Filter" ref={buttonRef}
+    return (<DropdownButton title="Filter" ref={buttonRef} disabled={filterCfg.disabled}
         PrefixAdornment={<TbFilterShare />} width={o.width || '650'}>
         <FilterForm {...o} onClose={() => buttonRef.current.close()} />
     </DropdownButton>)
