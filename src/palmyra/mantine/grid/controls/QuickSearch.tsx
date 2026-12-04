@@ -2,12 +2,14 @@ import { useEffect, useRef, useState } from "react"
 import { IPluginBtnControl } from "./types";
 import { DataGridPluginOptions } from "@palmyralabs/rt-forms";
 import { TextInput, rem } from "@mantine/core";
-import { IoMdSearch } from "react-icons/io";
+import { IoMdSearch, IoMdClose } from "react-icons/io";
 import { IFilterGroupController } from "../base/useFilterGroups";
+import "./QuickSearch.css";
 
 interface IQuickSearchOptions extends Pick<DataGridPluginOptions, 'queryRef' | 'columns'>, IPluginBtnControl {
     width: string,
     attribute?: string,
+    placeholder?: string,
     filterController?: IFilterGroupController
 }
 
@@ -16,11 +18,12 @@ export type TextFieldVariants = 'outlined' | 'standard' | 'filled';
 type TextFieldProps = React.ComponentProps<typeof TextInput>
 
 const QuickSearch = (options: IQuickSearchOptions & TextFieldProps) => {
-    const { width, queryRef, columns, attribute, filterController, visible: visibleProp, ...rest } = options;
+    const { width, queryRef, columns, attribute, filterController, visible: visibleProp, placeholder, ...rest } = options;
     const [searchText, setSearchText] = useState<string>('');
     const searchTextRef = useRef<string>('');
     searchTextRef.current = searchText;
     const visible = visibleProp != false;
+    const hasText = searchText.length > 0;
 
     useEffect(() => {
         if (!filterController) return;
@@ -31,17 +34,16 @@ const QuickSearch = (options: IQuickSearchOptions & TextFieldProps) => {
         });
     }, [filterController]);
 
-    const onSearchTextChange = (event: any) => {
-        const val: string = event.target.value;
+    const applySearch = (val: string) => {
         setSearchText(val);
-        const hasText = val && val.length > 0;
+        const has = val && val.length > 0;
 
         if (filterController && attribute) {
-            filterController.onChange('quickSearch', hasText ? { [attribute]: val + '*' } : {});
+            filterController.onChange('quickSearch', has ? { [attribute]: val + '*' } : {});
             return;
         }
         if (queryRef?.current) {
-            if (hasText)
+            if (has)
                 queryRef.current.setQuickSearch(val + '*');
             else {
                 queryRef.current.setQuickSearch(null);
@@ -49,13 +51,33 @@ const QuickSearch = (options: IQuickSearchOptions & TextFieldProps) => {
         }
     };
 
+    const onSearchTextChange = (event: any) => {
+        applySearch(event.target.value);
+    };
+
+    const clearSearch = () => {
+        applySearch('');
+    };
+
     return <> {visible &&
         <TextInput
             value={searchText}
-            rightSection={<IoMdSearch style={{ width: rem(18), height: rem(18) }}/>}
+            rightSection={
+                <span className="py-quicksearch-adornment">
+                    <IoMdSearch
+                        className={"py-quicksearch-icon py-quicksearch-search" + (hasText ? " is-hidden" : "")}
+                        style={{ width: rem(18), height: rem(18) }} />
+                    <IoMdClose
+                        role="button"
+                        aria-label="Clear search"
+                        onClick={clearSearch}
+                        className={"py-quicksearch-icon py-quicksearch-clear" + (hasText ? " is-visible" : "")}
+                        style={{ width: rem(18), height: rem(18) }} />
+                </span>
+            }
             onChange={onSearchTextChange}
             className="py-dataGrid-search-field"
-            placeholder="Quick Search"
+            placeholder={placeholder || 'Quick Search'}
             {...rest}
         />
     }</>

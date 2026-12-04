@@ -59,7 +59,7 @@ const columns: ColumnDefinition[] = [
     },
     {
         attribute: 'loginName', label: 'loginName', type: 'string', searchable: true,
-        sortable: true, width: '220px',quickSearch: true,
+        sortable: true, width: '220px', quickSearch: true,
     },
     { attribute: 'phoneNumber', label: 'Phone Number', type: 'string', searchable: true, sortable: true, width: '200px' },
     { attribute: 'email', label: 'Email', type: 'string', width: '240px' },
@@ -105,7 +105,7 @@ const ServerGrid = () => {
         const c = filterCtrlRef.current;
         if (!c) return;
         coordinating.current = true;
-        console.log('oooo filter:', e.action, e.group, e.value,e.action === 'apply' && e.group === 'filter')
+        console.log('oooo filter:', e.action, e.group, e.value, e.action === 'apply' && e.group === 'filter')
         try {
             const hasValue = Object.keys(e.value || {}).length > 0;
             if (e.action === 'change' && e.group === 'quickSearch' && hasValue) {
@@ -126,10 +126,10 @@ const ServerGrid = () => {
                 c.reset('quickSearch');
                 clearSearchField();
             } else if ((e.action === 'apply' || e.action === 'add') && e.group === 'filter') {
-    c.reset('quickSearch');
-    c.reset('search');     // clears the search group NOW → refetch without loginName
-    clearSearchField();    // clears the Login Name textbox (setFilter({}) + remount)
-}
+                c.reset('quickSearch');
+                c.reset('search');     // clears the search group NOW → refetch without loginName
+                clearSearchField();    // clears the Login Name textbox (setFilter({}) + remount)
+            }
         }
         finally {
             coordinating.current = false;
@@ -171,12 +171,13 @@ const ServerGrid = () => {
             },
             onReset: () => {
                 console.log('onReset');
-            }
+            },
+            quickSearch: { placeholder: 'Search name, email…' }
         }
     }
 
     // console.log(events,'events')
-console.log('fil',filter,'grid fil',gridFilter)
+    console.log('fil', filter, 'grid fil', gridFilter)
     return <>
         <StoreFactoryContext.Provider value={storeFactory}>
             <LookupConfig baseUrl={baseUrl} endPoint={endPoint} endPoints={GRID_ENDPOINTS}

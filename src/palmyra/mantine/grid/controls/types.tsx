@@ -12,6 +12,10 @@ interface IColumnChooserControl extends IPluginBtnControl {
     width?: string,
 }
 
+interface IQuickSearchControl extends IPluginBtnControl {
+    placeholder?: string,
+}
+
 interface IBackOption {
     visible?: boolean,
     label?: string,
@@ -21,7 +25,7 @@ interface IBackOption {
 interface IDataGridDefaultControlConfig {
     add?: IPluginBtnControl,
     export?: IPluginBtnControl,
-    quickSearch?: IPluginBtnControl,
+    quickSearch?: IQuickSearchControl,
     columnChooser?: IColumnChooserControl,
 
     filterField?: ReactNode,
@@ -37,4 +41,4 @@ interface IDataGridDefaultControlConfig {
     onReset?: (controller?: IFilterGroupController) => void,
 }
 
-export type { IPluginBtnControl, IColumnChooserControl, IBackOption, IDataGridDefaultControlConfig }
+export type { IPluginBtnControl, IQuickSearchControl, IColumnChooserControl, IBackOption, IDataGridDefaultControlConfig }
