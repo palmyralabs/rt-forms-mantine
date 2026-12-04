@@ -14,10 +14,16 @@ const DataGridDefaultControls = (props: DataGridPluginOptions) => {
     const columnChooser = pluginOptions.columnChooser || {};
     const showColumnChooser = columnChooser.visible !== false
         && Array.isArray(o.columns) && o.columns.length > 0;
-
+    const FilterLet: any = pluginOptions?.filterField;
     return (<>
         {o.quickSearch && <QuickSearch width="200" queryRef={o.queryRef}
-            columns={o.columns} {...pluginOptions.quickSearch} />}
+            columns={o.columns} attribute={typeof o.quickSearch === 'string' ? o.quickSearch : undefined}
+            filterController={(o as any).filterController} {...pluginOptions.quickSearch} />}
+        {FilterLet && (
+            <div className="flex items-center gap-1.5">
+                {FilterLet}
+            </div>
+        )}
         <FilterButton {...o} onFilter={pluginOptions.onFilter} onReset={pluginOptions.onReset} />
         {showColumnChooser && <ColumnChooserButton columns={o.columns}
             tableRef={(o as any).tableRef}

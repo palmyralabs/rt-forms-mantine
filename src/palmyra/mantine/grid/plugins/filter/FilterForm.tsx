@@ -7,14 +7,16 @@ import { setValueByKey } from "@palmyralabs/ts-utils";
 import { RefObject, useRef, useState } from "react";
 import { TbFilterShare, TbRefresh } from "react-icons/tb";
 import getField from "./FieldGenerator";
+import { IFilterGroupController } from "../../base/useFilterGroups";
 import './FilterForm.css';
 
 interface FilterOptions extends DataGridPluginOptions {
     onClose?: (filter: any) => void,
     column?: 1 | 2 | 3,
     defaultFilter?: Record<string, any>,
-    onFilter?: (filter: any) => void,
-    onReset?: () => void
+    onFilter?: (filter: any, controller?: IFilterGroupController) => void,
+    onReset?: (controller?: IFilterGroupController) => void,
+    filterController?: IFilterGroupController
 }
 
 const hasValue = (v: any): boolean => {
@@ -27,7 +29,10 @@ const hasValue = (v: any): boolean => {
 }
 
 const FilterForm = (o: FilterOptions) => {
-    const formattedFilterValue = o.queryRef.current.getCurrentFilter() || {};
+    const filterController = o.filterController;
+    const formattedFilterValue = filterController
+        ? { ...filterController.getGroup('filter') }
+        : (o.queryRef.current.getCurrentFilter() || {});
     const filterRef: RefObject<IForm | null> = useRef<IForm>(null);
     const defaultFilter = o.defaultFilter || {};
 
@@ -58,7 +63,11 @@ const FilterForm = (o: FilterOptions) => {
     })
 
     const setFilter = (d: any) => {
-        if (o.queryRef.current) {
+        if (filterController) {
+            filterController.applyFilter('filter', d);
+            onClose(d);
+        }
+        else if (o.queryRef.current) {
             o.queryRef.current.setFilter(d)
             onClose(d);
         }
@@ -68,8 +77,14 @@ const FilterForm = (o: FilterOptions) => {
 
     const reset = () => {
         if (!hasAnyFieldValue()) return;
-        setFilter({});
-        if (o.onReset) o.onReset();
+        if (filterController) {
+            filterController.reset('filter');
+            onClose({});
+        }
+        else {
+            setFilter({});
+        }
+        if (o.onReset) o.onReset(filterController);
     }
 
     const assignFilter = () => {
@@ -86,7 +101,7 @@ const FilterForm = (o: FilterOptions) => {
         if (setFilter) {
             setFilter(filterData);
         };
-        if (o.onFilter) o.onFilter(filterData);
+        if (o.onFilter) o.onFilter(filterData, filterController);
     };
 
     const fieldGroupColumn = o.column || 2;

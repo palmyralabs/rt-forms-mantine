@@ -6,8 +6,8 @@ import { DataGridPluginOptions } from "@palmyralabs/rt-forms";
 
 interface IFilterInput extends DataGridPluginOptions{
     width?: string,
-    onFilter?: (filter: any) => void,
-    onReset?: () => void
+    onFilter?: (filter: any, controller?: any) => void,
+    onReset?: (controller?: any) => void
 }
 
 const FilterButton = (o: IFilterInput) => {

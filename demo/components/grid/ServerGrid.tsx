@@ -6,7 +6,7 @@ import { ActionIcon, Badge, Button, CloseButton, Group, Loader, Paper, Segmented
 import { FiChevronLeft, FiChevronRight } from "react-icons/fi";
 
 const GridLoader = () => (
-    <Paper withBorder radius="xl" px="lg" py="sm" shadow="md"> 
+    <Paper withBorder radius="xl" px="lg" py="sm" shadow="md">
         <Group gap="sm" wrap="nowrap">
             <Loader size="sm" type="dots" color="grape" />
             <Text size="sm" fw={600} c="grape">Fetching data, please wait…</Text>
@@ -14,8 +14,16 @@ const GridLoader = () => (
     </Paper>
 );
 import './ServerGrid.css'
-import { containsFilter, DataGridDefaultControls, GridX, IDataGridDefaultControlConfig } from "../../../src/palmyra/mantine/grid";
-import { SearchFilterField } from "../../../src/main";
+import { containsFilter, DataGridDefaultControls, GridX, IDataGridDefaultControlConfig, FilterCombiner, FilterEvent, IFilterGroupController } from "../../../src/palmyra/mantine/grid";
+import { MantineTextField, SearchFilterField } from "../../../src/main";
+
+const FILTER_STRATEGIES: Record<string, FilterCombiner | undefined> = {
+    default: undefined,
+    filterWins: (g) => ({ ...g.search, ...g.quickSearch, ...g.filter }),
+    filterOnly: (g) => ({ ...g.filter }),
+    quickOnly: (g) => ({ ...g.quickSearch }),
+    searchOnly: (g) => ({ ...g.search })
+};
 
 function MyPagination(o: DataGridPluginOptions & { ref?: RefObject<{ refresh: () => void }> }) {
     const q: any = o.queryRef?.current;
@@ -46,15 +54,19 @@ function MyPagination(o: DataGridPluginOptions & { ref?: RefObject<{ refresh: ()
 
 const columns: ColumnDefinition[] = [
     {
-        attribute: 'displayName', label: 'name', type: 'string', searchable: true, sortable: true,
-        width: '220px',enableColumnFilter: true
+        attribute: 'displayName', label: 'name', type: 'string', sortable: true,
+        width: '220px', quickSearch: true, searchable: true,
     },
-    { attribute: 'loginName', label: 'loginName', type: 'string', searchable: true,
-         sortable: true, width: '220px' },
+    {
+        attribute: 'loginName', label: 'loginName', type: 'string', searchable: true,
+        sortable: true, width: '220px',quickSearch: true,
+    },
     { attribute: 'phoneNumber', label: 'Phone Number', type: 'string', searchable: true, sortable: true, width: '200px' },
     { attribute: 'email', label: 'Email', type: 'string', width: '240px' },
-    { attribute: 'dob', label: 'Date of Birth', type: 'date', searchable: true, 
-        sortable: true, width: '200px', serverPattern: 'yyyy-MM-dd' , displayPattern: 'YYYY-MM-DD ', enableColumnFilter: true},
+    {
+        attribute: 'dob', label: 'Date of Birth', type: 'date', searchable: true,
+        sortable: true, width: '200px', serverPattern: 'yyyy-MM-dd', displayPattern: 'YYYY-MM-DD ', enableColumnFilter: true
+    },
     {
         attribute: 'userType.userType', label: 'User Type', type: 'string', searchable: true,
         sortable: true, width: '200px',
@@ -75,7 +87,54 @@ const ServerGrid = () => {
     const [groupBy, setGroupBy] = useState<string>('');
     const [pinRows, setPinRows] = useState(false);
     const [topIds, setTopIds] = useState<string[]>([]);
+    const [strategyKey, setStrategyKey] = useState<string>('default');
+    const [resetKey, setResetKey] = useState<number>(0);
+    const [loginNameKey, setLoginNameKey] = useState<number>(0);
+    const [events, setEvents] = useState<FilterEvent[]>([]);
+    const filterCtrlRef = useRef<IFilterGroupController | null>(null);
+    const coordinating = useRef<boolean>(false);
     const expandRef = useRef<any>(null);
+
+    const clearSearchField = () => {
+        setFilter({});
+        setLoginNameKey((k) => k + 1);
+    };
+
+    const coordinateFilters = (e: FilterEvent) => {
+        if (coordinating.current) return;
+        const c = filterCtrlRef.current;
+        if (!c) return;
+        coordinating.current = true;
+        console.log('oooo filter:', e.action, e.group, e.value,e.action === 'apply' && e.group === 'filter')
+        try {
+            const hasValue = Object.keys(e.value || {}).length > 0;
+            if (e.action === 'change' && e.group === 'quickSearch' && hasValue) {
+                c.reset('filter');
+                clearSearchField();
+            }
+            // else if ((e.action === 'apply' || e.action === 'add') && e.group === 'filter') {
+            //     c.reset('quickSearch');
+            //     // clearSearchField();
+            //     setFilter({})
+            //      console.log('apply pppp', );
+            // }
+            else if (e.action === 'change' && e.group === 'search' && hasValue) {
+                c.reset('quickSearch');
+                c.reset('filter');
+            }
+            else if (e.action === 'reset' && e.group === 'filter') {
+                c.reset('quickSearch');
+                clearSearchField();
+            } else if ((e.action === 'apply' || e.action === 'add') && e.group === 'filter') {
+    c.reset('quickSearch');
+    c.reset('search');     // clears the search group NOW → refetch without loginName
+    clearSearchField();    // clears the Login Name textbox (setFilter({}) + remount)
+}
+        }
+        finally {
+            coordinating.current = false;
+        }
+    };
 
     const ViewField = ({ label, value }: { label: string, value: any }) => (
         <Stack gap={2}>
@@ -89,6 +148,14 @@ const ServerGrid = () => {
         setFilter((prev: any) => ({ ...prev, [attribute]: v }));
     };
 
+    const FilterField: any = <>
+        <PalmyraForm key={'loginname-' + loginNameKey}>
+            <MantineTextField attribute="loginName" placeholder="Login Name"
+                label="" validRule={"string"} onChange={handleFilterChange('loginName', 'string')} />
+
+        </PalmyraForm>
+    </>
+
     const gridFilter = Object.fromEntries(
         Object.entries(filter)
             .filter(([, v]) => v)
@@ -97,12 +164,19 @@ const ServerGrid = () => {
 
     const getOptions = (): IDataGridDefaultControlConfig => {
         return {
-            export: { disabled: false },
-            onFilter: (filter) => console.log('onFilter', filter),
-            onReset: () => console.log('onReset')
+            export: { disabled: false }, filterField: FilterField,
+            onFilter: (filter) => {
+                // console.log('onFilter', filter);
+                //  clearSearchField();
+            },
+            onReset: () => {
+                console.log('onReset');
+            }
         }
     }
 
+    // console.log(events,'events')
+console.log('fil',filter,'grid fil',gridFilter)
     return <>
         <StoreFactoryContext.Provider value={storeFactory}>
             <LookupConfig baseUrl={baseUrl} endPoint={endPoint} endPoints={GRID_ENDPOINTS}
@@ -124,11 +198,16 @@ const ServerGrid = () => {
                 </Paper>
             )}
             <Group justify="space-between" mb="md">
-                <PalmyraForm>
-                    <SearchFilterField attribute="displayName" placeholder="Search name"
-                        filter={filter} setFilter={setFilter} handleFilterChange={handleFilterChange} />
-                </PalmyraForm>
                 <Group gap="xs">
+                    <Text size="xs" c="dimmed">Filter strategy</Text>
+                    <SegmentedControl size="xs" value={strategyKey} onChange={(v) => setStrategyKey(v as string)}
+                        data={[
+                            { label: 'Default (combine)', value: 'default' },
+                            { label: 'Filter wins', value: 'filterWins' },
+                            { label: 'Filter only', value: 'filterOnly' },
+                            { label: 'Quick only', value: 'quickOnly' },
+                            { label: 'Search only', value: 'searchOnly' }
+                        ]} />
                     <Switch size="sm" label="Pin rows" checked={pinRows} onChange={(e) => setPinRows(e.currentTarget.checked)} />
                     <Text size="xs" c="dimmed">Group by</Text>
                     <SegmentedControl size="xs" value={groupBy} onChange={(v) => setGroupBy(v)}
@@ -140,15 +219,47 @@ const ServerGrid = () => {
                     </Badge>
                 </Group>
             </Group>
-            <GridX key={baseUrl + '|' + endPoint} columns={columns} endPoint={endPoint} lsKey="uniqueKey"
-                filter={gridFilter} 
+            <Paper withBorder radius="md" p="sm" mb="md">
+                <Group justify="space-between" mb="xs">
+                    <Text size="sm" fw={600}>Filter events (newest first)</Text>
+                    <Group gap="xs">
+                        <Button size="xs" variant="light" color="teal"
+                            onClick={() => filterCtrlRef.current?.addFilter('quickSearch', { displayName: 'g*' })}>
+                            Add filter
+                        </Button>
+                        <Button size="xs" variant="subtle" onClick={() => setEvents([])}>Clear log</Button>
+                    </Group>
+                </Group>
+                {events.length === 0
+                    ? <Text size="xs" c="dimmed">Type in Quick Search, or use the Filter dropdown, to see flags here.</Text>
+                    : <Stack gap={4}>
+                        {events.map((e, i) => (
+                            <Group key={i} gap="xs">
+                                <Badge size="sm" variant="light"
+                                    color={e.action === 'reset' ? 'red' : e.action === 'apply' ? 'grape' : e.action === 'add' ? 'teal' : 'blue'}>
+                                    {e.action}
+                                </Badge>
+                                <Text size="xs" fw={500}>{String(e.group)}</Text>
+                                <Text size="xs" c="dimmed">{JSON.stringify(e.value)}</Text>
+                            </Group>
+                        ))}
+                    </Stack>}
+            </Paper>
+            <GridX key={baseUrl + '|' + endPoint + '|' + resetKey} columns={columns} endPoint={endPoint} lsKey="uniqueKey"
+                filter={gridFilter}
+                // filterControllerRef={filterCtrlRef}
+                // onFilterEvent={(e) => {
+                //     // console.log('filterEvent', e.action, e.group, e.value);
+                //     setEvents((prev) => [e, ...prev].slice(0, 6));
+                //     coordinateFilters(e);
+                // }}
                 selectable="multi" idProperty="id"
                 defaultSelectBy={{ attribute: 'loginName', values: ['satish', 'adarsh'] }}
                 // isRowSelectable={(row: any) => selected.includes(row.id)}
                 // onSelectionChange={(rows) => setSelected(rows)}
                 onRowClick={(row: any) => setViewRow(row)}
                 // expandable={!groupBy} 
-                accordion expandRef={expandRef}
+                accordion expandRef={expandRef} quickSearch="displayName"
                 renderDetail={(row) => (
                     <Group gap="xl">
                         <Text size="sm"><b>Email:</b> {row.email || '—'}</Text>
@@ -161,12 +272,12 @@ const ServerGrid = () => {
                 rowPinning={pinRows ? { bottom: topIds } : undefined}
                 onDataChange={(d: any[]) => { const ids = (d || []).slice(0, 2).map((r: any) => String(r.id)); setTopIds((prev) => prev.join() === ids.join() ? prev : ids); }}
                 // aggregations={{ phoneNumber: 'min' }} summaryLabel="Total"
-                quickSearch="code" pagination={{ ignoreSinglePage: false }}
+                pagination={{ ignoreSinglePage: false }}
                 getPluginOptions={getOptions}
                 DataGridControls={DataGridDefaultControls}
                 // DataGridPagination={MyPagination}
                 // paginationPosition="top" 
-                paginationOptions={{ pageSizePosition: 'right', keyboardNavigation: true, responsive: true, showGoTo: false, disableOnLoading: true ,variant:'default'}}
+                paginationOptions={{ pageSizePosition: 'right', keyboardNavigation: true, responsive: true, showGoTo: false, disableOnLoading: true, variant: 'default' }}
                 loadingOverlay
                 loader={<GridLoader />}
                 pageSize={[20, 30, 1000]}

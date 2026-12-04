@@ -1,5 +1,5 @@
 import { DataGridPluginOptions, GridXOptions, IPageQueryable } from "@palmyralabs/rt-forms";
-import { JSX, ReactNode, RefObject, useMemo, useRef } from "react";
+import { JSX, ReactNode, RefObject, useEffect, useMemo, useRef } from "react";
 import { TbFilterShare } from "react-icons/tb";
 import { renderTitle } from "../widget";
 import { DropdownButton } from "../widget/DropdownButton";
@@ -8,13 +8,16 @@ import './DataGrid.css';
 import { FilterForm } from "./plugins/filter/FilterForm";
 import { SelectablePagination } from "./plugins/pagination/SelectablePagination";
 import { buildFetchFailureStoreOptions } from "./util/buildFetchFailureHook";
-import { useGridFilter } from "./base/useGridFilter";
+import { useFilterGroups, FilterCombiner, FilterEvent, IFilterGroupController } from "./base/useFilterGroups";
 import { IGridInlineEditProps } from "./base/useGridInlineEdit";
 import { IGridExpansionProps } from "./base/useGridExpansion";
 
 type GridXExtraProps =
     & { onFetchFailure?: (error: any) => void }
     & { filter?: any }
+    & { filterStrategy?: FilterCombiner }
+    & { onFilterEvent?: (event: FilterEvent) => void }
+    & { filterControllerRef?: RefObject<IFilterGroupController | null> }
     & {
         selectable?: 'single' | 'multi' | boolean,
         idProperty?: string,
@@ -79,7 +82,34 @@ type GridXProps<ControlPropsType> =
 function GridX<ControlPropsType>(props: GridXProps<ControlPropsType>) {
     const internalRef = useRef<IPageQueryable>(null);
     const queryRef = props.ref ?? internalRef;
-    useGridFilter(queryRef, props.filter);
+    const filterController = useFilterGroups(queryRef, props.filterStrategy);
+    if (props.filterControllerRef) props.filterControllerRef.current = filterController;
+
+    const filterKey = useMemo(() => {
+        try { return JSON.stringify(props.filter); } catch (e) { return String(props.filter); }
+    }, [props.filter]);
+    const firstFilter = useRef(true);
+    useEffect(() => {
+        if (firstFilter.current) {
+            firstFilter.current = false;
+            filterController.seedGroup('search', props.filter || {});
+            return;
+        }
+        filterController.setGroup('search', props.filter || {});
+    }, [filterKey]);
+
+    const firstStrategy = useRef(true);
+    useEffect(() => {
+        if (firstStrategy.current) { firstStrategy.current = false; return; }
+        filterController.apply();
+    }, [props.filterStrategy]);
+
+    const onFilterEventRef = useRef(props.onFilterEvent);
+    onFilterEventRef.current = props.onFilterEvent;
+    useEffect(() => {
+        return filterController.subscribe((event) => { onFilterEventRef.current?.(event); });
+    }, [filterController]);
+
     const paginationRef = useRef<IPagination>(null);
     const paginationTopRef = useRef<IPagination>(null);
     const tableRef = useRef<any>(null);
@@ -114,6 +144,7 @@ function GridX<ControlPropsType>(props: GridXProps<ControlPropsType>) {
     };
     (pluginOptions as any).tableRef = tableRef;
     (pluginOptions as any).paginationOptions = props.paginationOptions;
+    (pluginOptions as any).filterController = filterController;
 
     const Controls: (props: any) => JSX.Element = props.DataGridControls ||
         ((o: DataGridPluginOptions) => <><DropdownButton title="Filter" PrefixAdornment={<TbFilterShare />}>

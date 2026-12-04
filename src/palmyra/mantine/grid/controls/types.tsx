@@ -1,4 +1,5 @@
 import { ReactNode } from "react";
+import { IFilterGroupController } from "../base/useFilterGroups";
 
 interface IPluginBtnControl {
     visible?: boolean,
@@ -32,8 +33,8 @@ interface IDataGridDefaultControlConfig {
     filters?: Record<string, any>,
     setFilters?: (filters: any) => void,
     onClearFilters?: () => void,
-    onFilter?: (filter: any) => void,
-    onReset?: () => void,
+    onFilter?: (filter: any, controller?: IFilterGroupController) => void,
+    onReset?: (controller?: IFilterGroupController) => void,
 }
 
 export type { IPluginBtnControl, IColumnChooserControl, IBackOption, IDataGridDefaultControlConfig }
