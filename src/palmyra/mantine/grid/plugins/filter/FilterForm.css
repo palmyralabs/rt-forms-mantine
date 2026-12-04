@@ -110,6 +110,7 @@
     font-weight: 600;
     cursor: pointer;
     transition: all 0.25s ease;
+    margin: 11px 11px 0 11px;
 }
 
 .filter-help-toggle:hover {
@@ -393,4 +394,47 @@
     .filter-guide-wrapper.expanded {
         max-height: 500px;
     }
+}
+
+.filter-helper-popup {
+    max-height: 65vh;
+    overflow-y: auto;
+    min-width: 300px;
+}
+
+.filter-helper-modal {
+    max-height: 70vh;
+    overflow-y: auto;
+}
+
+.filter-helper-drawer {
+    height: 100%;
+    overflow-y: auto;
+}
+
+.filter-helper-popup::-webkit-scrollbar,
+.filter-helper-modal::-webkit-scrollbar,
+.filter-helper-drawer::-webkit-scrollbar {
+    width: 5px;
+}
+
+.filter-helper-popup::-webkit-scrollbar-thumb,
+.filter-helper-modal::-webkit-scrollbar-thumb,
+.filter-helper-drawer::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 10px;
+}
+
+.filter-guide-wrapper {
+    max-height: 0;
+    opacity: 0;
+    overflow: hidden;
+    transition: max-height 0.35s ease, opacity 0.3s ease;
+    /* flex-shrink: 0; */
+}
+
+.filter-guide-wrapper.expanded {
+    max-height: 650px;
+    opacity: 1;
+    overflow-y: auto;
 }

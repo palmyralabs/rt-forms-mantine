@@ -24,7 +24,7 @@ const DataGridDefaultControls = (props: DataGridPluginOptions) => {
                 {FilterLet}
             </div>
         )}
-        <FilterButton {...o} onFilter={pluginOptions.onFilter} onReset={pluginOptions.onReset} />
+        <FilterButton {...o}  getPluginOptions={getPluginOptions}/>
         {showColumnChooser && <ColumnChooserButton columns={o.columns}
             tableRef={(o as any).tableRef}
             title={columnChooser.title} ungroupedLabel={columnChooser.ungroupedLabel}

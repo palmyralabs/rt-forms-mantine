@@ -22,6 +22,13 @@ interface IBackOption {
     onClick?: () => void,
 }
 
+type HelperViewType = "inline" | "popup" | "modal" | "drawer" | "popover";
+interface IPluginHelperControl {
+    visible?: boolean,
+    customizedHelper?: ReactNode;
+    viewType?: HelperViewType;
+}
+
 interface IDataGridDefaultControlConfig {
     add?: IPluginBtnControl,
     export?: IPluginBtnControl,
@@ -39,6 +46,9 @@ interface IDataGridDefaultControlConfig {
     onClearFilters?: () => void,
     onFilter?: (filter: any, controller?: IFilterGroupController) => void,
     onReset?: (controller?: IFilterGroupController) => void,
+    filterHeader?: ReactNode,
+    helper?: IPluginHelperControl;
 }
 
-export type { IPluginBtnControl, IQuickSearchControl, IColumnChooserControl, IBackOption, IDataGridDefaultControlConfig }
+
+export type { IPluginBtnControl, IQuickSearchControl, IColumnChooserControl, IBackOption, IDataGridDefaultControlConfig, IPluginHelperControl }
