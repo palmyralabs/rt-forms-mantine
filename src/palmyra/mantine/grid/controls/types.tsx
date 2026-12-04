@@ -1,3 +1,4 @@
+import { IndicatorProps } from "@mantine/core";
 import { ReactNode } from "react";
 import { IFilterGroupController } from "../base/useFilterGroups";
 
@@ -24,15 +25,16 @@ interface IBackOption {
 
 type HelperViewType = "inline" | "modal" | "drawer" | "popover";
 interface IPluginHelperControl {
-    visible?: boolean,
+    visible?: boolean;
     customizedHelper?: ReactNode;
     viewType?: HelperViewType;
 }
 
 type FilterButtonPosition = "top" | "bottom";
 interface IFilterControl extends IPluginBtnControl {
-    helper?: IPluginHelperControl,
-    buttonPosition?: FilterButtonPosition,
+    helper?: IPluginHelperControl;
+    buttonPosition?: FilterButtonPosition;
+    indigator?: IndicatorProps;
 }
 
 interface IDataGridDefaultControlConfig {
@@ -48,7 +50,6 @@ interface IDataGridDefaultControlConfig {
     addText?: string,
     onNewClick?: () => void,
     backOption?: boolean | IBackOption,
-    filters?: Record<string, any>,
     setFilters?: (filters: any) => void,
     onClearFilters?: () => void,
     onFilter?: (filter: any, controller?: IFilterGroupController) => void,
@@ -56,4 +57,4 @@ interface IDataGridDefaultControlConfig {
 }
 
 
-export type { IPluginBtnControl, IQuickSearchControl, IColumnChooserControl, IBackOption, IDataGridDefaultControlConfig, IPluginHelperControl, IFilterControl, FilterButtonPosition }
+export type { FilterButtonPosition, IBackOption, IColumnChooserControl, IDataGridDefaultControlConfig, IFilterControl, IPluginBtnControl, IPluginHelperControl, IQuickSearchControl };

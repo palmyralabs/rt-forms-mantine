@@ -1,13 +1,15 @@
-import { useRef } from "react";
+import { IndicatorProps } from "@mantine/core";
+import { DataGridPluginOptions } from "@palmyralabs/rt-forms";
+import { useRef, useState } from "react";
 import { TbFilterShare } from "react-icons/tb";
 import { DropdownButton, IDropdown } from "../../widget";
 import { FilterForm } from "../plugins/filter/FilterForm";
-import { DataGridPluginOptions } from "@palmyralabs/rt-forms";
 
-interface IFilterInput extends DataGridPluginOptions{
-    width?: string,
-    onFilter?: (filter: any, controller?: any) => void,
-    onReset?: (controller?: any) => void
+interface IFilterInput extends DataGridPluginOptions {
+    width?: string;
+    onFilter?: (filter: any, controller?: any) => void;
+    onReset?: (controller?: any) => void;
+    indicatorProps?: IndicatorProps;
 }
 
 const FilterButton = (o: IFilterInput) => {
@@ -15,10 +17,23 @@ const FilterButton = (o: IFilterInput) => {
     const plugin = o.getPluginOptions ? o.getPluginOptions() : undefined;
     const filterCfg = plugin?.filter || {};
 
-    return (<DropdownButton title="Filter" ref={buttonRef} disabled={filterCfg.disabled}
-        PrefixAdornment={<TbFilterShare />} width={o.width || '650'}>
-        <FilterForm {...o} onClose={() => buttonRef.current.close()} />
-    </DropdownButton>)
+    const [hasFilter, setHasFilter] = useState<boolean>(false);
+
+    return (
+        <DropdownButton
+            title="Filter"
+            ref={buttonRef}
+            hasFilter={hasFilter}
+            width={o.width || '650'}
+            disabled={filterCfg.disabled}
+            PrefixAdornment={<TbFilterShare />}
+        >
+            <FilterForm
+                {...o}
+                setHasFilter={setHasFilter}
+                onClose={() => buttonRef.current?.close()}
+            />
+        </DropdownButton>)
 }
 
-export { FilterButton }
+export { FilterButton };

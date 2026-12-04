@@ -14,14 +14,15 @@ import { IPluginHelperControl, FilterButtonPosition } from "../../controls";
 import { HelperGuide } from "./HelperGuide";
 
 interface FilterOptions extends DataGridPluginOptions {
-    onClose?: (filter: any) => void,
-    column?: 1 | 2 | 3,
-    defaultFilter?: Record<string, any>,
-    onFilter?: (filter: any, controller?: IFilterGroupController) => void,
-    onReset?: (controller?: IFilterGroupController) => void,
-    filterController?: IFilterGroupController,
-    helper?: IPluginHelperControl,
-    buttonPosition?: FilterButtonPosition,
+    onClose?: (filter: any) => void;
+    column?: 1 | 2 | 3;
+    defaultFilter?: Record<string, any>;
+    onFilter?: (filter: any, controller?: IFilterGroupController) => void;
+    onReset?: (controller?: IFilterGroupController) => void;
+    filterController?: IFilterGroupController;
+    helper?: IPluginHelperControl;
+    buttonPosition?: FilterButtonPosition;
+    setHasFilter?: (v: boolean) => void;
 }
 
 const hasValue = (v: any): boolean => {
@@ -99,6 +100,7 @@ const FilterForm = (o: FilterOptions) => {
     }
 
     const reset = () => {
+        o?.setHasFilter?.(false);
         if (!hasAnyFieldValue()) return;
 
         if (filterController) {
@@ -113,17 +115,26 @@ const FilterForm = (o: FilterOptions) => {
     }
 
     const assignFilter = () => {
-        if (!hasAnyFieldValue()) return;
+        if (!hasAnyFieldValue()) {
+            o.setHasFilter?.(false);
+            return;
+        }
 
         const formData = filterRef.current?.getData() || {};
         const filterData: Record<string, any> = {};
 
-        Object.entries(formData).map(([key, value]) => {
+        for (const [key, value] of Object.entries(formData)) {
+            if (typeof value === 'string' && value?.length > 7000) {
+                alert(key);  //dummy alert message for avoid api call !!! 
+                return;
+            }
+
             if (hasValue(value)) {
                 filterData[key] = value;
             }
-        });
+        }
 
+        o.setHasFilter?.(true);
         setFilter(filterData);
 
         if (onFilterCb) onFilterCb(filterData, filterController);
