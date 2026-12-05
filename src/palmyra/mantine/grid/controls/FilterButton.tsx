@@ -27,6 +27,7 @@ const FilterButton = (o: IFilterInput) => {
             width={o.width || '650'}
             disabled={filterCfg.disabled}
             PrefixAdornment={<TbFilterShare />}
+            indicatorProps={o.indicatorProps}
         >
             <FilterForm
                 {...o}

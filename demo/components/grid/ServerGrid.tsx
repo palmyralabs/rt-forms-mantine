@@ -65,7 +65,7 @@ const columns: ColumnDefinition[] = [
     { attribute: 'email', label: 'Email', type: 'string', width: '240px' },
     {
         attribute: 'dob', label: 'Date of Birth', type: 'date', searchable: true,
-        sortable: true, width: '200px', serverPattern: 'yyyy-MM-dd', displayPattern: 'YYYY-MM-DD ', enableColumnFilter: true
+        sortable: true, width: '200px', serverPattern: 'yyyy-MM-dd', displayPattern: 'YYYY-MM-DD ',
     },
     {
         attribute: 'userType.userType', label: 'User Type', type: 'string', searchable: true,
@@ -172,7 +172,7 @@ const ServerGrid = () => {
             onReset: () => {
                 console.log('onReset');
             },
-            filter: { helper: { visible: true },buttonPosition:'top' },
+            filter: { helper: { visible: true }, buttonPosition: 'top', indigator: { color: 'teal', position:'middle-end'} },
             quickSearch: { placeholder: 'Search name, email…' }
         }
     }

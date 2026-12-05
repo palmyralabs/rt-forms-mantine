@@ -40,6 +40,7 @@ const DataGridDefaultControls = (props: DataGridPluginOptions) => {
             <FilterButton
                 {...o}
                 getPluginOptions={getPluginOptions}
+                indicatorProps={pluginOptions?.filter?.indigator}
             />
         )}
 
