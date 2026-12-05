@@ -52,9 +52,9 @@ const FilterForm = (o: FilterOptions) => {
 
     const helperContent = helper?.customizedHelper || <HelperGuide />;
 
-    const toggleHelper = () =>{
-        if(helperView==="inline"){
-         setShowHelp((prev) => !prev)
+    const toggleHelper = () => {
+        if (helperView === "inline") {
+            setShowHelp((prev) => !prev)
         }
     }
 
@@ -244,7 +244,7 @@ const FilterForm = (o: FilterOptions) => {
         : null;
 
     const buttonBar = (
-        <div className={`py-filter-button-container fixed-buttons ${buttonPosition === "top" ? "buttons-top" : "buttons-bottom"}`}>
+        <div className={`py-filter-button-container fixed-buttons ${buttonPosition === "top" ? "buttons-top" : "buttons-bottom"}`} >
             <div className="py-filter-button-left">
                 {renderHelpButton()}
             </div>
@@ -271,7 +271,14 @@ const FilterForm = (o: FilterOptions) => {
     );
 
     return (
-        <div onMouseDown={(e) => e.stopPropagation()} className="filter-container">
+        <div className="filter-container" onMouseDown={(e) => e.stopPropagation()}
+            onKeyDown={(event) => {
+                if (event.key === "Enter") {
+                    event.preventDefault();
+                    assignFilter();
+                }
+            }}
+        >
             <div>
                 {buttonPosition === "top" && buttonBar}
 
