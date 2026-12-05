@@ -16,6 +16,7 @@ interface IColumnChooserControl extends IPluginBtnControl {
 interface IQuickSearchControl extends IPluginBtnControl {
     placeholder?: string,
     delay?: number,
+    fields?: string[],
 }
 
 interface IBackOption {

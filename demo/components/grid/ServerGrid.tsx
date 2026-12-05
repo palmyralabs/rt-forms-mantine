@@ -74,6 +74,7 @@ const columns: ColumnDefinition[] = [
 ]
 
 const GRID_ENDPOINTS = ['api/palmyra/userManagement', 'api/palmyra/masterdata/project',
+    'api/palmyra/batch/monitor/grid/active',
     'api/palmyra/masterdata/department', 'api/dev/jobs/35d0754a-f4b1-48be-b08a-801c724c666b'];
 
 const ServerGrid = () => {
@@ -177,7 +178,7 @@ const ServerGrid = () => {
                 indicator: { size: 10, color: 'green' },
                 onKeyDown: { onApplyFilter: 'Enter', onReset: 'Ctrl + x' }
             },
-            quickSearch: { placeholder: 'Search name, email…' }
+            quickSearch: { placeholder: 'Search name, email…'}
         }
     }
 
@@ -263,7 +264,7 @@ const ServerGrid = () => {
                 // onSelectionChange={(rows) => setSelected(rows)}
                 onRowClick={(row: any) => setViewRow(row)}
                 // expandable={!groupBy} 
-                accordion expandRef={expandRef} quickSearch="displayName"
+                accordion expandRef={expandRef} quickSearch
                 renderDetail={(row) => (
                     <Group gap="xl">
                         <Text size="sm"><b>Email:</b> {row.email || '—'}</Text>
@@ -309,17 +310,17 @@ const ServerGrid = () => {
                 //     };
                 // }}
 
-                transformResult={(d) => {
-                    const result = (d?.result ?? []).filter(
-                        (item: any) =>
-                            !['admin@gmail.com', 'satish', 'adarsh'].includes(item.loginName)
-                    );
+                // transformResult={(d) => {
+                //     const result = (d?.result ?? []).filter(
+                //         (item: any) =>
+                //             !['admin@gmail.com', 'satish', 'adarsh'].includes(item.loginName)
+                //     );
 
-                    return {
-                        result,
-                        total: d?.total ?? result.length,
-                    };
-                }}
+                //     return {
+                //         result,
+                //         total: d?.total ?? result.length,
+                //     };
+                // }}
             />
         </StoreFactoryContext.Provider>
     </>

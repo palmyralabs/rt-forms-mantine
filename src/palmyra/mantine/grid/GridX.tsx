@@ -69,13 +69,14 @@ type GridXExtraProps =
         columnPinning?: { left?: string[], right?: string[] },
         rowPinning?: { top?: string[], bottom?: string[] },
         stickyHeader?: boolean,
-        maxHeight?: number | string
+        maxHeight?: number | string,
+        quickSearch?: string | boolean
     }
     & IGridInlineEditProps
     & IGridExpansionProps;
 
 type GridXProps<ControlPropsType> =
-    GridXOptions<ControlPropsType>
+    Omit<GridXOptions<ControlPropsType>, 'quickSearch'>
     & { ref?: RefObject<IPageQueryable> }
     & GridXExtraProps;
 
@@ -140,7 +141,7 @@ function GridX<ControlPropsType>(props: GridXProps<ControlPropsType>) {
 
     const pluginOptions: DataGridPluginOptions = {
         ...props.DataGridControlProps, queryRef, columns: props.columns, getPluginOptions: props.getPluginOptions,
-        pageSize: props.pageSize, quickSearch: props.quickSearch, topic, ignoreSinglePage
+        pageSize: props.pageSize, quickSearch: props.quickSearch as any, topic, ignoreSinglePage
     };
     (pluginOptions as any).tableRef = tableRef;
     (pluginOptions as any).paginationOptions = props.paginationOptions;
@@ -173,7 +174,7 @@ function GridX<ControlPropsType>(props: GridXProps<ControlPropsType>) {
         </div>
         {showTop && <Pagination {...pluginOptions} ref={paginationTopRef} />}
         <div className="py-data-grid-table">
-            <ApiDataTable {...props} storeOptions={storeOptions} onDataChange={onDataChange} ref={queryRef} tableRef={tableRef} />
+            <ApiDataTable {...props} quickSearch={props.quickSearch as any} storeOptions={storeOptions} onDataChange={onDataChange} ref={queryRef} tableRef={tableRef} />
         </div>
         {showBottom && <Pagination {...pluginOptions} ref={paginationRef} />}
     </>

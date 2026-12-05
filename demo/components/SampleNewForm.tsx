@@ -16,10 +16,10 @@ const AddUserForm = ({ data, setData }: any) => (
 const AddUserForm1 = ({ data, setData }: any) => (
     <Stack gap="sm">
         <TextInput
-            label="User Type"
-            value={data.userType || ''}
+            label="Name"
+            value={data.name || ''}
             onChange={(e) =>
-                setData({ ...data, userType: e.currentTarget.value })
+                setData({ ...data, name: e.currentTarget.value })
             }
         />
 
@@ -168,21 +168,21 @@ const SampleNewForm = () => {
 
 
          <MantineSmartLookup
-              attribute="displayName"
+              attribute="name"
               label="User (SmartLookup — add new)"
               queryOptions={{
                 endPoint: lookupEndPoint as any,
-                labelAttribute: "displayName",
+                labelAttribute: "name",
                 idAttribute: "id",
               }}
               lookupOptions={{
-                labelAttribute: "displayName",
+                labelAttribute: "name",
                 idAttribute: "id",
               }}
               // display="popover"
               // allowAdd={false}
 
-              getOptionLabel={(d) => `${d?.displayName} - ${d.id}`}
+              getOptionLabel={(d) => `${d?.name} - ${d.description}`}
               addTitle={(t) => `Create "${t}"`}
               getCreatedRecord={(res, data) => ({
                 id: res?.id ?? res?.result?.id ?? "new-" + Date.now(),
@@ -191,10 +191,10 @@ const SampleNewForm = () => {
               renderAddForm={({ data, setData }) => (
                 <AddUserForm1 data={data} setData={setData} />
               )}
-              onSave={(data, searchText) => {
-                console.log("onSave", data, searchText);
-                return Promise.resolve({ id: "new-" + Date.now(), ...data });
-              }}
+            //   onSave={(data, searchText) => {
+            //     console.log("onSave", data, searchText);
+            //     return Promise.resolve({ id: "new-" + Date.now(), ...data });
+            //   }}
               // noOptionsLabel={(input) =>
               //     input ? `No customer found for "${input}"` : 'No customers available'
               // }

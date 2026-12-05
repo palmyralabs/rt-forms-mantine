@@ -13,7 +13,8 @@ const DEFAULT_ENDPOINTS = [
     '/masterdata/userType',
     '/masterdata/project',
     '/masterdata/department',
-    '/serverlookupData.json'
+    '/serverlookupData.json',
+    '/admin/acl/group'
 ];
 
 const LookupConfig = ({ baseUrl, endPoint, endPoints, onBaseUrl, onEndPoint }: LookupConfigProps) => {
