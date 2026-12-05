@@ -31,7 +31,7 @@ interface IFilterGroupController {
     onChange: (name: FilterGroupName, value: Record<string, any>) => void,
     addFilter: (name: FilterGroupName, value: Record<string, any>) => void,
     applyFilter: (name: FilterGroupName, value: Record<string, any>) => void,
-    reset: (name?: FilterGroupName) => void,
+    reset: (name?: FilterGroupName, attribute?: string | string[]) => void,
     setGroup: (name: FilterGroupName, value: Record<string, any>) => void,
     seedGroup: (name: FilterGroupName, value: Record<string, any>) => void,
     getGroup: (name: FilterGroupName) => Record<string, any>,
@@ -77,9 +77,19 @@ const useFilterGroups = (
             onChange: (name, value) => { write(name, value); apply(); emit('change', name, value); },
             addFilter: (name, value) => { write(name, { ...(groupsRef.current[name] || {}), ...(value || {}) }); apply(); emit('add', name, value); },
             applyFilter: (name, value) => { write(name, value); apply(); emit('apply', name, value); },
-            reset: (name) => {
-                if (name) write(name, {});
-                else groupsRef.current = { search: {}, filter: {}, quickSearch: {} };
+            reset: (name, attribute) => {
+                if (name) {
+                    if (attribute) {
+                        const attrs = Array.isArray(attribute) ? attribute : [attribute];
+                        const next = { ...(groupsRef.current[name] || {}) };
+                        attrs.forEach((a) => { delete next[a]; });
+                        write(name, next);
+                    } else {
+                        write(name, {});
+                    }
+                } else {
+                    groupsRef.current = { search: {}, filter: {}, quickSearch: {} };
+                }
                 apply();
                 emit('reset', name || 'all', {});
             },

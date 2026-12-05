@@ -109,7 +109,7 @@ const ServerGrid = () => {
         try {
             const hasValue = Object.keys(e.value || {}).length > 0;
             if (e.action === 'change' && e.group === 'quickSearch' && hasValue) {
-                c.reset('filter');
+                c.reset('filter', 'loginName');
                 clearSearchField();
             }
             // else if ((e.action === 'apply' || e.action === 'add') && e.group === 'filter') {
@@ -120,7 +120,7 @@ const ServerGrid = () => {
             // }
             else if (e.action === 'change' && e.group === 'search' && hasValue) {
                 c.reset('quickSearch');
-                c.reset('filter');
+                c.reset('filter','loginName');
             }
             else if (e.action === 'reset' && e.group === 'filter') {
                 c.reset('quickSearch');
@@ -174,14 +174,13 @@ const ServerGrid = () => {
             },
             filter: {
                 helper: { visible: true }, buttonPosition: 'top',
-                indicator: {  size: 10 }
+                indicator: {  size: 10 },
             },
             quickSearch: { placeholder: 'Search name, email…' }
         }
     }
 
     // console.log(events,'events')
-    console.log('fil', filter, 'grid fil', gridFilter)
     return <>
         <StoreFactoryContext.Provider value={storeFactory}>
             <LookupConfig baseUrl={baseUrl} endPoint={endPoint} endPoints={GRID_ENDPOINTS}
@@ -252,12 +251,11 @@ const ServerGrid = () => {
             </Paper>
             <GridX key={baseUrl + '|' + endPoint + '|' + resetKey} columns={columns} endPoint={endPoint} lsKey="uniqueKey"
                 filter={gridFilter}
-                // filterControllerRef={filterCtrlRef}
-                // onFilterEvent={(e) => {
-                //     // console.log('filterEvent', e.action, e.group, e.value);
-                //     setEvents((prev) => [e, ...prev].slice(0, 6));
-                //     coordinateFilters(e);
-                // }}
+                filterControllerRef={filterCtrlRef}
+                onFilterEvent={(e) => {
+                    setEvents((prev) => [e, ...prev].slice(0, 6));
+                    coordinateFilters(e);
+                }}
                 selectable="multi" idProperty="id"
                 defaultSelectBy={{ attribute: 'loginName', values: ['satish', 'adarsh'] }}
                 // isRowSelectable={(row: any) => selected.includes(row.id)}

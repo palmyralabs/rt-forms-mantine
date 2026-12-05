@@ -1,15 +1,17 @@
-import { useEffect, useRef, useState } from "react"
+import { useEffect, useMemo, useRef, useState } from "react"
 import { IPluginBtnControl } from "./types";
 import { DataGridPluginOptions } from "@palmyralabs/rt-forms";
 import { TextInput, rem } from "@mantine/core";
 import { IoMdSearch, IoMdClose } from "react-icons/io";
 import { IFilterGroupController } from "../base/useFilterGroups";
 import "./QuickSearch.css";
+import { delayGenerator } from "@palmyralabs/ts-utils";
 
 interface IQuickSearchOptions extends Pick<DataGridPluginOptions, 'queryRef' | 'columns'>, IPluginBtnControl {
     width: string,
     attribute?: string,
     placeholder?: string,
+    delay?: number,
     filterController?: IFilterGroupController
 }
 
@@ -18,7 +20,8 @@ export type TextFieldVariants = 'outlined' | 'standard' | 'filled';
 type TextFieldProps = React.ComponentProps<typeof TextInput>
 
 const QuickSearch = (options: IQuickSearchOptions & TextFieldProps) => {
-    const { width, queryRef, columns, attribute, filterController, visible: visibleProp, placeholder, ...rest } = options;
+    const { width, queryRef, columns, attribute, filterController, visible: visibleProp, placeholder, delay, ...rest } = options;
+    const delayX = useMemo(() => delayGenerator(delay ?? 300), [delay]);
     const [searchText, setSearchText] = useState<string>('');
     const searchTextRef = useRef<string>('');
     searchTextRef.current = searchText;
@@ -35,7 +38,6 @@ const QuickSearch = (options: IQuickSearchOptions & TextFieldProps) => {
     }, [filterController]);
 
     const applySearch = (val: string) => {
-        setSearchText(val);
         const has = val && val.length > 0;
 
         if (filterController && attribute) {
@@ -52,10 +54,13 @@ const QuickSearch = (options: IQuickSearchOptions & TextFieldProps) => {
     };
 
     const onSearchTextChange = (event: any) => {
-        applySearch(event.target.value);
+        const val = event.target.value;
+        setSearchText(val);
+        delayX(() => applySearch(val));
     };
 
     const clearSearch = () => {
+        setSearchText('');
         applySearch('');
     };
 
