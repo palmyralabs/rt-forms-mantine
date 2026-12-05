@@ -1,4 +1,4 @@
-import { Autocomplete, AutocompleteProps } from "@mantine/core";
+import { Autocomplete, AutocompleteProps, Button } from "@mantine/core";
 import { useEffect, useState } from "react";
 import { FiPlus } from "react-icons/fi";
 
@@ -17,7 +17,6 @@ interface helper {
 }
 
 const SmartLookup = (function SmartLookupInternal(props: Omit<AutocompleteProps, 'renderOption'> & helper) {
-console.log(props.value,"props.value");
 
     const [displayValue, setDisplayValue] = useState<string>(props.value);
     const options = props.data || [];
@@ -85,9 +84,9 @@ console.log(props.value,"props.value");
     const optionRenderer = (input: any) => {
         if (input.option.value === ADD_VALUE) {
             return (
-                <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6, fontWeight: 500 }}>
-                    <FiPlus size={14} /> {input.option.label}
-                </span>
+                  <Button variant="light" size="xs" fullWidth leftSection={<FiPlus size={14} />}>
+                  {input.option.label}
+                </Button>
             );
         }
         if (renderOption && recordMap[input.option.value])
