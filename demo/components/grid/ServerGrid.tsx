@@ -1,9 +1,12 @@
-import { ColumnDefinition, DataGridPluginOptions, PalmyraForm, StoreFactoryContext } from "@palmyralabs/rt-forms";
-import { PalmyraStoreFactory } from "@palmyralabs/palmyra-wire";
-import { RefObject, useImperativeHandle, useMemo, useRef, useState } from "react";
-import { LookupConfig } from "../LookupConfig";
 import { ActionIcon, Badge, Button, CloseButton, Group, Loader, Paper, SegmentedControl, SimpleGrid, Stack, Switch, Text, Title } from "@mantine/core";
+import { PalmyraStoreFactory } from "@palmyralabs/palmyra-wire";
+import { ColumnDefinition, DataGridPluginOptions, PalmyraForm, StoreFactoryContext } from "@palmyralabs/rt-forms";
+import { RefObject, useImperativeHandle, useMemo, useRef, useState } from "react";
 import { FiChevronLeft, FiChevronRight } from "react-icons/fi";
+import { MantineTextField } from "../../../src/main";
+import { containsFilter, DataGridDefaultControls, FilterCombiner, FilterEvent, GridX, IDataGridDefaultControlConfig, IFilterGroupController } from "../../../src/palmyra/mantine/grid";
+import { LookupConfig } from "../LookupConfig";
+import './ServerGrid.css';
 
 const GridLoader = () => (
     <Paper withBorder radius="xl" px="lg" py="sm" shadow="md">
@@ -13,9 +16,6 @@ const GridLoader = () => (
         </Group>
     </Paper>
 );
-import './ServerGrid.css'
-import { containsFilter, DataGridDefaultControls, GridX, IDataGridDefaultControlConfig, FilterCombiner, FilterEvent, IFilterGroupController } from "../../../src/palmyra/mantine/grid";
-import { MantineTextField, SearchFilterField } from "../../../src/main";
 
 const FILTER_STRATEGIES: Record<string, FilterCombiner | undefined> = {
     default: undefined,
@@ -120,7 +120,7 @@ const ServerGrid = () => {
             // }
             else if (e.action === 'change' && e.group === 'search' && hasValue) {
                 c.reset('quickSearch');
-                c.reset('filter','loginName');
+                c.reset('filter', 'loginName');
             }
             else if (e.action === 'reset' && e.group === 'filter') {
                 c.reset('quickSearch');
@@ -174,7 +174,8 @@ const ServerGrid = () => {
             },
             filter: {
                 helper: { visible: true }, buttonPosition: 'top',
-                indicator: {  size: 10 },
+                indicator: { size: 10, color: 'green' },
+                onKeyDown: { onApplyFilter: 'Enter', onReset: 'Ctrl + x' }
             },
             quickSearch: { placeholder: 'Search name, email…' }
         }
@@ -324,4 +325,5 @@ const ServerGrid = () => {
     </>
 }
 
-export { ServerGrid }
+export { ServerGrid };
+

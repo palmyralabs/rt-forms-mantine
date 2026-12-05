@@ -4,12 +4,13 @@ import { useRef, useState } from "react";
 import { TbFilterShare } from "react-icons/tb";
 import { DropdownButton, IDropdown } from "../../widget";
 import { FilterForm } from "../plugins/filter/FilterForm";
+import { IFilterControl } from "./types";
 
 interface IFilterInput extends DataGridPluginOptions {
     width?: string;
     onFilter?: (filter: any, controller?: any) => void;
     onReset?: (controller?: any) => void;
-    indicatorProps?: IndicatorProps & { showCount?: boolean };
+    filterProps: IFilterControl | undefined;
 }
 
 const FilterButton = (o: IFilterInput) => {
@@ -20,7 +21,7 @@ const FilterButton = (o: IFilterInput) => {
     const [hasFilter, setHasFilter] = useState<boolean>(false);
     const [count, setCount] = useState<number>(0);
 
-    const { showCount, ...restIndicator } = o.indicatorProps || {};
+    const { showCount, ...restIndicator } = o.filterProps?.indicator || {};
     const indicatorProps: IndicatorProps = {
         ...restIndicator,
         ...(showCount && count > 0 ? { label: count } : {})
@@ -41,6 +42,7 @@ const FilterButton = (o: IFilterInput) => {
                 setHasFilter={setHasFilter}
                 setFilterCount={setCount}
                 onClose={() => buttonRef.current?.close()}
+                
             />
         </DropdownButton>)
 }

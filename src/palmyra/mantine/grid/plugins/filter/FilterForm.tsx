@@ -1,16 +1,19 @@
 
-import { Button, Drawer, Modal, HoverCard } from "@mantine/core";
+import { Button, Drawer, HoverCard, Modal } from "@mantine/core";
+import { getHotkeyHandler, HotkeyItem, useHotkeys } from "@mantine/hooks";
 import {
-    ColumnDefinition, DataGridPluginOptions,
-    FieldGroupContainer, IForm, PalmyraForm, convertToField
+    ColumnDefinition,
+    convertToField,
+    DataGridPluginOptions,
+    FieldGroupContainer, IForm, PalmyraForm
 } from "@palmyralabs/rt-forms";
 import { setValueByKey } from "@palmyralabs/ts-utils";
 import { RefObject, useRef, useState } from "react";
 import { TbFilterShare, TbRefresh } from "react-icons/tb";
-import getField from "./FieldGenerator";
 import { IFilterGroupController } from "../../base/useFilterGroups";
+import { FilterButtonPosition, IFilterControl, IPluginHelperControl } from "../../controls";
+import getField from "./FieldGenerator";
 import './FilterForm.css';
-import { IPluginHelperControl, FilterButtonPosition } from "../../controls";
 import { HelperGuide } from "./HelperGuide";
 
 interface FilterOptions extends DataGridPluginOptions {
@@ -24,6 +27,7 @@ interface FilterOptions extends DataGridPluginOptions {
     buttonPosition?: FilterButtonPosition;
     setHasFilter?: (v: boolean) => void;
     setFilterCount?: (n: number) => void;
+    filterProps?: IFilterControl;
 }
 
 const hasValue = (v: any): boolean => {
@@ -51,6 +55,8 @@ const FilterForm = (o: FilterOptions) => {
     const buttonPosition = plugin?.filter?.buttonPosition || o.buttonPosition || "bottom";
 
     const helperContent = helper?.customizedHelper || <HelperGuide />;
+    const applyfilterKey = o.filterProps?.onKeyDown?.onApplyFilter ?? 'Enter';
+    const resetfilterKey = o.filterProps?.onKeyDown?.onReset ?? '';
 
     const toggleHelper = () => {
         if (helperView === "inline") {
@@ -270,15 +276,18 @@ const FilterForm = (o: FilterOptions) => {
         </div>
     );
 
+    const hotkeys: HotkeyItem[] = [
+        [applyfilterKey, () => assignFilter()],
+        [resetfilterKey, () => reset()],
+    ];
+
+    useHotkeys(hotkeys);
+
+    const handleOnKeyDown = getHotkeyHandler(hotkeys);
+    
     return (
         <div className="filter-container" onMouseDown={(e) => e.stopPropagation()}
-            onKeyDown={(event) => {
-                if (event.key === "Enter") {
-                    event.preventDefault();
-                    assignFilter();
-                }
-            }}
-        >
+            onKeyDown={handleOnKeyDown} >
             <div>
                 {buttonPosition === "top" && buttonBar}
 
@@ -305,3 +314,4 @@ const FilterForm = (o: FilterOptions) => {
 }
 
 export { FilterForm };
+

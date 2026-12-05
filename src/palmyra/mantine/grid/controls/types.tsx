@@ -38,7 +38,11 @@ interface IFilterIndicator extends IndicatorProps {
 interface IFilterControl extends IPluginBtnControl {
     helper?: IPluginHelperControl;
     buttonPosition?: FilterButtonPosition;
-    indicator?: IFilterIndicator;
+    indicator?: IFilterIndicator & { showCount?: boolean };
+    onKeyDown?: {
+        onReset?: string;
+        onApplyFilter: string;
+    }
 }
 
 interface IDataGridDefaultControlConfig {
@@ -47,7 +51,7 @@ interface IDataGridDefaultControlConfig {
     quickSearch?: IQuickSearchControl,
     columnChooser?: IColumnChooserControl,
 
-    filter?: IFilterControl,
+    filter?: IFilterControl | undefined,
     filterField?: ReactNode,
     customBtn?: ReactNode,
     aclCode?: string,
