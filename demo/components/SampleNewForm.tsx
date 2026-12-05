@@ -43,6 +43,7 @@ import {
 import { DemoShell } from "./DemoShell";
 import { DemoSection } from "./DemoSection";
 import { LookupConfig } from "./LookupConfig";
+import { MantineSmartLookup } from "../../src/palmyra/mantine/form/MantineSmartLookup";
 
 const SampleNewForm = () => {
     const [baseUrl, setBaseUrl] = useState("/api/palmyra");
@@ -166,26 +167,44 @@ const SampleNewForm = () => {
                             onChange={(id, record) => console.log('SmartLookup', id, record)} /> */}
 
 
-                        <SmartLookup attribute="smartUser" label="User (SmartLookup — add new)"
-                            endPoint={lookupEndPoint} idAttribute="id" labelAttribute="userType"
-                            queryAttribute="userType" searchable clearable fetchLimit={15}
-                            transformResult={(res: any) => res?.result ?? res?.data ?? res?.records ?? []}
-                            display="popover"
-                            // allowAdd={false} 
-                            getOptionLabel={(d) => `${d.userType.userType} - ${d.id}`}
-                            addTitle={(t) => `Create "${t}"`}
-                            getCreatedRecord={(res, data) => ({ id: (res?.id ?? res?.result?.id ?? ('new-' + Date.now())), ...data })}
-                            renderAddForm={({ data, setData }) => (
-                                <AddUserForm1 data={data} setData={setData} />
-                            )}
-                            onSave={(data, searchText) => {
-                                console.log('onSave', data, searchText);
-                                return Promise.resolve({ id: 'new-' + Date.now(), ...data });
-                            }}
-                            createLabel="Save user" cancelLabel="Discard"
-                            onSaveSuccess={(rec) => console.log('save success', rec)}
-                            onSaveFailure={(e) => console.log('save failure', e?.message)}
-                            onChange={(id, record) => console.log('SmartLookup', id, record)} />
+         <MantineSmartLookup
+              attribute="displayName"
+              label="User (SmartLookup — add new)"
+              queryOptions={{
+                endPoint: lookupEndPoint as any,
+                labelAttribute: "displayName",
+                idAttribute: "id",
+              }}
+              lookupOptions={{
+                labelAttribute: "displayName",
+                idAttribute: "id",
+              }}
+              // display="popover"
+              // allowAdd={false}
+
+              getOptionLabel={(d) => `${d?.displayName} - ${d.id}`}
+              addTitle={(t) => `Create "${t}"`}
+              getCreatedRecord={(res, data) => ({
+                id: res?.id ?? res?.result?.id ?? "new-" + Date.now(),
+                ...data,
+              })}
+              renderAddForm={({ data, setData }) => (
+                <AddUserForm1 data={data} setData={setData} />
+              )}
+              onSave={(data, searchText) => {
+                console.log("onSave", data, searchText);
+                return Promise.resolve({ id: "new-" + Date.now(), ...data });
+              }}
+              // noOptionsLabel={(input) =>
+              //     input ? `No customer found for "${input}"` : 'No customers available'
+              // }
+              createLabel="Save user"
+              cancelLabel="Discard"
+              onSaveSuccess={(rec) => console.log("save success", rec)}
+              onSaveFailure={(e) => console.log("save failure", e?.message)}
+              onChange={(id, record) => console.log("SmartLookup", id, record)}
+            />
+
                     </SimpleGrid>
                 </DemoSection>
             </PalmyraNewForm>
