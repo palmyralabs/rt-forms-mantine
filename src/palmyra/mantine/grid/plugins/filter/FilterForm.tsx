@@ -23,6 +23,7 @@ interface FilterOptions extends DataGridPluginOptions {
     helper?: IPluginHelperControl;
     buttonPosition?: FilterButtonPosition;
     setHasFilter?: (v: boolean) => void;
+    setFilterCount?: (n: number) => void;
 }
 
 const hasValue = (v: any): boolean => {
@@ -105,6 +106,7 @@ const FilterForm = (o: FilterOptions) => {
 
     const reset = () => {
         o?.setHasFilter?.(false);
+        o?.setFilterCount?.(0);
         if (!hasAnyFieldValue()) return;
 
         if (filterController) {
@@ -121,6 +123,7 @@ const FilterForm = (o: FilterOptions) => {
     const assignFilter = () => {
         if (!hasAnyFieldValue()) {
             o.setHasFilter?.(false);
+            o.setFilterCount?.(0);
             return;
         }
 
@@ -139,6 +142,7 @@ const FilterForm = (o: FilterOptions) => {
         }
 
         o.setHasFilter?.(true);
+        o.setFilterCount?.(Object.keys(filterData).length);
         setFilter(filterData);
 
         if (onFilterCb) onFilterCb(filterData, filterController);

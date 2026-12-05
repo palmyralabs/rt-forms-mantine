@@ -172,7 +172,10 @@ const ServerGrid = () => {
             onReset: () => {
                 console.log('onReset');
             },
-            filter: { helper: { visible: true }, buttonPosition: 'top', indigator: { color: 'teal', position:'middle-end'} },
+            filter: {
+                helper: { visible: true }, buttonPosition: 'top',
+                indicator: {  size: 10 }
+            },
             quickSearch: { placeholder: 'Search name, email…' }
         }
     }

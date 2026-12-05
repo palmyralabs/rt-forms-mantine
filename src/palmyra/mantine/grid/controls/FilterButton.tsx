@@ -9,7 +9,7 @@ interface IFilterInput extends DataGridPluginOptions {
     width?: string;
     onFilter?: (filter: any, controller?: any) => void;
     onReset?: (controller?: any) => void;
-    indicatorProps?: IndicatorProps;
+    indicatorProps?: IndicatorProps & { showCount?: boolean };
 }
 
 const FilterButton = (o: IFilterInput) => {
@@ -18,6 +18,13 @@ const FilterButton = (o: IFilterInput) => {
     const filterCfg = plugin?.filter || {};
 
     const [hasFilter, setHasFilter] = useState<boolean>(false);
+    const [count, setCount] = useState<number>(0);
+
+    const { showCount, ...restIndicator } = o.indicatorProps || {};
+    const indicatorProps: IndicatorProps = {
+        ...restIndicator,
+        ...(showCount && count > 0 ? { label: count } : {})
+    };
 
     return (
         <DropdownButton
@@ -27,11 +34,12 @@ const FilterButton = (o: IFilterInput) => {
             width={o.width || '650'}
             disabled={filterCfg.disabled}
             PrefixAdornment={<TbFilterShare />}
-            indicatorProps={o.indicatorProps}
+            indicatorProps={indicatorProps}
         >
             <FilterForm
                 {...o}
                 setHasFilter={setHasFilter}
+                setFilterCount={setCount}
                 onClose={() => buttonRef.current?.close()}
             />
         </DropdownButton>)

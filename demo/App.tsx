@@ -13,7 +13,7 @@ import { SampleUpload } from './components/SampleUpload';
 import { SampleHierarchy } from './components/SampleHierarchy';
 
 function App() {
-  const [tab, setTab] = useState<string | null>('new');
+  const [tab, setTab] = useState<string | null>('grid');
 
   return (
     <div className="demo-root">

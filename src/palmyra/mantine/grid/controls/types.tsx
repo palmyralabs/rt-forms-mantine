@@ -31,10 +31,13 @@ interface IPluginHelperControl {
 }
 
 type FilterButtonPosition = "top" | "bottom";
+interface IFilterIndicator extends IndicatorProps {
+    showCount?: boolean;
+}
 interface IFilterControl extends IPluginBtnControl {
     helper?: IPluginHelperControl;
     buttonPosition?: FilterButtonPosition;
-    indigator?: IndicatorProps;
+    indicator?: IFilterIndicator;
 }
 
 interface IDataGridDefaultControlConfig {
@@ -57,4 +60,4 @@ interface IDataGridDefaultControlConfig {
 }
 
 
-export type { FilterButtonPosition, IBackOption, IColumnChooserControl, IDataGridDefaultControlConfig, IFilterControl, IPluginBtnControl, IPluginHelperControl, IQuickSearchControl };
+export type { FilterButtonPosition, IBackOption, IColumnChooserControl, IDataGridDefaultControlConfig, IFilterControl, IFilterIndicator, IPluginBtnControl, IPluginHelperControl, IQuickSearchControl };
