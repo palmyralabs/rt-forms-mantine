@@ -178,7 +178,7 @@ const ServerGrid = () => {
                 indicator: { size: 10, color: 'green' },
                 onKeyDown: { onApplyFilter: 'Enter', onReset: 'Ctrl + x' }
             },
-            quickSearch: { placeholder: 'Search name, email…'}
+            quickSearch: { placeholder: 'Search name, email…' }
         }
     }
 
@@ -286,41 +286,41 @@ const ServerGrid = () => {
                 loadingOverlay
                 loader={<GridLoader />}
                 pageSize={[20, 30, 1000]}
-                //                transformResult={(d) => {
-                //     const result = (d?.result ?? []).map(
-                //         ({ loginName, ...item }: any) => item
-                //     );
+            //                transformResult={(d) => {
+            //     const result = (d?.result ?? []).map(
+            //         ({ loginName, ...item }: any) => item
+            //     );
 
-                //     console.log('Transformed result:', result);
+            //     console.log('Transformed result:', result);
 
-                //     return {
-                //         result,
-                //         total: d?.total ?? result.length,
-                //     };
-                // }}
+            //     return {
+            //         result,
+            //         total: d?.total ?? result.length,
+            //     };
+            // }}
 
-                // transformResult={(d) => {
-                //     const result = (d?.result ?? []).filter(
-                //         (item: any) => item.active === 0
-                //     );
+            // transformResult={(d) => {
+            //     const result = (d?.result ?? []).filter(
+            //         (item: any) => item.active === 0
+            //     );
 
-                //     return {
-                //         result,
-                //         total: result.length,
-                //     };
-                // }}
+            //     return {
+            //         result,
+            //         total: result.length,
+            //     };
+            // }}
 
-                // transformResult={(d) => {
-                //     const result = (d?.result ?? []).filter(
-                //         (item: any) =>
-                //             !['admin@gmail.com', 'satish', 'adarsh'].includes(item.loginName)
-                //     );
+            // transformResult={(d) => {
+            //     const result = (d?.result ?? []).filter(
+            //         (item: any) =>
+            //             !['admin@gmail.com', 'satish', 'adarsh'].includes(item.loginName)
+            //     );
 
-                //     return {
-                //         result,
-                //         total: d?.total ?? result.length,
-                //     };
-                // }}
+            //     return {
+            //         result,
+            //         total: d?.total ?? result.length,
+            //     };
+            // }}
             />
         </StoreFactoryContext.Provider>
     </>

@@ -55,8 +55,9 @@ const FilterForm = (o: FilterOptions) => {
     const buttonPosition = plugin?.filter?.buttonPosition || o.buttonPosition || "bottom";
 
     const helperContent = helper?.customizedHelper || <HelperGuide />;
-    const applyfilterKey = o.filterProps?.onKeyDown?.onApplyFilter ?? 'Enter';
-    const resetfilterKey = o.filterProps?.onKeyDown?.onReset ?? '';
+    const resetFilterKey = o.filterProps?.onKeyDown?.onReset ?? '';
+    const applyFilterKey = o.filterProps?.onKeyDown?.onApplyFilter ?? 'Enter';
+    const disabledOnKeyDown = o.filterProps?.onKeyDown?.disabled;
 
     const toggleHelper = () => {
         if (helperView === "inline") {
@@ -277,17 +278,17 @@ const FilterForm = (o: FilterOptions) => {
     );
 
     const hotkeys: HotkeyItem[] = [
-        [applyfilterKey, () => assignFilter()],
-        [resetfilterKey, () => reset()],
+        [applyFilterKey, () => assignFilter()],
+        [resetFilterKey, () => reset()],
     ];
 
     useHotkeys(hotkeys);
 
     const handleOnKeyDown = getHotkeyHandler(hotkeys);
-    
+
     return (
         <div className="filter-container" onMouseDown={(e) => e.stopPropagation()}
-            onKeyDown={handleOnKeyDown} >
+            onKeyDown={disabledOnKeyDown ? undefined : handleOnKeyDown} >
             <div>
                 {buttonPosition === "top" && buttonBar}
 

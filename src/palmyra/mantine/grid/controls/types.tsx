@@ -42,7 +42,8 @@ interface IFilterControl extends IPluginBtnControl {
     indicator?: IFilterIndicator & { showCount?: boolean };
     onKeyDown?: {
         onReset?: string;
-        onApplyFilter: string;
+        onApplyFilter?: string;
+        disabled?: boolean;
     }
 }
 
