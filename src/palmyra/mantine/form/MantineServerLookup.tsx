@@ -7,7 +7,7 @@ import { IoMdArrowDropdown } from "react-icons/io";
 import { RxCross2 } from "react-icons/rx";
 import { ServerLookup } from "./internal/ServerLookup";
 import { IServerLookupDefinition } from "./types";
-import { getFieldLabel } from "./util";
+import { getErrorAdornment, getFieldLabel, useErrorVariant } from "./util";
 
 function MantineServerLookup(props: IServerLookupDefinition & Omit<AutocompleteProps, 'defaultValue' | 'ref'> & { ref?: Ref<IServerLookupField>, valueAsLabel?: boolean }) {
     const delay = delayGenerator(props.queryOptions.delay || 200);
@@ -115,11 +115,14 @@ function MantineServerLookup(props: IServerLookupDefinition & Omit<AutocompleteP
     const rightSectionIcon = value && !readOnly && !disabled ? <RxCross2 onClick={handleClearValue} style={{ cursor: 'pointer' }} /> :
         <IoMdArrowDropdown onClick={handleToggleDropdown} style={{ cursor: 'pointer' }} />
 
+    const errorVariant = useErrorVariant(props);
+    const errAdorn = getErrorAdornment(errorVariant, error, rightSectionIcon);
+
     return <><FieldDecorator label={getFieldLabel(props)} customContainerClass={props.customContainerClass} colspan={props.colspan}
         customFieldClass={props.customFieldClass} customLabelClass={props.customLabelClass}>
         <ServerLookup
             readOnly={props.readOnly}
-            rightSection={rightSectionIcon}
+            rightSection={errAdorn.rightSection}
             {...getFieldProps()}
             value={label}
             getOptionKey={getOptionKey}
@@ -130,7 +133,7 @@ function MantineServerLookup(props: IServerLookupDefinition & Omit<AutocompleteP
             data={options}
             dropdownOpened={dropdownOpened}
             label={props.label}
-            error={error.message}
+            error={errAdorn.error}
             {...callbacks}>
         </ServerLookup>
     </FieldDecorator>

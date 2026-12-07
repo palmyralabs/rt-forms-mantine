@@ -2,7 +2,7 @@ import { TimeInput, TimeInputProps } from '@mantine/dates';
 import { FieldDecorator, getFieldHandler, IDateField, IFormFieldError, useFieldManager } from '@palmyralabs/rt-forms';
 import { Ref, useImperativeHandle, useRef } from 'react';
 import { IDatePickerDefinition } from './types';
-import { getFieldLabel } from './util';
+import { getErrorAdornment, getFieldLabel, useErrorVariant } from './util';
 
 function MantineTimeInput(
     props: Omit<IDatePickerDefinition, 'displayPattern'> & Omit<TimeInputProps, 'ref'> & { ref?: Ref<IDateField> }) {
@@ -45,6 +45,9 @@ function MantineTimeInput(
         }
     }
 
+    const errorVariant = useErrorVariant(props);
+    const errAdorn = getErrorAdornment(errorVariant, error, options.rightSection);
+
     return (<>{!mutateOptions.visible &&
         <FieldDecorator label={getFieldLabel(props)} customContainerClass={props.customContainerClass}
             colspan={props.colspan} customFieldClass={props.customFieldClass} customLabelClass={props.customLabelClass}>
@@ -52,7 +55,8 @@ function MantineTimeInput(
                 {...options}
                 value={value}
                 type={props.type}
-                error={error.message}
+                error={errAdorn.error}
+                rightSection={errAdorn.rightSection}
             />
         </FieldDecorator>}
     </>

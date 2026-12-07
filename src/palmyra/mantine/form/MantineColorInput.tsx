@@ -2,7 +2,7 @@ import { ColorInput, ColorInputProps } from '@mantine/core';
 import { FieldDecorator, getFieldHandler, IFormFieldError, ITextField, useFieldManager } from '@palmyralabs/rt-forms';
 import { Ref, useImperativeHandle, useRef } from 'react';
 import { ITextFieldDefinition } from './types';
-import { getFieldLabel } from './util';
+import { getErrorAdornment, getFieldLabel, useErrorVariant } from './util';
 
 function MantineColorInput(props: ITextFieldDefinition & Omit<ColorInputProps, 'ref'> & { ref?: Ref<ITextField> }) {
     const fieldManager = useFieldManager(props.attribute, props);
@@ -38,6 +38,8 @@ function MantineColorInput(props: ITextFieldDefinition & Omit<ColorInputProps, '
         }
     }
     const value = getValue();
+    const errorVariant = useErrorVariant(props);
+    const errAdorn = getErrorAdornment(errorVariant, error, options.rightSection);
 
     return (<>{!mutateOptions.visible &&
         <FieldDecorator label={getFieldLabel(props)} customContainerClass={props.customContainerClass}
@@ -49,7 +51,8 @@ function MantineColorInput(props: ITextFieldDefinition & Omit<ColorInputProps, '
                 {...options}
                 value={value}
                 placeholder={props.placeholder}
-                error={error.message}
+                error={errAdorn.error}
+                rightSection={errAdorn.rightSection}
             />
         </FieldDecorator>}
     </>

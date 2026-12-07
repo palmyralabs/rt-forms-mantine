@@ -3,7 +3,7 @@ import { FieldDecorator, getFieldHandler, IFormFieldError, ITextField, useFieldM
 import { Ref, useImperativeHandle } from 'react';
 import { NumberPickerInput } from './internal/NumberPickerInput';
 import { ITextFieldDefinition } from './types';
-import { getFieldLabel } from './util';
+import { getErrorAdornment, getFieldLabel, useErrorVariant } from './util';
 
 function MantineNumberPickerInput(props: ITextFieldDefinition & Omit<NumberInputProps, 'ref'> & { ref?: Ref<ITextField> }) {
     const fieldManager = useFieldManager(props.attribute, props);
@@ -36,6 +36,9 @@ function MantineNumberPickerInput(props: ITextFieldDefinition & Omit<NumberInput
         }
     }
 
+    const errorVariant = useErrorVariant(props);
+    const errAdorn = getErrorAdornment(errorVariant, error, options.rightSection);
+
     return (<>{!mutateOptions.visible &&
         <FieldDecorator label={getFieldLabel(props)} customContainerClass={props.customContainerClass}
             colspan={props.colspan} customFieldClass={props.customFieldClass} customLabelClass={props.customLabelClass}>
@@ -45,7 +48,8 @@ function MantineNumberPickerInput(props: ITextFieldDefinition & Omit<NumberInput
                 {...options}
                 placeholder={props.placeholder}
                 value={value}
-                error={error.message} />
+                error={errAdorn.error}
+                rightSection={errAdorn.rightSection} />
         </FieldDecorator>}
     </>
     );

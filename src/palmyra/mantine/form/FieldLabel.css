@@ -1,3 +1,8 @@
 .py-field-info-icon {
     cursor: help;
 }
+
+.py-field-error-icon {
+    pointer-events: auto;
+    cursor: help;
+}

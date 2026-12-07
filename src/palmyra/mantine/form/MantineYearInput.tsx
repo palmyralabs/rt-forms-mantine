@@ -6,7 +6,7 @@ import { Ref, useEffect, useImperativeHandle, useRef, useState } from 'react';
 import { FaRegCalendarAlt } from 'react-icons/fa';
 import { DateUtils } from './DateUtils';
 import { IYearInputDefinition } from './types';
-import { getFieldLabel } from './util';
+import { getErrorAdornment, getFieldLabel, useErrorVariant } from './util';
 
 function MantineYearInput(
     props: Omit<IYearInputDefinition, 'displayPattern'> &
@@ -75,6 +75,9 @@ function MantineYearInput(
 
     const dateValue = revert(value);
     const fieldIcon = props.rightSection ?? <FaRegCalendarAlt />;
+    const rightNode = <ActionIcon variant="subtle">{fieldIcon}</ActionIcon>;
+    const errorVariant = useErrorVariant(props);
+    const errAdorn = getErrorAdornment(errorVariant, error, rightNode);
 
     return (
         <>
@@ -86,12 +89,8 @@ function MantineYearInput(
                             <TextInput ref={inputRef}
                                 value={inputValue}
                                 onChange={(e) => handleInput(e.currentTarget.value)}
-                                rightSection={
-                                    <ActionIcon variant="subtle">
-                                        {fieldIcon}
-                                    </ActionIcon>
-                                }
-                                error={error?.message}
+                                rightSection={errAdorn.rightSection}
+                                error={errAdorn.error}
                                 label={props.label} />
                         </Popover.Target>
                         <Popover.Dropdown>

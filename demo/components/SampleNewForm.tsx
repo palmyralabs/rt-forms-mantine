@@ -75,11 +75,12 @@ const SampleNewForm = () => {
             <LookupConfig baseUrl={baseUrl} endPoint={lookupEndPoint}
                 onBaseUrl={setBaseUrl} onEndPoint={setLookupEndPoint} />
 
-            <PalmyraNewForm key={baseUrl} endPoint={endPoint} storeFactory={storeFactory} ref={formRef}>
+            <PalmyraNewForm key={baseUrl} endPoint={endPoint} 
+             storeFactory={storeFactory} ref={formRef} errorVariant="text">
                 <DemoSection title="Basic details">
                     <SimpleGrid cols={cols} spacing="sm" verticalSpacing="xs">
-                        <MantineTextField attribute="name" label="Name" placeholder="Full name"
-                            description="Enter the person's full legal name"/>
+                        <MantineTextField attribute="name" label="Name" placeholder="Full name" required 
+                            description="Enter the person's full legal name" />
                         <MantinePasswordField attribute="password" label="Password" placeholder="••••••"
                             labelInfo="Use a strong password"
                             showStrength capsLockWarning withConfirm
@@ -87,14 +88,14 @@ const SampleNewForm = () => {
                         <MantineSwitch attribute="active" label="Active" options={{ True: true, False: false }}
                         labelInfo="sds" />
                         <MantineTextArea attribute="area" label="About" placeholder="Short description"
-                            description="A brief bio" labelInfo="Shown on the profile page"
-                            autosize minRows={2} maxRows={6} maxLength={10} showCount />
+                            description="A brief bio" labelInfo="Shown on the profile page" required
+                            autosize minRows={2} maxRows={6} maxLength={10} showCount/>
                     </SimpleGrid>
                 </DemoSection>
 
                 <DemoSection title="Numbers & money">
                     <SimpleGrid cols={cols} spacing="sm" verticalSpacing="xs">
-                        <MantineNumberField attribute="population" label="Population" defaultValue={212} />
+                        <MantineNumberField attribute="population" label="Population" defaultValue={212} required errorVariant="tooltip"/>
                         <MantineCurrencyField attribute="amount" label="Payable amount (USD)" currency="CNY" />
                         <MantineCurrencyField attribute="amountInr" label="Payable amount (INR)" currency="INR" />
                     </SimpleGrid>
@@ -102,7 +103,7 @@ const SampleNewForm = () => {
 
                 <DemoSection title="Choices">
                     <SimpleGrid cols={cols} spacing="sm" verticalSpacing="xs">
-                        <MantineSelect attribute="state" required label="State" clearable multiple
+                        <MantineSelect attribute="state" required errorVariant="tooltip" label="State" clearable multiple
                             options={{ 1: 'Tamil Nadu', 2: 'Kerala', 3: 'Maharastra', 4: 'Karnataka' }} />
                         <MantineMultiSelect attribute="states" label="States" placeholder="Pick many"
                             options={{ 1: 'Tamil Nadu', 2: 'Kerala', 3: 'Maharastra', 4: 'Karnataka' }} />
@@ -118,9 +119,9 @@ const SampleNewForm = () => {
                                 { value: dayjs().format('YYYY-MM-DD'), label: 'Today' },
                                 { value: dayjs().subtract(1, 'day').format('YYYY-MM-DD'), label: 'Yesterday' },
                                 { value: dayjs().subtract(7, 'day').format('YYYY-MM-DD'), label: 'A week ago' }
-                            ]} />
+                            ]} required errorVariant="tooltip"/>
                         <MantineDateInput attribute="dateInput" label="Date input" valueFormat="DD-MM-YYYY" />
-                        <MantineDateTimePicker attribute="dateTime" label="Date time" valueFormat="DD-MM-YYYY hh:mm:ss" />
+                        <MantineDateTimePicker attribute="dateTime" label="Date time" valueFormat="DD-MM-YYYY hh:mm:ss" required errorVariant="tooltip"/>
                         <MantineYearInput attribute="year" label="Year" valueFormat="YYYY" serverPattern="YYYY" />
                     </SimpleGrid>
                 </DemoSection>
@@ -137,7 +138,7 @@ const SampleNewForm = () => {
                                     <Text component="span" fw={600}>{d.displayName}</Text>{' '}
                                     <Text component="span" c="teal" size="xs">{d.email}</Text>
                                 </Text>
-                            )}
+                            )} required errorVariant="tooltip"
                             onChange={(id, record) => console.log('LookupSelect', id, record)} />
 
                         <MantineServerLookup attribute="userLookup" label="User (ServerLookup)"
@@ -150,7 +151,7 @@ const SampleNewForm = () => {
                                     <Text component="span" fw={600}>{d.displayName}</Text>{' '}
                                     <Text component="span" c="grape" size="xs">{d.email}</Text>
                                 </Text>
-                            )}/>
+                            )} required errorVariant="tooltip"/>
 
                         {/* <SmartLookup attribute="smartUser" label="User (SmartLookup — add new)"
                             endPoint={lookupEndPoint} idAttribute="id" labelAttribute="email"

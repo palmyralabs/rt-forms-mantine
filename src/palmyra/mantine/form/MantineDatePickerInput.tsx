@@ -5,7 +5,7 @@ import { Ref, useImperativeHandle, useRef } from 'react';
 import { FaRegCalendarAlt } from 'react-icons/fa';
 import { DateUtils, getDefaultDatePattern } from './DateUtils';
 import { IDatePickerDefinition } from './types';
-import { getFieldLabel } from './util';
+import { getErrorAdornment, getFieldLabel, useErrorVariant } from './util';
 
 function MantineDatePickerInput(
     props: Omit<IDatePickerDefinition, 'displayPattern'> & Omit<DatePickerInputProps, 'defaultValue' | 'ref'> & { ref?: Ref<IDateField> }) {
@@ -66,6 +66,8 @@ function MantineDatePickerInput(
 
     const dateValue = revert(value);
     const fieldIcon = props.rightSection ? props.rightSection : <FaRegCalendarAlt />;
+    const errorVariant = useErrorVariant(props);
+    const errAdorn = getErrorAdornment(errorVariant, error, fieldIcon);
     return (<>{!mutateOptions.visible &&
         <FieldDecorator label={getFieldLabel(props)} customContainerClass={props.customContainerClass}
             colspan={props.colspan} customFieldClass={props.customFieldClass} customLabelClass={props.customLabelClass}>
@@ -74,9 +76,9 @@ function MantineDatePickerInput(
                 value={dateValue}
                 type={props.type}
                 valueFormat={displayFormat}
-                error={error.message}
+                error={errAdorn.error}
                 label={props.label}
-                rightSection={fieldIcon}
+                rightSection={errAdorn.rightSection}
             />
         </FieldDecorator>}
     </>

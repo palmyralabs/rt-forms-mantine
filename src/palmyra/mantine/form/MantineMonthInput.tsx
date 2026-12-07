@@ -6,7 +6,7 @@ import { Ref, useEffect, useImperativeHandle, useRef, useState } from 'react';
 import { FaRegCalendarAlt } from 'react-icons/fa';
 import { DateUtils, getDefaultDatePattern } from './DateUtils';
 import { IMonthInputDefinition } from './types';
-import { getFieldLabel } from './util';
+import { getErrorAdornment, getFieldLabel, useErrorVariant } from './util';
 
 function MantineMonthInput(
     props: Omit<IMonthInputDefinition, 'displayPattern'> &
@@ -80,6 +80,9 @@ function MantineMonthInput(
 
     const dateValue = revert(value);
     const fieldIcon = props.rightSection ?? <FaRegCalendarAlt />;
+    const rightNode = <ActionIcon variant="subtle">{fieldIcon}</ActionIcon>;
+    const errorVariant = useErrorVariant(props);
+    const errAdorn = getErrorAdornment(errorVariant, error, rightNode);
 
     return (
         <>
@@ -91,12 +94,8 @@ function MantineMonthInput(
                             <TextInput ref={inputRef}
                                 value={inputValue}
                                 onChange={(e) => handleInput(e.currentTarget.value)}
-                                rightSection={
-                                    <ActionIcon variant="subtle">
-                                        {fieldIcon}
-                                    </ActionIcon>
-                                }
-                                error={error?.message}
+                                rightSection={errAdorn.rightSection}
+                                error={errAdorn.error}
                                 label={props.label} />
                         </Popover.Target>
                         <Popover.Dropdown>

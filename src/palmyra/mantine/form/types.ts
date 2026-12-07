@@ -32,7 +32,8 @@ interface MantineInputFieldOptions extends FieldOptions {
     title?: string,
     attribute: string,
     description?: string,
-    labelInfo?: string
+    labelInfo?: string,
+    errorVariant?: 'text' | 'tooltip'
 }
 
 type IRadioGroupOptions = Record<any, any> | Record<string, any> | { value: any, label: string }[];

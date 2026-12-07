@@ -3,7 +3,7 @@ import { FieldDecorator, getFieldHandler, IFormFieldError, ISelectField, useFiel
 import { Ref, useImperativeHandle, useRef } from 'react';
 import { IoMdArrowDropdown } from 'react-icons/io';
 import { ISelectDefinition } from './types';
-import { getFieldLabel, keyToString } from './util';
+import { getErrorAdornment, getFieldLabel, keyToString, useErrorVariant } from './util';
 
 function MantineSelect(props: ISelectDefinition & Omit<SelectProps & MultiSelectProps, 'ref'> & { ref?: Ref<ISelectField> }) {
     const multiple = !!props.multiple;
@@ -12,6 +12,7 @@ function MantineSelect(props: ISelectDefinition & Omit<SelectProps & MultiSelect
     const error: IFormFieldError = getError();
     const inputRef: any = useRef(null);
     const variant = props.variant || 'default';
+    const errorVariant = useErrorVariant(props);
 
     var value = getValue();
 
@@ -75,6 +76,7 @@ function MantineSelect(props: ISelectDefinition & Omit<SelectProps & MultiSelect
 
     if (multiple) {
         const mValue = Array.isArray(value) ? value : (value !== null && value !== undefined && value !== '' ? [value] : []);
+        const errAdorn = getErrorAdornment(errorVariant, error, options.rightSection);
         return (<>{!mutateOptions.visible &&
             <FieldDecorator label={getFieldLabel(props)} customContainerClass={props.customContainerClass} colspan={props.colspan}
                 customFieldClass={props.customFieldClass} customLabelClass={props.customLabelClass}>
@@ -83,7 +85,8 @@ function MantineSelect(props: ISelectDefinition & Omit<SelectProps & MultiSelect
                     value={mValue}
                     {...options}
                     variant={variant}
-                    error={error.message}
+                    error={errAdorn.error}
+                    rightSection={errAdorn.rightSection}
                 />
             </FieldDecorator>}
         </>
@@ -95,6 +98,7 @@ function MantineSelect(props: ISelectDefinition & Omit<SelectProps & MultiSelect
 
     const rightSectionIcon = clearable ? undefined
         : (props.rightSection ? props.rightSection : <IoMdArrowDropdown />);
+    const errAdorn = getErrorAdornment(errorVariant, error, rightSectionIcon);
 
     return (<>{!mutateOptions.visible &&
         <FieldDecorator label={getFieldLabel(props)} customContainerClass={props.customContainerClass} colspan={props.colspan}
@@ -104,9 +108,9 @@ function MantineSelect(props: ISelectDefinition & Omit<SelectProps & MultiSelect
                 value={keyToString(value)}
                 {...options}
                 variant={variant}
-                error={error.message}
+                error={errAdorn.error}
                 clearable={clearable}
-                rightSection={rightSectionIcon}
+                rightSection={errAdorn.rightSection}
             />
         </FieldDecorator>}
     </>

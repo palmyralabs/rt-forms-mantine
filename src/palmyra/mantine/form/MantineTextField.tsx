@@ -2,7 +2,7 @@ import { TextInput, TextInputProps } from '@mantine/core';
 import { FieldDecorator, getFieldHandler, IFormFieldError, ITextField, useFieldManager } from '@palmyralabs/rt-forms';
 import { Ref, useImperativeHandle, useRef } from 'react';
 import { ITextFieldDefinition } from './types';
-import { getFieldLabel, getLabelNode } from './util';
+import { getErrorAdornment, getFieldLabel, getLabelNode, useErrorVariant } from './util';
 
 function MantineTextField(props: ITextFieldDefinition & Omit<TextInputProps, 'ref'> & { ref?: Ref<ITextField> }) {
     const fieldManager = useFieldManager(props.attribute, props);
@@ -40,6 +40,8 @@ function MantineTextField(props: ITextFieldDefinition & Omit<TextInputProps, 're
     }
     delete options.labelInfo;
     const value = getValue();
+    const errorVariant = useErrorVariant(props);
+    const errAdorn = getErrorAdornment(errorVariant, error, options.rightSection);
 
     return (<>{!mutateOptions.visible &&
         <FieldDecorator label={getFieldLabel(props)} customContainerClass={props.customContainerClass}
@@ -52,7 +54,8 @@ function MantineTextField(props: ITextFieldDefinition & Omit<TextInputProps, 're
                 description={props.description}
                 value={value}
                 placeholder={props.placeholder}
-                error={error.message}
+                error={errAdorn.error}
+                rightSection={errAdorn.rightSection}
             />
         </FieldDecorator>}
     </>

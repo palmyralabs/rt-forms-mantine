@@ -3,7 +3,7 @@ import { FieldDecorator, getFieldHandler, IFormFieldError, ITextField, useFieldM
 import { Ref, useImperativeHandle, useRef, useState } from 'react';
 import { FiAlertTriangle, FiCheck, FiX } from 'react-icons/fi';
 import { ITextFieldDefinition } from './types';
-import { getFieldLabel, getLabelNode } from './util';
+import { getErrorAdornment, getFieldLabel, getLabelNode, useErrorVariant } from './util';
 
 interface IStrengthRule {
     re: RegExp;
@@ -93,6 +93,9 @@ function MantinePasswordField(props: ITextFieldDefinition & IPasswordExtra & Omi
         if (props.onConfirmChange) props.onConfirmChange(v === value);
     };
 
+    const errorVariant = useErrorVariant(props);
+    const errAdorn = getErrorAdornment(errorVariant, error, options.leftSection);
+
     return (<>{!mutateOptions.visible &&
         <FieldDecorator label={getFieldLabel(props)} customContainerClass={props.customContainerClass}
             colspan={props.colspan} customFieldClass={props.customFieldClass} customLabelClass={props.customLabelClass}>
@@ -106,7 +109,8 @@ function MantinePasswordField(props: ITextFieldDefinition & IPasswordExtra & Omi
                     description={props.description}
                     placeholder={props.placeholder}
                     value={getValue()}
-                    error={error.message}
+                    error={errAdorn.error}
+                    leftSection={errAdorn.rightSection}
                     onKeyUp={onKey}
                     onKeyDown={onKey}
                 />

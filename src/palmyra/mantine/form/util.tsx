@@ -1,6 +1,7 @@
 import { Group, ThemeIcon, Tooltip } from "@mantine/core";
-import { ReactNode } from "react";
-import { FiInfo } from "react-icons/fi";
+import { ReactNode, useContext } from "react";
+import { FiAlertCircle, FiInfo } from "react-icons/fi";
+import { FormManagerContext } from "@palmyralabs/rt-forms";
 import { MantineInputFieldOptions } from "./types";
 import "./FieldLabel.css";
 
@@ -41,4 +42,43 @@ const keyToString = (v: any) => {
     return v
 }
 
-export { getFieldLabel, getLabelNode, keyToString }
+interface IErrorAdornment {
+    error: any,
+    rightSection?: ReactNode
+}
+
+const useErrorVariant = (props: any): 'text' | 'tooltip' | undefined => {
+    const formManager = useContext(FormManagerContext);
+    return props?.errorVariant ?? formManager?.errorVariant;
+}
+
+const getErrorAdornment = (errorVariant: 'text' | 'tooltip' | undefined, error: any, rightSection?: ReactNode): IErrorAdornment => {
+    const message = error?.message;
+    if (errorVariant !== 'tooltip')
+        return { error: message, rightSection };
+
+    if (!message)
+        return { error: false, rightSection };
+
+    const errorIcon = (
+        <Tooltip label={message} multiline w={220} withArrow
+            events={{ hover: true, focus: true, touch: true }}>
+            <ThemeIcon size={18} radius="xl" variant="light" color="red" className="py-field-error-icon">
+                <FiAlertCircle size={12} />
+            </ThemeIcon>
+        </Tooltip>
+    );
+
+    const combined = rightSection
+        ? (
+            <Group gap={4} wrap="nowrap" component="span" display="inline-flex">
+                {errorIcon}
+                {rightSection}
+            </Group>
+        )
+        : errorIcon;
+
+    return { error: true, rightSection: combined };
+}
+
+export { getFieldLabel, getLabelNode, keyToString, getErrorAdornment, useErrorVariant }

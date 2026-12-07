@@ -2,7 +2,7 @@ import { MultiSelect, MultiSelectProps } from '@mantine/core';
 import { FieldDecorator, getFieldHandler, IFormFieldError, ISelectField, useFieldManager } from '@palmyralabs/rt-forms';
 import { Ref, useImperativeHandle, useRef } from 'react';
 import { ISelectDefinition } from './types';
-import { getFieldLabel } from './util';
+import { getErrorAdornment, getFieldLabel, useErrorVariant } from './util';
 
 function MantineMultiSelect(props: ISelectDefinition & Omit<MultiSelectProps, 'ref'> & { ref?: Ref<ISelectField> }) {
 
@@ -66,6 +66,9 @@ function MantineMultiSelect(props: ISelectDefinition & Omit<MultiSelectProps, 'r
         return sOptions;
     })
 
+    const errorVariant = useErrorVariant(props);
+    const errAdorn = getErrorAdornment(errorVariant, error, options.rightSection);
+
     return (<>{!mutateOptions.visible &&
         <FieldDecorator label={getFieldLabel(props)} customContainerClass={props.customContainerClass} colspan={props.colspan}
             customFieldClass={props.customFieldClass} customLabelClass={props.customLabelClass}>
@@ -75,7 +78,8 @@ function MantineMultiSelect(props: ISelectDefinition & Omit<MultiSelectProps, 'r
                 value={getValue()}
                 {...options}
                 variant={variant}
-                error={error.message}
+                error={errAdorn.error}
+                rightSection={errAdorn.rightSection}
             />
         </FieldDecorator>}
     </>

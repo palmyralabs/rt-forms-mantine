@@ -51,6 +51,7 @@ const NumberPickerInput = (props: NumberInputProps) => {
             onClear={onClear}
             label={props.label}
             error={props.error}
+            rightSection={props.rightSection}
             shouldClear={false}
             value={value}
             dropdownType={'popover'}

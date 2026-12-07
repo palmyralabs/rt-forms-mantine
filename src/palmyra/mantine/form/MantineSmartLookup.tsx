@@ -13,7 +13,7 @@ import { Ref, useContext, useEffect, useImperativeHandle, useRef, useState } fro
 import { IoMdArrowDropdown } from "react-icons/io";
 import { RxCross2 } from "react-icons/rx";
 import { ISmartLookupDefinition } from "./smartLookupTypes";
-import { getFieldLabel } from "./util";
+import { getErrorAdornment, getFieldLabel, useErrorVariant } from "./util";
 import { SmartLookup } from "./SmartLookup";
 
 function MantineSmartLookup(
@@ -44,8 +44,7 @@ function MantineSmartLookup(
     const [creating, setCreating] = useState(false);
 
     const value = getValue();
-    console.log(value,"valuevaluevalue");
-    
+
     const label = value
         ? props.getOptionLabel ? props.getOptionLabel(value) : getOptionValue(value)
         : "";
@@ -203,10 +202,13 @@ function MantineSmartLookup(
             <IoMdArrowDropdown onClick={handleToggleDropdown} style={{ cursor: "pointer" }} />
         );
 
+    const errorVariant = useErrorVariant(props);
+    const errAdorn = getErrorAdornment(errorVariant, error, rightSectionIcon);
+
     const lookupEl = (
         <SmartLookup
             readOnly={props.readOnly}
-            rightSection={rightSectionIcon}
+            rightSection={errAdorn.rightSection}
             {...getFieldProps()}
             value={label}
             getOptionKey={getOptionKey}
@@ -217,7 +219,7 @@ function MantineSmartLookup(
             data={options}
             dropdownOpened={dropdownOpened}
             label={props.label}
-            error={error.message}
+            error={errAdorn.error}
             addText={canAddNow ? typed : undefined}
             addLabel={canAddNow && props.addLabel ? props.addLabel(typed) : undefined}
             onAddClick={openAdd}

@@ -3,7 +3,7 @@ import { FieldDecorator, getFieldHandler, IFormFieldError, ISelectField, StoreFa
 import { delayGenerator } from '@palmyralabs/ts-utils';
 import { Ref, useContext, useEffect, useImperativeHandle, useMemo, useRef, useState } from 'react';
 import { ILookupSelectDefinition } from './types';
-import { getFieldLabel } from './util';
+import { getErrorAdornment, getFieldLabel, useErrorVariant } from './util';
 
 interface ILookupOption {
     value: string;
@@ -157,6 +157,9 @@ function LookupSelect(props: ILookupSelectDefinition & Omit<SelectProps, 'ref' |
         ? (input: any) => props.renderOption!(recordMapRef.current[input.option.value], input.option)
         : undefined;
 
+    const errorVariant = useErrorVariant(props);
+    const errAdorn = getErrorAdornment(errorVariant, error, props.rightSection);
+
     return (<>{!mutateOptions.visible &&
         <FieldDecorator label={getFieldLabel(props)} customContainerClass={props.customContainerClass} colspan={props.colspan}
             customFieldClass={props.customFieldClass} customLabelClass={props.customLabelClass}>
@@ -177,7 +180,8 @@ function LookupSelect(props: ILookupSelectDefinition & Omit<SelectProps, 'ref' |
                 disabled={props.disabled}
                 readOnly={props.readOnly}
                 variant={variant}
-                error={error.message}
+                error={errAdorn.error}
+                rightSection={errAdorn.rightSection}
                 renderOption={renderOption}
                 nothingFoundMessage={props.nothingFoundMessage || "No options found"}
             />

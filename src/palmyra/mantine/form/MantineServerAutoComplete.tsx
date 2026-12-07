@@ -5,7 +5,7 @@ import { Ref, useImperativeHandle, useRef } from "react";
 import { IoMdArrowDropdown } from "react-icons/io";
 import { MantineAutoComplete } from "./internal/MantineAutoComplete";
 import { IServerAutoCompleteDefinition } from "./types";
-import { getFieldLabel } from "./util";
+import { getErrorAdornment, getFieldLabel, useErrorVariant } from "./util";
 
 function MantineServerAutoComplete(
     props: IServerAutoCompleteDefinition & Omit<AutocompleteProps, 'ref'> & { onChange?: (value: string, data?: any) => void; ref?: Ref<IServerLookupField> }) {
@@ -47,17 +47,20 @@ function MantineServerAutoComplete(
     }
 
 
+    const errorVariant = useErrorVariant(props);
+    const errAdorn = getErrorAdornment(errorVariant, error, <IoMdArrowDropdown />);
+
     return <><FieldDecorator label={getFieldLabel(props)} customContainerClass={props.customContainerClass} colspan={props.colspan}
         customFieldClass={props.customFieldClass} customLabelClass={props.customLabelClass}>
         <MantineAutoComplete
             readOnly={props.readOnly}
             {...getFieldProps()}
             value={label}
-            rightSection={<IoMdArrowDropdown />}
+            rightSection={errAdorn.rightSection}
             data={options}
             getOptionValue={getOptionValue}
             label={props.label}
-            error={error.message}
+            error={errAdorn.error}
             {...callbacks}>
         </MantineAutoComplete>
     </FieldDecorator>

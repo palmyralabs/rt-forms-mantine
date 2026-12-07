@@ -4,7 +4,7 @@ import dayjs from "dayjs";
 import { Ref, useImperativeHandle, useRef } from 'react';
 import { getDefaultDateTimePattern } from './DateUtils';
 import { IDatePickerDefinition } from './types';
-import { getFieldLabel } from './util';
+import { getErrorAdornment, getFieldLabel, useErrorVariant } from './util';
 
 function MantineDateTimePicker(
     props: Omit<IDatePickerDefinition, 'displayPattern'> & Omit<DateTimePickerProps, 'defaultValue' | 'ref'> & { ref?: Ref<IDateField> }) {
@@ -67,6 +67,9 @@ function MantineDateTimePicker(
         ? (raw.isValid ? (raw.isValid() ? raw.toDate() : null) : raw)
         : null;
 
+    const errorVariant = useErrorVariant(props);
+    const errAdorn = getErrorAdornment(errorVariant, error, options.rightSection);
+
     return (<>{!mutateOptions.visible &&
         <FieldDecorator label={getFieldLabel(props)} customContainerClass={props.customContainerClass}
             colspan={props.colspan} customFieldClass={props.customFieldClass} customLabelClass={props.customLabelClass}>
@@ -74,7 +77,8 @@ function MantineDateTimePicker(
                 {...options}
                 value={value}
                 valueFormat={displayFormat}
-                error={error.message}
+                error={errAdorn.error}
+                rightSection={errAdorn.rightSection}
             />
         </FieldDecorator>}
     </>

@@ -2,7 +2,7 @@ import { NumberInput, NumberInputProps } from '@mantine/core';
 import { FieldDecorator, getFieldHandler, IFormFieldError, ITextField, useFieldManager } from '@palmyralabs/rt-forms';
 import { Ref, useImperativeHandle, useRef } from 'react';
 import { ITextFieldDefinition } from './types';
-import { getFieldLabel } from './util';
+import { getErrorAdornment, getFieldLabel, useErrorVariant } from './util';
 
 function MantineNumberField(props: ITextFieldDefinition & Omit<NumberInputProps, 'ref'> & { ref?: Ref<ITextField> }) {
     const fieldManager = useFieldManager(props.attribute, props);
@@ -39,6 +39,9 @@ function MantineNumberField(props: ITextFieldDefinition & Omit<NumberInputProps,
         }
     }
 
+    const errorVariant = useErrorVariant(props);
+    const errAdorn = getErrorAdornment(errorVariant, error, options.rightSection);
+
     return (<>{!mutateOptions.visible &&
         <FieldDecorator label={getFieldLabel(props)} customContainerClass={props.customContainerClass}
             colspan={props.colspan} customFieldClass={props.customFieldClass} customLabelClass={props.customLabelClass}>
@@ -50,7 +53,8 @@ function MantineNumberField(props: ITextFieldDefinition & Omit<NumberInputProps,
                 {...options}
                 placeholder={props.placeholder}
                 value={value}
-                error={error.message}
+                error={errAdorn.error}
+                rightSection={errAdorn.rightSection}
             />
         </FieldDecorator>}
     </>
