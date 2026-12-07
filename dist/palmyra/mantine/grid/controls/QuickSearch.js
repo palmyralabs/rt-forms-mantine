@@ -1,24 +1,63 @@
-import { r as e } from "../../../../chunks/io.js";
-import { TextInput as t, rem as n } from "@mantine/core";
-import { useState as r } from "react";
-import { Fragment as i, jsx as a, jsxs as o } from "react/jsx-runtime";
-//#region src/palmyra/mantine/grid/controls/QuickSearch.tsx
-var s = (s) => {
-	let { width: c, queryRef: l, ...u } = s, [d, f] = r(""), p = u.visible != 0;
-	return /* @__PURE__ */ o(i, { children: [" ", p && /* @__PURE__ */ a(t, {
-		value: d,
-		rightSection: /* @__PURE__ */ a(e, { style: {
-			width: n(18),
-			height: n(18)
-		} }),
+import { n as e, r as t } from "../../../../chunks/io.js";
+import { TextInput as n, rem as r } from "@mantine/core";
+import { useEffect as i, useMemo as a, useRef as o, useState as s } from "react";
+import { Fragment as c, jsx as l, jsxs as u } from "react/jsx-runtime";
+import { delayGenerator as d } from "@palmyralabs/ts-utils";
+import '../../../../assets/QuickSearch.css';//#region src/palmyra/mantine/grid/controls/QuickSearch.tsx
+var f = (f) => {
+	let { width: p, queryRef: m, columns: h, attribute: g, fields: _, filterController: v, visible: y, placeholder: b, delay: x, ...S } = f, C = a(() => d(x ?? 300), [x]), [w, T] = s(""), E = o("");
+	E.current = w;
+	let D = y != 0, O = w.length > 0;
+	i(() => {
+		if (v) return v.subscribe(() => {
+			let e = v.getGroup("quickSearch");
+			(!e || Object.keys(e).length === 0) && E.current !== "" && T("");
+		});
+	}, [v]);
+	let k = (e) => {
+		let t = e && e.length > 0, n = g || "_quickSearch";
+		if (v) {
+			if (!t) {
+				v.onChange("quickSearch", {});
+				return;
+			}
+			let r = { [n]: "*" + e + "*" };
+			_ && _.length > 0 && (r._quickSearchFields = _.join(",")), v.onChange("quickSearch", r);
+			return;
+		}
+		m?.current && (t ? m.current.setQuickSearch("*" + e + "*") : m.current.setQuickSearch(null));
+	};
+	return /* @__PURE__ */ u(c, { children: [" ", D && /* @__PURE__ */ l(n, {
+		value: w,
+		rightSection: /* @__PURE__ */ u("span", {
+			className: "py-quicksearch-adornment",
+			children: [/* @__PURE__ */ l(t, {
+				className: "py-quicksearch-icon py-quicksearch-search" + (O ? " is-hidden" : ""),
+				style: {
+					width: r(18),
+					height: r(18)
+				}
+			}), /* @__PURE__ */ l(e, {
+				role: "button",
+				"aria-label": "Clear search",
+				onClick: () => {
+					T(""), k("");
+				},
+				className: "py-quicksearch-icon py-quicksearch-clear" + (O ? " is-visible" : ""),
+				style: {
+					width: r(18),
+					height: r(18)
+				}
+			})]
+		}),
 		onChange: (e) => {
 			let t = e.target.value;
-			f(t), l?.current && (t && t.length > 0 ? l.current.setQuickSearch(t + "*") : l.current.setQuickSearch(null));
+			T(t), C(() => k(t));
 		},
 		className: "py-dataGrid-search-field",
-		placeholder: "Quick Search",
-		...u
+		placeholder: b || "Quick Search",
+		...S
 	})] });
 };
 //#endregion
-export { s as QuickSearch };
+export { f as QuickSearch };

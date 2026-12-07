@@ -1,11 +1,18 @@
 import { GridXOptions, IPageQueryable } from '@palmyralabs/rt-forms';
 import { JSX, ReactNode, RefObject } from 'react';
+import { FilterCombiner, FilterEvent, IFilterGroupController } from './base/useFilterGroups';
 import { IGridInlineEditProps } from './base/useGridInlineEdit';
 import { IGridExpansionProps } from './base/useGridExpansion';
 type GridXExtraProps = {
     onFetchFailure?: (error: any) => void;
 } & {
     filter?: any;
+} & {
+    filterStrategy?: FilterCombiner;
+} & {
+    onFilterEvent?: (event: FilterEvent) => void;
+} & {
+    filterControllerRef?: RefObject<IFilterGroupController | null>;
 } & {
     selectable?: 'single' | 'multi' | boolean;
     idProperty?: string;
@@ -70,8 +77,9 @@ type GridXExtraProps = {
     };
     stickyHeader?: boolean;
     maxHeight?: number | string;
+    quickSearch?: string | boolean;
 } & IGridInlineEditProps & IGridExpansionProps;
-type GridXProps<ControlPropsType> = GridXOptions<ControlPropsType> & {
+type GridXProps<ControlPropsType> = Omit<GridXOptions<ControlPropsType>, 'quickSearch'> & {
     ref?: RefObject<IPageQueryable>;
 } & GridXExtraProps;
 declare function GridX<ControlPropsType>(props: GridXProps<ControlPropsType>): JSX.Element;

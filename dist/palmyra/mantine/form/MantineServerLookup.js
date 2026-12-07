@@ -9,9 +9,9 @@ import { delayGenerator as h } from "@palmyralabs/ts-utils";
 import { useDisclosure as g } from "@mantine/hooks";
 //#region src/palmyra/mantine/form/MantineServerLookup.tsx
 function _(_) {
-	let v = h(_.queryOptions.delay || 200), y = d(null), b = s(_.attribute, _), { getError: x, getValue: S, setValue: C, options: w, getFieldProps: T, setSearchText: E, refreshOptions: D, getOptionValue: O, getOptionKey: k, refreshError: A } = b, j = x(), [M, N] = f(!1), [P, { open: F, close: I }] = g(!1), L = S(), R = L ? _.getOptionLabel ? _.getOptionLabel(L) : O(L) : "", z = c(a), B = d(void 0);
+	let v = h(_.queryOptions.delay || 200), y = d(null), b = s(_.attribute, _), { getError: x, getValue: S, setValue: C, options: w, getFieldProps: T, setSearchText: E, refreshOptions: D, getOptionValue: O, getOptionKey: k, refreshError: A } = b, j = x(), [M, N] = f(!1), [P, { open: F, close: I }] = g(!1), L = S(), R = L ? _.valueAsLabel && typeof L != "object" ? L : _.getOptionLabel ? _.getOptionLabel(L) : O(L) : "", z = c(a), B = d(void 0);
 	l(() => {
-		if (L != null && L !== "" && typeof L != "object" && B.current !== L) {
+		if (!_.valueAsLabel && L != null && L !== "" && typeof L != "object" && B.current !== L) {
 			B.current = L;
 			try {
 				let e = _.lookupOptions?.idAttribute || "id", t = z?.getLookupStore?.({}, _.queryOptions.endPoint, e);

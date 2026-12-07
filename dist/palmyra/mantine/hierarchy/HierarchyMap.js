@@ -1,4 +1,4 @@
-import { b as e, g as t, i as n, l as r, m as i, o as a, p as o, r as s, y as c } from "../../../chunks/fi.js";
+import { _ as e, b as t, h as n, i as r, m as i, o as a, r as o, u as s, x as c } from "../../../chunks/fi.js";
 import { childrenOf as l, collectIds as u, findNode as d, findParent as f, indexOfChild as ee, insertNode as p, isDescendant as m, removeNode as te, setChildren as ne, toId as re, updateNode as ie } from "./treeUtils.js";
 import { ActionIcon as h, Button as ae, Checkbox as oe, Loader as se, Text as ce, TextInput as g } from "@mantine/core";
 import { useEffect as le, useImperativeHandle as ue, useMemo as de, useRef as fe, useState as _ } from "react";
@@ -171,19 +171,19 @@ var b = (b) => {
 			color: "teal",
 			onMouseDown: (e) => e.preventDefault(),
 			onClick: $,
-			children: /* @__PURE__ */ v(s, { size: 12 })
+			children: /* @__PURE__ */ v(o, { size: 12 })
 		}),
 		"data-parent": e ?? "root"
-	}), Ke = (i, o) => {
-		let s = O(i), c = Ae(i), l = Ie(s), u = F.has(s), d = Ce.has(s), f = z === s, ee = {
-			id: s,
-			depth: o,
+	}), Ke = (t, n) => {
+		let i = O(t), o = Ae(t), l = Ie(i), u = F.has(i), d = Ce.has(i), f = z === i, ee = {
+			id: i,
+			depth: n,
 			expanded: l,
 			selected: u,
-			hasChildren: c,
+			hasChildren: o,
 			loading: d
 		}, p = ["py-hmap-node"];
-		u && p.push("py-hmap-node-selected"), G === s && p.push("py-hmap-node-dragging"), Z && Q.size && !Q.has(s) && p.push("py-hmap-node-dim"), q && q.id === s && p.push("py-hmap-drop-" + q.pos);
+		u && p.push("py-hmap-node-selected"), G === i && p.push("py-hmap-node-dragging"), Z && Q.size && !Q.has(i) && p.push("py-hmap-node-dim"), q && q.id === i && p.push("py-hmap-drop-" + q.pos);
 		let m = f ? /* @__PURE__ */ v(g, {
 			size: "xs",
 			autoFocus: !0,
@@ -194,33 +194,33 @@ var b = (b) => {
 			},
 			onBlur: ze,
 			onClick: (e) => e.stopPropagation()
-		}) : b.renderNode ? b.renderNode(i, ee) : /* @__PURE__ */ v("span", {
+		}) : b.renderNode ? b.renderNode(t, ee) : /* @__PURE__ */ v("span", {
 			className: "py-hmap-node-label",
-			children: We(A(i))
+			children: We(A(t))
 		});
 		return /* @__PURE__ */ y("div", {
 			className: p.join(" "),
 			draggable: D && !f,
-			onDragStart: () => D && K(s),
+			onDragStart: () => D && K(i),
 			onDragEnd: () => {
 				K(null), J(null);
 			},
-			onDragOver: (e) => Ue(e, s),
-			onDragLeave: () => J((e) => e && e.id === s ? null : e),
+			onDragOver: (e) => Ue(e, i),
+			onDragLeave: () => J((e) => e && e.id === i ? null : e),
 			onDrop: (e) => {
-				e.preventDefault(), G && q && q.id === s && He(G, s, q.pos), K(null), J(null);
+				e.preventDefault(), G && q && q.id === i && He(G, i, q.pos), K(null), J(null);
 			},
-			onClick: () => !f && Le(i),
+			onClick: () => !f && Le(t),
 			children: [
-				c && (d ? /* @__PURE__ */ v(se, { size: 13 }) : /* @__PURE__ */ v(h, {
+				o && (d ? /* @__PURE__ */ v(se, { size: 13 }) : /* @__PURE__ */ v(h, {
 					variant: "subtle",
 					color: "gray",
 					size: "xs",
 					onClick: (e) => {
-						e.stopPropagation(), Me(i);
+						e.stopPropagation(), Me(t);
 					},
 					"aria-label": l ? "Collapse" : "Expand",
-					children: v(l ? n : a, { size: 13 })
+					children: v(l ? r : a, { size: 13 })
 				})),
 				w === "multiple" && !f && !b.renderNode && /* @__PURE__ */ v(oe, {
 					size: "xs",
@@ -228,7 +228,7 @@ var b = (b) => {
 					readOnly: !0,
 					tabIndex: -1,
 					onClick: (e) => {
-						e.stopPropagation(), Le(i);
+						e.stopPropagation(), Le(t);
 					}
 				}),
 				m,
@@ -241,9 +241,9 @@ var b = (b) => {
 							size: "xs",
 							"aria-label": "Add child",
 							onClick: (e) => {
-								e.stopPropagation(), Be(s);
+								e.stopPropagation(), Be(i);
 							},
-							children: /* @__PURE__ */ v(t, { size: 12 })
+							children: /* @__PURE__ */ v(e, { size: 12 })
 						}),
 						me && /* @__PURE__ */ v(h, {
 							variant: "subtle",
@@ -251,9 +251,9 @@ var b = (b) => {
 							size: "xs",
 							"aria-label": "Rename",
 							onClick: (e) => {
-								e.stopPropagation(), Re(i);
+								e.stopPropagation(), Re(t);
 							},
-							children: /* @__PURE__ */ v(r, { size: 12 })
+							children: /* @__PURE__ */ v(s, { size: 12 })
 						}),
 						he && /* @__PURE__ */ v(h, {
 							variant: "subtle",
@@ -261,9 +261,9 @@ var b = (b) => {
 							size: "xs",
 							"aria-label": "Delete",
 							onClick: (e) => {
-								e.stopPropagation(), Ve(i);
+								e.stopPropagation(), Ve(t);
 							},
-							children: /* @__PURE__ */ v(e, { size: 12 })
+							children: /* @__PURE__ */ v(c, { size: 12 })
 						})
 					]
 				})
@@ -284,7 +284,7 @@ var b = (b) => {
 				b.searchable && /* @__PURE__ */ v(g, {
 					size: "xs",
 					value: R,
-					leftSection: /* @__PURE__ */ v(c, { size: 14 }),
+					leftSection: /* @__PURE__ */ v(t, { size: 14 }),
 					placeholder: b.searchPlaceholder || "Search…",
 					w: 220,
 					onChange: (e) => Ee(e.currentTarget.value)
@@ -294,20 +294,20 @@ var b = (b) => {
 					size: "sm",
 					"aria-label": "Expand all",
 					onClick: () => P(new Set(u(j, x, C, !0))),
-					children: /* @__PURE__ */ v(o, { size: 14 })
+					children: /* @__PURE__ */ v(i, { size: 14 })
 				}),
 				/* @__PURE__ */ v(h, {
 					variant: "default",
 					size: "sm",
 					"aria-label": "Collapse all",
 					onClick: () => P(/* @__PURE__ */ new Set()),
-					children: /* @__PURE__ */ v(i, { size: 14 })
+					children: /* @__PURE__ */ v(n, { size: 14 })
 				}),
 				/* @__PURE__ */ v("div", { className: "py-hmap-toolbar-spacer" }),
 				E && /* @__PURE__ */ v(ae, {
 					size: "xs",
 					variant: "light",
-					leftSection: /* @__PURE__ */ v(t, { size: 14 }),
+					leftSection: /* @__PURE__ */ v(e, { size: 14 }),
 					onClick: () => Be(null),
 					children: "Add root"
 				})

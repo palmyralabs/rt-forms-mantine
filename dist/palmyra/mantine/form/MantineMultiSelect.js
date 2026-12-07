@@ -23,8 +23,8 @@ function l(l) {
 	}, y.onBlur = (e) => {
 		l.onBlur && l.onBlur(e);
 	};
-	let b = Object.keys(y.options).map((e, t) => ({
-		label: y.options[e],
+	let b = y.options || {}, x = Object.keys(b).map((e, t) => ({
+		label: b[e],
 		value: e
 	}));
 	return /* @__PURE__ */ c(s, { children: !m.visible && /* @__PURE__ */ c(n, {
@@ -35,7 +35,7 @@ function l(l) {
 		customLabelClass: l.customLabelClass,
 		children: /* @__PURE__ */ c(t, {
 			defaultValue: l?.defaultValue,
-			data: b,
+			data: x,
 			value: f(),
 			...y,
 			variant: v,

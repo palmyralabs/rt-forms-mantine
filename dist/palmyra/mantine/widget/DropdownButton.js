@@ -1,41 +1,50 @@
 import { n as e } from "../../../chunks/md.js";
-import { Button as t, Popover as n } from "@mantine/core";
-import { useImperativeHandle as r, useState as i } from "react";
-import { Fragment as a, jsx as o, jsxs as s } from "react/jsx-runtime";
+import { Button as t, Indicator as n, Popover as r } from "@mantine/core";
+import { useImperativeHandle as i, useState as a } from "react";
+import { Fragment as o, jsx as s, jsxs as c } from "react/jsx-runtime";
 import '../../../assets/DropdownButton.css';//#region src/palmyra/mantine/widget/DropdownButton.tsx
-function c(c) {
-	let [l, u] = i(!1), d = c.className || "py-dropdown-button";
-	r(c.ref, () => ({
+function l(l) {
+	let [u, d] = a(!1), f = l.className || "py-dropdown-button";
+	i(l.ref, () => ({
 		open() {
-			u(!0);
+			d(!0);
 		},
 		close() {
-			u(!1);
+			d(!1);
 		}
 	}), []);
-	let f = c.PrefixAdornment || /* @__PURE__ */ o(a, {}), p = /* @__PURE__ */ o(e, { className: `py-dropdown-button-arrow ${l ? "open" : ""} ` });
-	return /* @__PURE__ */ o(a, { children: /* @__PURE__ */ s(n, {
+	let p = l.PrefixAdornment || /* @__PURE__ */ s(o, {}), m = /* @__PURE__ */ s(e, { className: `py-dropdown-button-arrow ${u ? "open" : ""} ` });
+	return /* @__PURE__ */ s(o, { children: /* @__PURE__ */ c(r, {
 		withArrow: !0,
 		shadow: "md",
 		position: "bottom-end",
-		width: c.width,
-		opened: l,
+		width: l.width,
+		opened: u,
 		onChange: () => {
-			u(!l);
+			d(!u);
 		},
-		children: [/* @__PURE__ */ o(n.Target, { children: /* @__PURE__ */ o(t, {
-			className: d,
-			disabled: c.disabled,
-			fullWidth: !1,
-			rightSection: p,
-			leftSection: f,
-			onClick: () => u(!l),
-			children: /* @__PURE__ */ o("span", { children: c.title })
-		}) }), /* @__PURE__ */ o(n.Dropdown, {
+		children: [/* @__PURE__ */ s(r.Target, { children: /* @__PURE__ */ s(n, {
+			inline: !0,
+			processing: !0,
+			color: "red",
+			size: 12,
+			disabled: !l?.hasFilter,
+			withBorder: !0,
+			...l?.indicatorProps,
+			children: /* @__PURE__ */ s(t, {
+				className: f,
+				disabled: l.disabled,
+				fullWidth: !1,
+				rightSection: m,
+				leftSection: p,
+				onClick: () => d(!u),
+				children: /* @__PURE__ */ s("span", { children: l.title })
+			})
+		}) }), /* @__PURE__ */ s(r.Dropdown, {
 			className: "py-popover-dropdown",
-			children: c.children
+			children: l.children
 		})]
 	}) });
 }
 //#endregion
-export { c as DropdownButton };
+export { l as DropdownButton };

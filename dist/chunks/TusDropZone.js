@@ -1,5 +1,5 @@
 import { t as e } from "./tusUploadService.js";
-import { b as t, d as n, h as r, u as i, x as a } from "./fi.js";
+import { S as t, d as n, f as r, g as i, x as a } from "./fi.js";
 import { n as o, t as s } from "./bi.js";
 import { n as c } from "./io.js";
 import { ActionIcon as l, Badge as u, Box as d, Button as f, Group as p, LoadingOverlay as m, Modal as h, OptionalPortal as ee, Progress as te, Stack as g, Text as _, ThemeIcon as v, Tooltip as ne, createSafeContext as y, createVarsResolver as b, factory as x, getDefaultZIndex as S, getRadius as C, isElement as w, rem as re, useProps as ie, useResolvedStylesApi as ae, useStyles as oe } from "@mantine/core";
@@ -1037,11 +1037,11 @@ var wt = Q, Tt = [
 	], n = Math.floor(Math.log(e) / Math.log(1024));
 	return `${(e / 1024 ** n).toFixed(n === 0 ? 0 : 1)} ${t[n]}`;
 }, Ot = (e, t = 20) => {
-	let r = e.split(".").pop()?.toLowerCase() ?? "";
-	return r === "pdf" ? /* @__PURE__ */ N(i, {
+	let i = e.split(".").pop()?.toLowerCase() ?? "";
+	return i === "pdf" ? /* @__PURE__ */ N(n, {
 		size: t,
 		color: "var(--mantine-color-red-6)"
-	}) : r === "docx" || r === "doc" ? /* @__PURE__ */ N(n, {
+	}) : i === "docx" || i === "doc" ? /* @__PURE__ */ N(r, {
 		size: t,
 		color: "var(--mantine-color-blue-6)"
 	}) : [
@@ -1049,10 +1049,10 @@ var wt = Q, Tt = [
 		"jpeg",
 		"png",
 		"gif"
-	].includes(r) ? /* @__PURE__ */ N(o, {
+	].includes(i) ? /* @__PURE__ */ N(o, {
 		size: t,
 		color: "var(--mantine-color-green-6)"
-	}) : /* @__PURE__ */ N(i, {
+	}) : /* @__PURE__ */ N(n, {
 		size: t,
 		color: "var(--mantine-color-gray-6)"
 	});
@@ -1061,7 +1061,7 @@ var wt = Q, Tt = [
 	uploading: "blue",
 	completed: "green",
 	failed: "red"
-}, At = T((n, i) => {
+}, At = T((n, r) => {
 	let { endpoint: o, allowSingleFile: d, variant: m = "normal", chunkSize: ee, retryDelays: y, headers: b, metadata: x, withoutSubmitBtn: S, autoUpload: C, uploadDelay: w = 0, hint: ie, onFilesChange: ae, onUploadFinish: oe, onSuccess: se, onError: T, onMessage: E, onClose: k, className: ce } = n, A = n.multiple == null ? !d : n.multiple, M = n.accept || (d ? Et : Tt), F = n.maxSize == null ? n.maxSizeMB == null ? 104857600 : n.maxSizeMB * 1024 * 1024 : n.maxSize, [I, L] = j([]), [R, le] = j(0), [z, B] = j(!1), [V, ue] = j(0), [H, de] = j(null), [fe, U] = j([]);
 	D(() => {
 		ae?.(I);
@@ -1128,7 +1128,7 @@ var wt = Q, Tt = [
 		});
 		w > 0 ? setTimeout(r, w) : r();
 	};
-	O(i, () => ({
+	O(r, () => ({
 		hasFiles: () => I.length > 0,
 		triggerUpload: (e) => q(I, e),
 		clear: K
@@ -1228,7 +1228,7 @@ var wt = Q, Tt = [
 	}) : null, _e = m === "compact" ? /* @__PURE__ */ P("div", {
 		className: "py-tus-dropzone-compact",
 		children: [
-			/* @__PURE__ */ N(r, {
+			/* @__PURE__ */ N(i, {
 				size: 14,
 				color: "var(--mantine-color-dimmed)"
 			}),
@@ -1309,13 +1309,13 @@ var wt = Q, Tt = [
 				children: [/* @__PURE__ */ N(f, {
 					variant: "default",
 					size: m === "compact" ? "xs" : "sm",
-					leftSection: /* @__PURE__ */ N(t, { size: 14 }),
+					leftSection: /* @__PURE__ */ N(a, { size: 14 }),
 					onClick: K,
 					children: m === "compact" ? "Clear" : "Remove All"
 				}), /* @__PURE__ */ N(f, {
 					size: m === "compact" ? "xs" : "sm",
 					loading: z,
-					leftSection: /* @__PURE__ */ N(a, { size: 14 }),
+					leftSection: /* @__PURE__ */ N(t, { size: 14 }),
 					onClick: () => q(I),
 					children: z ? "Uploading…" : "Upload"
 				})]

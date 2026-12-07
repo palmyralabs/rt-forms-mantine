@@ -4,6 +4,8 @@ export * from './base';
 export * from './controls';
 export * from './GridX';
 export * from './EditableGrid';
+export { EditGridToolbar, useEditGridController } from './EditGridToolbar';
+export type { EditGridToolbarProps, IEditGridController } from './EditGridToolbar';
 export * from './PalmyraEditGrid';
 export * from './PalmyraGrid';
 export * from './StaticGrid';

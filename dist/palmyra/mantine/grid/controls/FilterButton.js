@@ -1,21 +1,29 @@
 import { n as e } from "../../../../chunks/tb.js";
 import { FilterForm as t } from "../plugins/filter/FilterForm.js";
 import { DropdownButton as n } from "../../widget/DropdownButton.js";
-import { useRef as r } from "react";
-import { jsx as i } from "react/jsx-runtime";
+import { useRef as r, useState as i } from "react";
+import { jsx as a } from "react/jsx-runtime";
 //#region src/palmyra/mantine/grid/controls/FilterButton.tsx
-var a = (a) => {
-	let o = r(null);
-	return /* @__PURE__ */ i(n, {
+var o = (o) => {
+	let s = r(null), c = (o.getPluginOptions ? o.getPluginOptions() : void 0)?.filter || {}, [l, u] = i(!1), [d, f] = i(0), { showCount: p, ...m } = o.filterProps?.indicator || {}, h = {
+		...m,
+		...p && d > 0 ? { label: d } : {}
+	};
+	return /* @__PURE__ */ a(n, {
 		title: "Filter",
-		ref: o,
-		PrefixAdornment: /* @__PURE__ */ i(e, {}),
-		width: a.width || "650",
-		children: /* @__PURE__ */ i(t, {
-			...a,
-			onClose: () => o.current.close()
+		ref: s,
+		hasFilter: l,
+		width: o.width || "650",
+		disabled: c.disabled,
+		PrefixAdornment: /* @__PURE__ */ a(e, {}),
+		indicatorProps: h,
+		children: /* @__PURE__ */ a(t, {
+			...o,
+			setHasFilter: u,
+			setFilterCount: f,
+			onClose: () => s.current?.close()
 		})
 	});
 };
 //#endregion
-export { a as FilterButton };
+export { o as FilterButton };

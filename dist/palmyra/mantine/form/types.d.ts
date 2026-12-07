@@ -115,6 +115,7 @@ interface IServerLookupDefinition extends MantineInputFieldOptions, ILayoutOptio
 }
 interface ISelectDefinition extends MantineInputFieldOptions, ILayoutOptions {
     options?: Record<any, any> | Record<string, any>;
+    multiple?: boolean;
 }
 interface ISwitchDefinition extends MantineInputFieldOptions, ILayoutOptions {
     options?: Record<any, any> | Record<string, any>;

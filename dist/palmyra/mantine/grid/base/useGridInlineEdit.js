@@ -1,4 +1,4 @@
-import { S as e, l as t, r as n } from "../../../../chunks/fi.js";
+import { C as e, r as t, u as n } from "../../../../chunks/fi.js";
 import { EditableCell as r } from "./EditableCell.js";
 import { ActionIcon as i, Group as a } from "@mantine/core";
 import { generatePredicate as o, validate as s } from "@palmyralabs/rt-forms";
@@ -243,7 +243,7 @@ var f = (e, t) => {
 							"aria-label": "Save row",
 							loading: c,
 							onClick: u,
-							children: O || /* @__PURE__ */ d(n, { size: 14 })
+							children: O || /* @__PURE__ */ d(t, { size: 14 })
 						}), /* @__PURE__ */ d(i, {
 							size: "sm",
 							color: "gray",
@@ -260,7 +260,7 @@ var f = (e, t) => {
 						onClick: (e) => {
 							e.stopPropagation(), l();
 						},
-						children: ae || /* @__PURE__ */ d(t, { size: 14 })
+						children: ae || /* @__PURE__ */ d(n, { size: 14 })
 					});
 				}
 			};

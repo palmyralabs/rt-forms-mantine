@@ -1,9 +1,10 @@
-import { _ as e, c as t, s as n, t as ee, v as te } from "../../../chunks/fi.js";
+import { c as e, s as t, t as n, v as ee, y as te } from "../../../chunks/fi.js";
 import { GridX as r } from "./GridX.js";
+import '../../../assets/EditableGrid.css';/* empty css                           */
 import { ActionIcon as i, Badge as a, Button as o, Group as s, Popover as c, ScrollArea as ne, Table as l, Text as u, Tooltip as d, UnstyledButton as re } from "@mantine/core";
 import { useImperativeHandle as ie, useRef as f, useState as p } from "react";
 import { Fragment as m, jsx as h, jsxs as g } from "react/jsx-runtime";
-import '../../../assets/EditableGrid.css';//#region src/palmyra/mantine/grid/EditableGrid.tsx
+//#region src/palmyra/mantine/grid/EditableGrid.tsx
 var ae = {
 	edits: {},
 	rows: [],
@@ -128,7 +129,7 @@ function v(v) {
 						"aria-label": "Undo",
 						disabled: !I.canUndo || B,
 						onClick: q,
-						children: /* @__PURE__ */ h(n, { size: 14 })
+						children: /* @__PURE__ */ h(t, { size: 14 })
 					})
 				}), /* @__PURE__ */ h(d, {
 					label: "Redo",
@@ -139,7 +140,7 @@ function v(v) {
 						"aria-label": "Redo",
 						disabled: !I.canRedo || B,
 						onClick: J,
-						children: /* @__PURE__ */ h(t, { size: 14 })
+						children: /* @__PURE__ */ h(e, { size: 14 })
 					})
 				})]
 			}),
@@ -147,14 +148,14 @@ function v(v) {
 				color: "red",
 				variant: "light",
 				size: "lg",
-				leftSection: /* @__PURE__ */ h(ee, { size: 13 }),
+				leftSection: /* @__PURE__ */ h(n, { size: 13 }),
 				children: [R.length, " invalid"]
 			}),
 			ve,
 			/* @__PURE__ */ h(o, {
 				size: "xs",
 				variant: "default",
-				leftSection: /* @__PURE__ */ h(e, { size: 14 }),
+				leftSection: /* @__PURE__ */ h(ee, { size: 14 }),
 				disabled: !W || B,
 				onClick: K,
 				children: C
