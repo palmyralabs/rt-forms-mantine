@@ -12,6 +12,4 @@
     bottom: 6px;
     pointer-events: none;
     padding: 0 4px;
-    background: var(--mantine-color-body);
-    border-radius: var(--mantine-radius-sm);
 }

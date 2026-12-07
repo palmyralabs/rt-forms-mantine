@@ -8,7 +8,8 @@ import { IDataGridDefaultControlConfig } from "./types";
 
 const DataGridDefaultControls = (props: DataGridPluginOptions) => {
 
-    const { getPluginOptions, ...o } = props;
+    const { getPluginOptions } = props;
+    const o = props;
     const pluginOptions: IDataGridDefaultControlConfig = getPluginOptions ? getPluginOptions() : {};
 
     const columnChooser = pluginOptions.columnChooser || {};
@@ -19,11 +20,11 @@ const DataGridDefaultControls = (props: DataGridPluginOptions) => {
     const FilterLet: any = pluginOptions?.filterField;
 
     return (<>
-        {o.quickSearch && (
+        {(o.quickSearch || pluginOptions.quickSearch?.visible) && (
             <QuickSearch
                 width="200"
                 queryRef={o.queryRef}
-                columns={o.columns}
+                columns={o.columns} 
                 {...pluginOptions.quickSearch}
                 attribute={typeof o.quickSearch === 'string' ? o.quickSearch : undefined}
                 filterController={(o as any).filterController}
@@ -37,11 +38,7 @@ const DataGridDefaultControls = (props: DataGridPluginOptions) => {
         )}
 
         {showFilter && (
-            <FilterButton
-                {...o}
-                getPluginOptions={getPluginOptions} 
-                filterProps={pluginOptions?.filter}
-            />
+            <FilterButton {...o} />
         )}
 
         {showColumnChooser && (

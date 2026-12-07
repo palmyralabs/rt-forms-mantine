@@ -55,9 +55,10 @@ const FilterForm = (o: FilterOptions) => {
     const buttonPosition = plugin?.filter?.buttonPosition || o.buttonPosition || "bottom";
 
     const helperContent = helper?.customizedHelper || <HelperGuide />;
-    const resetFilterKey = o.filterProps?.onKeyDown?.onReset ?? '';
-    const applyFilterKey = o.filterProps?.onKeyDown?.onApplyFilter ?? '';
-    const disabledOnKeyDown = o.filterProps?.onKeyDown?.disabled;
+    const filterProps = plugin?.filter || o.filterProps;
+    const resetFilterKey = filterProps?.onKeyDown?.onReset ?? '';
+    const applyFilterKey = filterProps?.onKeyDown?.onApplyFilter ?? '';
+    const disabledOnKeyDown = filterProps?.onKeyDown?.disabled;
 
     const toggleHelper = () => {
         if (helperView === "inline") {

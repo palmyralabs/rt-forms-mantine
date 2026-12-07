@@ -26,7 +26,6 @@ const QuickSearch = (options: IQuickSearchOptions & TextFieldProps) => {
     const [searchText, setSearchText] = useState<string>('');
     const searchTextRef = useRef<string>('');
     searchTextRef.current = searchText;
-    const visible = visibleProp != false;
     const hasText = searchText.length > 0;
 
     useEffect(() => {
@@ -74,7 +73,7 @@ const QuickSearch = (options: IQuickSearchOptions & TextFieldProps) => {
         applySearch('');
     };
 
-    return <> {visible &&
+    return <> {
         <TextInput
             value={searchText}
             rightSection={

@@ -72,7 +72,40 @@ const columns: ColumnDefinition[] = [
         sortable: true, width: '200px',
         queryOptions: { endPoint: 'api/palmyra/masterdata/userType', labelAttribute: 'userType' },
         lookupOptions: { idAttribute: 'id', labelAttribute: 'userType' }
-    }
+    },
+
+
+
+     {
+        attribute: 'loginName', label: 'loginName', type: 'string', searchable: true,
+        sortable: true, width: '220px', quickSearch: true,
+    },
+    { attribute: 'phoneNumber', label: 'Phone Number', type: 'string', searchable: true, sortable: true, width: '200px' },
+    { attribute: 'email', label: 'Email', type: 'string', width: '240px' },
+    {
+        attribute: 'dob', label: 'Date of Birth', type: 'date', searchable: true,
+        sortable: true, width: '200px', serverPattern: 'YYYY-MM-DD', displayPattern: 'DD-MM-YYYY',
+    },
+     {
+        attribute: 'loginName', label: 'loginName', type: 'string', searchable: true,
+        sortable: true, width: '220px', quickSearch: true,
+    },
+    { attribute: 'phoneNumber', label: 'Phone Number', type: 'string', searchable: true, sortable: true, width: '200px' },
+    { attribute: 'email', label: 'Email', type: 'string', width: '240px' },
+    {
+        attribute: 'dob', label: 'Date of Birth', type: 'date', searchable: true,
+        sortable: true, width: '200px', serverPattern: 'YYYY-MM-DD', displayPattern: 'DD-MM-YYYY',
+    },
+     {
+        attribute: 'loginName', label: 'loginName', type: 'string', searchable: true,
+        sortable: true, width: '220px', quickSearch: true,
+    },
+    { attribute: 'phoneNumber', label: 'Phone Number', type: 'string', searchable: true, sortable: true, width: '200px' },
+    { attribute: 'email', label: 'Email', type: 'string', width: '240px' },
+    {
+        attribute: 'dob', label: 'Date of Birth', type: 'date', searchable: true,
+        sortable: true, width: '200px', serverPattern: 'YYYY-MM-DD', displayPattern: 'DD-MM-YYYY',
+    },
 ]
 
 const GRID_ENDPOINTS = ['api/palmyra/userManagement', 'api/palmyra/masterdata/project',
@@ -177,10 +210,10 @@ const ServerGrid = () => {
             },
             filter: {
                 helper: { visible: true }, buttonPosition: 'top',
-                indicator: { size: 10, color: 'green' },
+                indicator: { color: 'green' ,showCount:true},
                 // onKeyDown: { onApplyFilter: 'Enter', onReset: 'Ctrl + x',disabled:true }
             },
-            quickSearch: { placeholder: 'Search name, email…' }
+            quickSearch: { placeholder: 'Search name, email…' ,visible:true},
         }
     }
 
@@ -266,7 +299,7 @@ const ServerGrid = () => {
                 // onSelectionChange={(rows) => setSelected(rows)}
                 onRowClick={(row: any) => setViewRow(row)}
                 // expandable={!groupBy} 
-                accordion expandRef={expandRef} quickSearch
+                accordion expandRef={expandRef}
                 renderDetail={(row) => (
                     <Group gap="xl">
                         <Text size="sm"><b>Email:</b> {row.email || '—'}</Text>
