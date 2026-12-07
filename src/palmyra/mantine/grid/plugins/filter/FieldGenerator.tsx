@@ -5,6 +5,8 @@ import {
     MantineServerLookup, MantineSlider, MantineSwitch, MantineTextArea, MantineTextField
 } from "../../../form";
 
+const MantineDateRangeInput = (p: any) => <MantineDatePickerInput {...p} type="range" />;
+
 const getField = (fieldDef: ColumnFieldOptions, title?: any) => {
     const { type } = fieldDef;
     const props: FieldRequest = { fieldDef, title };
@@ -51,7 +53,7 @@ const getField = (fieldDef: ColumnFieldOptions, title?: any) => {
         case 'integer':
             return getReactField(props, MantineNumberField);
         case 'dateRange':
-            return getReactField(props, (p: any) => <MantineDatePickerInput attribute={p.attribute} {...p} type="range" />);
+            return getReactField(props, MantineDateRangeInput);
         default:
             return getInvalidField(props);
     }
