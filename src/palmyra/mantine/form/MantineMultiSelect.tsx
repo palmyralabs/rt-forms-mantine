@@ -57,9 +57,10 @@ function MantineMultiSelect(props: ISelectDefinition & Omit<MultiSelectProps, 'r
         }
     }
 
-    const sData = Object.keys(options.options).map((key, index) => {
+    const optionData = options.options || {};
+    const sData = Object.keys(optionData).map((key, index) => {
         var sOptions = {
-            label: options.options[key],
+            label: optionData[key],
             value: key
         }
         return sOptions;

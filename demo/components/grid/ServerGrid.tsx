@@ -68,8 +68,8 @@ const columns: ColumnDefinition[] = [
         sortable: true, width: '200px', serverPattern: 'yyyy-MM-dd', displayPattern: 'YYYY-MM-DD ',
     },
     {
-        attribute: 'userType.userType', label: 'User Type', type: 'string', searchable: true,
-        sortable: true, width: '200px',
+        attribute: 'userType.userType', label: 'User Type', type: 'serverlookup', searchable: true,
+        sortable: true, width: '200px', options: { ad: 'Admin', admin: 'admin' }
     }
 ]
 
@@ -176,7 +176,7 @@ const ServerGrid = () => {
             filter: {
                 helper: { visible: true }, buttonPosition: 'top',
                 indicator: { size: 10, color: 'green' },
-                onKeyDown: { onApplyFilter: 'Enter', onReset: 'Ctrl + x' }
+                // onKeyDown: { onApplyFilter: 'Enter', onReset: 'Ctrl + x',disabled:true }
             },
             quickSearch: { placeholder: 'Search name, email…' }
         }

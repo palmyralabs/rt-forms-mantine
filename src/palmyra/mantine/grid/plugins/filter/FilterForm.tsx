@@ -56,7 +56,7 @@ const FilterForm = (o: FilterOptions) => {
 
     const helperContent = helper?.customizedHelper || <HelperGuide />;
     const resetFilterKey = o.filterProps?.onKeyDown?.onReset ?? '';
-    const applyFilterKey = o.filterProps?.onKeyDown?.onApplyFilter ?? 'Enter';
+    const applyFilterKey = o.filterProps?.onKeyDown?.onApplyFilter ?? '';
     const disabledOnKeyDown = o.filterProps?.onKeyDown?.disabled;
 
     const toggleHelper = () => {
@@ -74,6 +74,11 @@ const FilterForm = (o: FilterOptions) => {
 
     const columns: ColumnDefinition[] = convertToField(o.columns);
 
+    const rawColumnByAttribute: Record<string, any> = {};
+    (o.columns || []).forEach((c: any) => {
+        if (c?.attribute) rawColumnByAttribute[c.attribute] = c;
+    });
+
     const recompute = () => setCanAct(hasAnyFieldValue());
 
     const hasAnyFieldValue = (): boolean => {
@@ -84,9 +89,11 @@ const FilterForm = (o: FilterOptions) => {
     const getFilterColumns = () => {
         return columns.map((column: ColumnDefinition) => {
             const col: any = column;
+            const rawCol = rawColumnByAttribute[col.attribute] || {};
+            const type = rawCol.type === 'select' ? 'select' : col.type;
             const placeholder = col.placeholder
                 || (typeof column.label === 'string' ? `Enter ${column.label}` : undefined);
-            return getField({ ...col, placeholder }, column.label);
+            return getField({ ...col, type, multiple: rawCol.multiple, placeholder }, column.label);
         });
     }
 

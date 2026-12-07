@@ -1,11 +1,12 @@
-import { ComboboxItem, Select, SelectProps } from '@mantine/core';
+import { ComboboxItem, MultiSelect, MultiSelectProps, Select, SelectProps } from '@mantine/core';
 import { FieldDecorator, getFieldHandler, IFormFieldError, ISelectField, useFieldManager } from '@palmyralabs/rt-forms';
 import { Ref, useImperativeHandle, useRef } from 'react';
 import { IoMdArrowDropdown } from 'react-icons/io';
 import { ISelectDefinition } from './types';
 import { getFieldLabel, keyToString } from './util';
 
-function MantineSelect(props: ISelectDefinition & Omit<SelectProps, 'ref'> & { ref?: Ref<ISelectField> }) {
+function MantineSelect(props: ISelectDefinition & Omit<SelectProps & MultiSelectProps, 'ref'> & { ref?: Ref<ISelectField> }) {
+    const multiple = !!props.multiple;
     const fieldManager = useFieldManager(props.attribute, props);
     const { getError, getValue, setValue, mutateOptions, refreshError } = fieldManager;
     const error: IFormFieldError = getError();
@@ -35,14 +36,24 @@ function MantineSelect(props: ISelectDefinition & Omit<SelectProps, 'ref'> & { r
         options.inputProps = { readOnly: true };
     }
 
-    options.onChange = (e: any, option: ComboboxItem) => {
-        if (!props.readOnly) {
-            if (option)
-                setValue(option.value);
-            else
-                setValue(null);
-            if (props.onChange)
-                props.onChange(e, option);
+    if (multiple) {
+        options.onChange = (v: any) => {
+            if (!props.readOnly) {
+                setValue(v);
+                if (props.onChange)
+                    props.onChange(v);
+            }
+        }
+    } else {
+        options.onChange = (e: any, option: ComboboxItem) => {
+            if (!props.readOnly) {
+                if (option)
+                    setValue(option.value);
+                else
+                    setValue(null);
+                if (props.onChange)
+                    props.onChange(e, option);
+            }
         }
     }
     options.onBlur = (event: any) => {
@@ -53,13 +64,31 @@ function MantineSelect(props: ISelectDefinition & Omit<SelectProps, 'ref'> & { r
         }
     }
 
-    const sData = Object.keys(options.options).map((key, index) => {
+    const optionData = options.options || {};
+    const sData = Object.keys(optionData).map((key, index) => {
         var sOptions = {
-            label: options.options[key],
+            label: optionData[key],
             value: keyToString(key)
         }
         return sOptions;
     })
+
+    if (multiple) {
+        const mValue = Array.isArray(value) ? value : (value !== null && value !== undefined && value !== '' ? [value] : []);
+        return (<>{!mutateOptions.visible &&
+            <FieldDecorator label={getFieldLabel(props)} customContainerClass={props.customContainerClass} colspan={props.colspan}
+                customFieldClass={props.customFieldClass} customLabelClass={props.customLabelClass}>
+                <MultiSelect
+                    data={sData}
+                    value={mValue}
+                    {...options}
+                    variant={variant}
+                    error={error.message}
+                />
+            </FieldDecorator>}
+        </>
+        );
+    }
 
     const hasValue = value !== null && value !== undefined && value !== '';
     const clearable = !!props.clearable && hasValue && !props.readOnly && !props.disabled;
