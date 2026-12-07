@@ -1,14 +1,17 @@
 import { FieldRequest, useFieldGenrator, ColumnFieldOptions } from "@palmyralabs/rt-forms";
 import {
-    MantineCheckBox, MantineDateInput, MantineDatePickerInput, MantineMultiSelect, MantineNumberField, MantinePasswordField,
-    MantineRadioGroup, MantineRating, MantineSelect, MantineServerLookup, MantineSwitch, MantineTextArea, MantineTextField
+    MantineCheckBox, MantineDateInput, MantineDatePickerInput, MantineDateTimePicker, MantineMultiSelect, MantineNumberField,
+    MantinePasswordField, MantineRadioGroup, MantineRangeSlider, MantineRating, MantineSelect, MantineServerAutoComplete,
+    MantineServerLookup, MantineSlider, MantineSwitch, MantineTextArea, MantineTextField
 } from "../../../form";
 
 const getField = (fieldDef: ColumnFieldOptions, title?: any) => {
     const { type } = fieldDef;
     const props: FieldRequest = { fieldDef, title };
 
-    const { getReactField, getInvalidField } = useFieldGenrator();
+    const gen = useFieldGenrator();
+    const getInvalidField = gen.getInvalidField;
+    const getReactField = (p: FieldRequest, Input: any) => gen.getReactField(p, Input);
 
     switch (type) {
         case 'string':
@@ -19,28 +22,36 @@ const getField = (fieldDef: ColumnFieldOptions, title?: any) => {
             return getReactField(props, MantineSelect);
         case 'date':
             return getReactField(props, MantineDateInput);
+        case 'datetime':
+            return getReactField(props, MantineDateTimePicker);
         case 'multiSelect':
             return getReactField(props, MantineMultiSelect);
         case 'checkbox':
             return getReactField(props, MantineCheckBox);
         case 'serverlookup':
             return getReactField(props, MantineServerLookup);
+        case 'autoComplete':
+            return getReactField(props, MantineServerAutoComplete);
         case 'textarea':
             return getReactField(props, MantineTextArea);
         case 'switch':
+        case 'iosswitch':
             return getReactField(props, MantineSwitch);
         case 'password':
             return getReactField(props, MantinePasswordField);
         case 'rating':
             return getReactField(props, MantineRating);
+        case 'slider':
+            return getReactField(props, MantineSlider);
+        case 'sliderRange':
+            return getReactField(props, MantineRangeSlider);
         case 'float':
         case 'number':
         case 'numbersOnly':
+        case 'integer':
             return getReactField(props, MantineNumberField);
         case 'dateRange':
             return getReactField(props, (p: any) => <MantineDatePickerInput attribute={p.attribute} {...p} type="range" />);
-        case 'autoComplete':
-        // return getReactField(props, MantineAutoComplete);
         default:
             return getInvalidField(props);
     }

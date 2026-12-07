@@ -7,7 +7,7 @@ import {
     DataGridPluginOptions,
     FieldGroupContainer, IForm, PalmyraForm
 } from "@palmyralabs/rt-forms";
-import { setValueByKey } from "@palmyralabs/ts-utils";
+import { getValueByKey, setValueByKey } from "@palmyralabs/ts-utils";
 import { RefObject, useRef, useState } from "react";
 import { TbFilterShare, TbRefresh } from "react-icons/tb";
 import { IFilterGroupController } from "../../base/useFilterGroups";
@@ -79,11 +79,35 @@ const FilterForm = (o: FilterOptions) => {
         if (c?.attribute) rawColumnByAttribute[c.attribute] = c;
     });
 
+    const collapseLookupValues = (data: any) => {
+        Object.keys(rawColumnByAttribute).forEach((attr) => {
+            const rawCol = rawColumnByAttribute[attr];
+            if (rawCol.type !== 'serverlookup' && rawCol.type !== 'autoComplete') return;
+            const v: any = getValueByKey(attr, data);
+            if (v === null || v === undefined || v === '') return;
+            const labelAttr = rawCol.queryOptions?.labelAttribute || rawCol.lookupOptions?.labelAttribute;
+            const toScalar = (rec: any) => (rec && typeof rec === 'object')
+                ? (labelAttr ? rec[labelAttr] : rec) : rec;
+            const scalar = Array.isArray(v) ? v.map(toScalar) : toScalar(v);
+            const paramKey = rawCol.queryOptions?.queryAttribute;
+            if (paramKey && paramKey !== attr) {
+                setValueByKey(attr, data, undefined as any);
+                setValueByKey(paramKey, data, scalar);
+            } else {
+                setValueByKey(attr, data, scalar);
+            }
+        });
+    };
+
     const recompute = () => setCanAct(hasAnyFieldValue());
 
     const hasAnyFieldValue = (): boolean => {
         const data = filterRef.current?.getData() || {};
-        return Object.values(data).some((v) => hasValue(v));
+        if (Object.values(data).some((v) => hasValue(v))) return true;
+        const applied = filterController
+            ? filterController.getGroup('filter')
+            : (o.queryRef.current?.getCurrentFilter?.() || {});
+        return Object.values(applied || {}).some((v) => hasValue(v));
     }
 
     const getFilterColumns = () => {
@@ -93,7 +117,21 @@ const FilterForm = (o: FilterOptions) => {
             const type = rawCol.type === 'select' ? 'select' : col.type;
             const placeholder = col.placeholder
                 || (typeof column.label === 'string' ? `Enter ${column.label}` : undefined);
-            return getField({ ...col, type, multiple: rawCol.multiple, placeholder }, column.label);
+            const fieldDef = {
+                ...col,
+                type,
+                placeholder,
+                multiple: rawCol.multiple,
+                queryOptions: rawCol.queryOptions,
+                lookupOptions: rawCol.lookupOptions,
+                fetchDefault: rawCol.fetchDefault,
+                pageSize: rawCol.pageSize,
+                defaultParams: rawCol.defaultParams,
+                min: rawCol.min,
+                max: rawCol.max,
+                valueAsLabel: rawCol.type === 'serverlookup'
+            };
+            return getField(fieldDef, column.label);
         });
     }
 
@@ -141,7 +179,9 @@ const FilterForm = (o: FilterOptions) => {
             return;
         }
 
-        const formData = filterRef.current?.getData() || {};
+        const liveData = filterRef.current?.getData() || {};
+        const formData = structuredClone(liveData);
+        collapseLookupValues(formData);
         const filterData: Record<string, any> = {};
 
         for (const [key, value] of Object.entries(formData)) {

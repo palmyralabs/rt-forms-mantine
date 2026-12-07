@@ -113,7 +113,7 @@ const SampleNewForm = () => {
                 <DemoSection title="Date & time">
                     <SimpleGrid cols={cols} spacing="sm" verticalSpacing="xs">
                         <MantineDatePickerInput attribute="date" label="Date" valueFormat="DD-MM-YYYY"
-                            minDate={new Date(2020, 0, 1)} maxDate={new Date()}
+                            minDate={new Date(2020, 0, 1)} maxDate={new Date()} type="range"
                             presets={[
                                 { value: dayjs().format('YYYY-MM-DD'), label: 'Today' },
                                 { value: dayjs().subtract(1, 'day').format('YYYY-MM-DD'), label: 'Yesterday' },

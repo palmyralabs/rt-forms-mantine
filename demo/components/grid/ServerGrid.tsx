@@ -65,11 +65,13 @@ const columns: ColumnDefinition[] = [
     { attribute: 'email', label: 'Email', type: 'string', width: '240px' },
     {
         attribute: 'dob', label: 'Date of Birth', type: 'date', searchable: true,
-        sortable: true, width: '200px', serverPattern: 'yyyy-MM-dd', displayPattern: 'YYYY-MM-DD ',
+        sortable: true, width: '200px', serverPattern: 'YYYY-MM-DD', displayPattern: 'DD-MM-YYYY',
     },
     {
         attribute: 'userType.userType', label: 'User Type', type: 'serverlookup', searchable: true,
-        sortable: true, width: '200px', options: { ad: 'Admin', admin: 'admin' }
+        sortable: true, width: '200px',
+        queryOptions: { endPoint: 'api/palmyra/masterdata/userType', labelAttribute: 'userType' },
+        lookupOptions: { idAttribute: 'id', labelAttribute: 'userType' }
     }
 ]
 

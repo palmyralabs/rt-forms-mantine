@@ -9,7 +9,7 @@ import { ServerLookup } from "./internal/ServerLookup";
 import { IServerLookupDefinition } from "./types";
 import { getFieldLabel } from "./util";
 
-function MantineServerLookup(props: IServerLookupDefinition & Omit<AutocompleteProps, 'defaultValue' | 'ref'> & { ref?: Ref<IServerLookupField> }) {
+function MantineServerLookup(props: IServerLookupDefinition & Omit<AutocompleteProps, 'defaultValue' | 'ref'> & { ref?: Ref<IServerLookupField>, valueAsLabel?: boolean }) {
     const delay = delayGenerator(props.queryOptions.delay || 200);
     const inputRef: any = useRef(null);
     const fieldManager = useServerLookupFieldManager(props.attribute, props);
@@ -21,13 +21,18 @@ function MantineServerLookup(props: IServerLookupDefinition & Omit<AutocompleteP
     const [dropdownOpened, { open, close }] = useDisclosure(false);
 
     const value = getValue();
-    const label = value ? (props.getOptionLabel ? props.getOptionLabel(value) : getOptionValue(value)) : '';
+    const label = value
+        ? (props.valueAsLabel && typeof value !== 'object'
+            ? value
+            : (props.getOptionLabel ? props.getOptionLabel(value) : getOptionValue(value)))
+        : '';
 
     const storeFactory: any = useContext(StoreFactoryContext);
     const resolvedIdRef = useRef<any>(undefined);
     useEffect(() => {
+        if (props.valueAsLabel) return;
         if (value == null || value === '') return;
-        if (typeof value === 'object') return;           
+        if (typeof value === 'object') return;
         if (resolvedIdRef.current === value) return;     
         resolvedIdRef.current = value;
         try {
