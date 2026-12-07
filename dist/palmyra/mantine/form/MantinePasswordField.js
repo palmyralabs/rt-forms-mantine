@@ -1,11 +1,11 @@
 import { C as e, n as t, r as n } from "../../../chunks/fi.js";
-import { getFieldLabel as r, getLabelNode as i } from "./util.js";
-import { Group as a, PasswordInput as o, Progress as s, Stack as c, Text as l, ThemeIcon as u } from "@mantine/core";
-import { FieldDecorator as d, getFieldHandler as f, useFieldManager as p } from "@palmyralabs/rt-forms";
-import { useImperativeHandle as m, useRef as h, useState as g } from "react";
-import { Fragment as _, jsx as v, jsxs as y } from "react/jsx-runtime";
+import { getErrorAdornment as r, getFieldLabel as i, getLabelNode as a, useErrorVariant as o } from "./util.js";
+import { Group as s, PasswordInput as c, Progress as l, Stack as u, Text as d, ThemeIcon as f } from "@mantine/core";
+import { FieldDecorator as p, getFieldHandler as m, useFieldManager as h } from "@palmyralabs/rt-forms";
+import { useImperativeHandle as g, useRef as _, useState as v } from "react";
+import { Fragment as y, jsx as b, jsxs as x } from "react/jsx-runtime";
 //#region src/palmyra/mantine/form/MantinePasswordField.tsx
-var b = [
+var S = [
 	{
 		re: /.{8,}/,
 		label: "At least 8 characters"
@@ -27,19 +27,19 @@ var b = [
 		label: "Special character"
 	}
 ];
-function x(x) {
-	let S = p(x.attribute, x), { getError: C, getValue: w, setValue: T, mutateOptions: E, refreshError: D } = S, O = C(), k = h(null), A = x.variant || "default", [j, M] = g(!1), [N, P] = g("");
-	m(x.ref, () => ({
-		...f(S),
+function C(C) {
+	let w = h(C.attribute, C), { getError: T, getValue: E, setValue: D, mutateOptions: O, refreshError: k } = w, A = T(), j = _(null), M = C.variant || "default", [N, P] = v(!1), [F, I] = v("");
+	g(C.ref, () => ({
+		...m(w),
 		focus() {
-			k.current.focus();
+			j.current.focus();
 		}
-	}), [S]);
-	var F = S.getFieldProps();
-	F.onChange = (e) => {
-		x.readOnly || (T(e.target.value), x.onChange && x.onChange(e));
-	}, F.onBlur = (e) => {
-		x.onBlur && x.onBlur(e);
+	}), [w]);
+	var L = w.getFieldProps();
+	L.onChange = (e) => {
+		C.readOnly || (D(e.target.value), C.onChange && C.onChange(e));
+	}, L.onBlur = (e) => {
+		C.onBlur && C.onBlur(e);
 	}, [
 		"labelInfo",
 		"showStrength",
@@ -50,79 +50,80 @@ function x(x) {
 		"confirmLabel",
 		"confirmPlaceholder",
 		"onConfirmChange"
-	].forEach((e) => delete F[e]);
-	let I = (e) => {
-		if (x.capsLockWarning !== !1) try {
-			e.getModifierState && M(e.getModifierState("CapsLock"));
+	].forEach((e) => delete L[e]);
+	let R = (e) => {
+		if (C.capsLockWarning !== !1) try {
+			e.getModifierState && P(e.getModifierState("CapsLock"));
 		} catch {}
-	}, L = w() || "", R = x.capsLockWarning !== !1 && j, z = x.strengthRules || b, B = z.filter((e) => e.re.test(L)).length, V = z.length ? Math.round(B / z.length * 100) : 0, H = V >= 100 ? "teal" : V >= 60 ? "yellow" : "red", U = V >= 100 ? "Strong" : V >= 60 ? "Medium" : "Weak", W = x.withConfirm && N.length > 0 && N !== L, G = (e) => {
+	}, z = E() || "", B = C.capsLockWarning !== !1 && N, V = C.strengthRules || S, H = V.filter((e) => e.re.test(z)).length, U = V.length ? Math.round(H / V.length * 100) : 0, W = U >= 100 ? "teal" : U >= 60 ? "yellow" : "red", G = U >= 100 ? "Strong" : U >= 60 ? "Medium" : "Weak", K = C.withConfirm && F.length > 0 && F !== z, q = (e) => {
 		let t = e.target.value;
-		P(t), x.onConfirmChange && x.onConfirmChange(t === L);
-	};
-	return /* @__PURE__ */ v(_, { children: !E.visible && /* @__PURE__ */ v(d, {
-		label: r(x),
-		customContainerClass: x.customContainerClass,
-		colspan: x.colspan,
-		customFieldClass: x.customFieldClass,
-		customLabelClass: x.customLabelClass,
-		children: /* @__PURE__ */ y("div", { children: [
-			/* @__PURE__ */ v(o, {
-				defaultValue: x.defaultValue,
-				variant: A,
-				ref: k,
-				...F,
-				label: i(x),
-				description: x.description,
-				placeholder: x.placeholder,
-				value: w(),
-				error: O.message,
-				onKeyUp: I,
-				onKeyDown: I
+		I(t), C.onConfirmChange && C.onConfirmChange(t === z);
+	}, J = o(C), Y = r(J, A, L.leftSection);
+	return /* @__PURE__ */ b(y, { children: !O.visible && /* @__PURE__ */ b(p, {
+		label: i(C),
+		customContainerClass: C.customContainerClass,
+		colspan: C.colspan,
+		customFieldClass: C.customFieldClass,
+		customLabelClass: C.customLabelClass,
+		children: /* @__PURE__ */ x("div", { children: [
+			/* @__PURE__ */ b(c, {
+				defaultValue: C.defaultValue,
+				variant: M,
+				ref: j,
+				...L,
+				label: a(C),
+				description: C.description,
+				placeholder: C.placeholder,
+				value: E(),
+				error: Y.error,
+				leftSection: Y.rightSection,
+				onKeyUp: R,
+				onKeyDown: R
 			}),
-			R && /* @__PURE__ */ y(a, {
+			B && /* @__PURE__ */ x(s, {
 				gap: 4,
 				mt: 4,
 				wrap: "nowrap",
-				children: [/* @__PURE__ */ v(t, {
+				children: [/* @__PURE__ */ b(t, {
 					size: 12,
 					color: "var(--mantine-color-orange-6)"
-				}), /* @__PURE__ */ v(l, {
+				}), /* @__PURE__ */ b(d, {
 					size: "xs",
 					c: "orange",
 					children: "Caps Lock is on"
 				})]
 			}),
-			x.showStrength && L.length > 0 && /* @__PURE__ */ y(_, { children: [/* @__PURE__ */ y(a, {
+			C.showStrength && z.length > 0 && /* @__PURE__ */ x(y, { children: [/* @__PURE__ */ x(s, {
 				gap: "xs",
 				wrap: "nowrap",
 				mt: 6,
-				children: [/* @__PURE__ */ v(s, {
-					value: V,
-					color: H,
+				children: [/* @__PURE__ */ b(l, {
+					value: U,
+					color: W,
 					size: "sm",
 					radius: "xl",
 					flex: 1
-				}), /* @__PURE__ */ v(l, {
+				}), /* @__PURE__ */ b(d, {
 					size: "xs",
-					c: H,
+					c: W,
 					fw: 500,
-					children: U
+					children: G
 				})]
-			}), x.showRequirements && /* @__PURE__ */ v(c, {
+			}), C.showRequirements && /* @__PURE__ */ b(u, {
 				gap: 2,
 				mt: 4,
-				children: z.map((t, r) => {
-					let i = t.re.test(L);
-					return /* @__PURE__ */ y(a, {
+				children: V.map((t, r) => {
+					let i = t.re.test(z);
+					return /* @__PURE__ */ x(s, {
 						gap: 6,
 						wrap: "nowrap",
-						children: [/* @__PURE__ */ v(u, {
+						children: [/* @__PURE__ */ b(f, {
 							size: 14,
 							radius: "xl",
 							variant: "light",
 							color: i ? "teal" : "gray",
-							children: v(i ? n : e, { size: 9 })
-						}), /* @__PURE__ */ v(l, {
+							children: b(i ? n : e, { size: 9 })
+						}), /* @__PURE__ */ b(d, {
 							size: "xs",
 							c: i ? "teal" : "dimmed",
 							children: t.label
@@ -130,19 +131,19 @@ function x(x) {
 					}, r);
 				})
 			})] }),
-			x.withConfirm && /* @__PURE__ */ v(o, {
+			C.withConfirm && /* @__PURE__ */ b(c, {
 				mt: "xs",
-				variant: A,
-				label: x.confirmLabel || "Confirm password",
-				placeholder: x.confirmPlaceholder || "Re-enter password",
-				value: N,
-				onChange: G,
-				onKeyUp: I,
-				onKeyDown: I,
-				error: W ? "Passwords do not match" : void 0
+				variant: M,
+				label: C.confirmLabel || "Confirm password",
+				placeholder: C.confirmPlaceholder || "Re-enter password",
+				value: F,
+				onChange: q,
+				onKeyUp: R,
+				onKeyDown: R,
+				error: K ? "Passwords do not match" : void 0
 			})
 		] })
 	}) });
 }
 //#endregion
-export { x as MantinePasswordField };
+export { C as MantinePasswordField };

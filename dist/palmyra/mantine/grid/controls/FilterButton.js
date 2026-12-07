@@ -5,9 +5,12 @@ import { useRef as r, useState as i } from "react";
 import { jsx as a } from "react/jsx-runtime";
 //#region src/palmyra/mantine/grid/controls/FilterButton.tsx
 var o = (o) => {
-	let s = r(null), c = (o.getPluginOptions ? o.getPluginOptions() : void 0)?.filter || {}, [l, u] = i(!1), [d, f] = i(0), { showCount: p, ...m } = o.filterProps?.indicator || {}, h = {
+	let s = r(null), c = (o.getPluginOptions ? o.getPluginOptions() : void 0)?.filter || {}, [l, u] = i(!1), [d, f] = i(0), { showCount: p, ...m } = c?.indicator || {}, h = {
 		...m,
-		...p && d > 0 ? { label: d } : {}
+		...p && d > 0 ? {
+			label: d,
+			size: m.size ?? 20
+		} : {}
 	};
 	return /* @__PURE__ */ a(n, {
 		title: "Filter",

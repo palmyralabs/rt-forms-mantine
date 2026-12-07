@@ -1,36 +1,39 @@
-import { getFieldLabel as e } from "./util.js";
-import { FieldDecorator as t, getFieldHandler as n, useFieldManager as r } from "@palmyralabs/rt-forms";
-import { useImperativeHandle as i, useRef as a } from "react";
-import { Fragment as o, jsx as s } from "react/jsx-runtime";
-import { TimeInput as c } from "@mantine/dates";
+import { getErrorAdornment as e, getFieldLabel as t, useErrorVariant as n } from "./util.js";
+import { FieldDecorator as r, getFieldHandler as i, useFieldManager as a } from "@palmyralabs/rt-forms";
+import { useImperativeHandle as o, useRef as s } from "react";
+import { Fragment as c, jsx as l } from "react/jsx-runtime";
+import { TimeInput as u } from "@mantine/dates";
 //#region src/palmyra/mantine/form/MantineTimeInput.tsx
-function l(l) {
-	let u = r(l.attribute, l), { getError: d, getValue: f, setValue: p, mutateOptions: m, refreshError: h } = u, g = d(), _ = a(null), v = f();
-	i(l.ref, () => ({
-		...n(u),
+function d(d) {
+	let f = a(d.attribute, d), { getError: p, getValue: m, setValue: h, mutateOptions: g, refreshError: _ } = f, v = p(), y = s(null), b = m();
+	o(d.ref, () => ({
+		...i(f),
 		focus() {
-			_.current.focus();
+			y.current.focus();
 		},
 		setCurrent() {}
-	}), [u]);
-	var { serverPattern: y, ...b } = u.getFieldProps();
-	return b.onChange = (e) => {
-		l.readOnly || (p(e.target.value), l.onChange && l.onChange(e));
-	}, b.onBlur = (e) => {
-		l.onBlur && l.onBlur(e);
-	}, /* @__PURE__ */ s(o, { children: !m.visible && /* @__PURE__ */ s(t, {
-		label: e(l),
-		customContainerClass: l.customContainerClass,
-		colspan: l.colspan,
-		customFieldClass: l.customFieldClass,
-		customLabelClass: l.customLabelClass,
-		children: /* @__PURE__ */ s(c, {
-			...b,
-			value: v,
-			type: l.type,
-			error: g.message
+	}), [f]);
+	var { serverPattern: x, ...S } = f.getFieldProps();
+	S.onChange = (e) => {
+		d.readOnly || (h(e.target.value), d.onChange && d.onChange(e));
+	}, S.onBlur = (e) => {
+		d.onBlur && d.onBlur(e);
+	};
+	let C = n(d), w = e(C, v, S.rightSection);
+	return /* @__PURE__ */ l(c, { children: !g.visible && /* @__PURE__ */ l(r, {
+		label: t(d),
+		customContainerClass: d.customContainerClass,
+		colspan: d.colspan,
+		customFieldClass: d.customFieldClass,
+		customLabelClass: d.customLabelClass,
+		children: /* @__PURE__ */ l(u, {
+			...S,
+			value: b,
+			type: d.type,
+			error: w.error,
+			rightSection: w.rightSection
 		})
 	}) });
 }
 //#endregion
-export { l as MantineTimeInput };
+export { d as MantineTimeInput };

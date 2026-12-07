@@ -89,6 +89,7 @@ var o = [
 		onClear: d,
 		label: t.label,
 		error: t.error,
+		rightSection: t.rightSection,
 		shouldClear: !1,
 		value: s,
 		dropdownType: "popover",

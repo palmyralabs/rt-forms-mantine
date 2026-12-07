@@ -1,48 +1,49 @@
-import { getFieldLabel as e } from "./util.js";
-import { getDefaultDateTimePattern as t } from "./DateUtils.js";
-import { FieldDecorator as n, getFieldHandler as r, useFieldManager as i } from "@palmyralabs/rt-forms";
-import { useImperativeHandle as a, useRef as o } from "react";
-import { Fragment as s, jsx as c } from "react/jsx-runtime";
-import { DateTimePicker as l } from "@mantine/dates";
-import u from "dayjs";
+import { getErrorAdornment as e, getFieldLabel as t, useErrorVariant as n } from "./util.js";
+import { getDefaultDateTimePattern as r } from "./DateUtils.js";
+import { FieldDecorator as i, getFieldHandler as a, useFieldManager as o } from "@palmyralabs/rt-forms";
+import { useImperativeHandle as s, useRef as c } from "react";
+import { Fragment as l, jsx as u } from "react/jsx-runtime";
+import { DateTimePicker as d } from "@mantine/dates";
+import f from "dayjs";
 //#region src/palmyra/mantine/form/MantineDateTimePicker.tsx
-function d(d) {
-	let f = typeof d.valueFormat == "string" ? d.valueFormat : void 0, p = f || d.serverPattern || t(), m = d.serverPattern || f || t(), h = i(d.attribute, d, {
-		format: (e) => e && e.isValid && e.isValid() ? e.format(m) : null,
+function p(p) {
+	let m = typeof p.valueFormat == "string" ? p.valueFormat : void 0, h = m || p.serverPattern || r(), g = p.serverPattern || m || r(), _ = o(p.attribute, p, {
+		format: (e) => e && e.isValid && e.isValid() ? e.format(g) : null,
 		parse: (e) => {
-			if (e) return u(e, m);
+			if (e) return f(e, g);
 		}
-	}), { getError: g, getValue: _, setValue: v, mutateOptions: y, refreshError: b } = h, x = g(), S = o(null);
-	a(d.ref, () => ({
-		...r(h),
+	}), { getError: v, getValue: y, setValue: b, mutateOptions: x, refreshError: S } = _, C = v(), w = c(null);
+	s(p.ref, () => ({
+		...a(_),
 		focus() {
-			S.current.focus();
+			w.current.focus();
 		},
 		setCurrent() {}
-	}), [h]);
-	let C = { ...h.getFieldProps() };
-	delete C.serverPattern, C.onChange = (e) => {
-		if (!d.readOnly) {
-			let t = e ? u(e) : null;
-			v(t), d.onChange && d.onChange(t);
+	}), [_]);
+	let T = { ..._.getFieldProps() };
+	delete T.serverPattern, T.onChange = (e) => {
+		if (!p.readOnly) {
+			let t = e ? f(e) : null;
+			b(t), p.onChange && p.onChange(t);
 		}
-	}, C.onBlur = (e) => {
-		d.onBlur && d.onBlur(e);
+	}, T.onBlur = (e) => {
+		p.onBlur && p.onBlur(e);
 	};
-	let w = _(), T = w ? w.isValid ? w.isValid() ? w.toDate() : null : w : null;
-	return /* @__PURE__ */ c(s, { children: !y.visible && /* @__PURE__ */ c(n, {
-		label: e(d),
-		customContainerClass: d.customContainerClass,
-		colspan: d.colspan,
-		customFieldClass: d.customFieldClass,
-		customLabelClass: d.customLabelClass,
-		children: /* @__PURE__ */ c(l, {
-			...C,
-			value: T,
-			valueFormat: p,
-			error: x.message
+	let E = y(), D = E ? E.isValid ? E.isValid() ? E.toDate() : null : E : null, O = n(p), k = e(O, C, T.rightSection);
+	return /* @__PURE__ */ u(l, { children: !x.visible && /* @__PURE__ */ u(i, {
+		label: t(p),
+		customContainerClass: p.customContainerClass,
+		colspan: p.colspan,
+		customFieldClass: p.customFieldClass,
+		customLabelClass: p.customLabelClass,
+		children: /* @__PURE__ */ u(d, {
+			...T,
+			value: D,
+			valueFormat: h,
+			error: k.error,
+			rightSection: k.rightSection
 		})
 	}) });
 }
 //#endregion
-export { d as MantineDateTimePicker };
+export { p as MantineDateTimePicker };

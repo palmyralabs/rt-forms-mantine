@@ -1,169 +1,167 @@
-import { getFieldLabel as e } from "./util.js";
-import { SmartLookup as t } from "./SmartLookup.js";
-import { t as n } from "../../../chunks/io.js";
-import { t as r } from "../../../chunks/rx.js";
-import { Button as i, CloseButton as ee, Group as a, Modal as o, Paper as s, Popover as c, Text as te } from "@mantine/core";
-import { FieldDecorator as ne, StoreFactoryContext as re, getFieldHandler as l, useServerLookupFieldManager as ie } from "@palmyralabs/rt-forms";
-import { useContext as ae, useEffect as oe, useImperativeHandle as u, useRef as d, useState as f } from "react";
+import { getErrorAdornment as e, getFieldLabel as t, useErrorVariant as n } from "./util.js";
+import { SmartLookup as r } from "./SmartLookup.js";
+import { t as i } from "../../../chunks/io.js";
+import { t as ee } from "../../../chunks/rx.js";
+import { Button as a, CloseButton as te, Group as o, Modal as s, Paper as c, Popover as l, Text as u } from "@mantine/core";
+import { FieldDecorator as ne, StoreFactoryContext as re, getFieldHandler as ie, useServerLookupFieldManager as ae } from "@palmyralabs/rt-forms";
+import { useContext as oe, useEffect as se, useImperativeHandle as ce, useRef as d, useState as f } from "react";
 import { Fragment as p, jsx as m, jsxs as h } from "react/jsx-runtime";
-import { delayGenerator as se } from "@palmyralabs/ts-utils";
-import { useDisclosure as ce } from "@mantine/hooks";
+import { delayGenerator as g } from "@palmyralabs/ts-utils";
+import { useDisclosure as _ } from "@mantine/hooks";
 //#region src/palmyra/mantine/form/MantineSmartLookup.tsx
-function g(g) {
-	let _ = se(g.queryOptions.delay || 200), le = d(null), v = ie(g.attribute, g), { getError: y, getValue: ue, setValue: b, options: x, getFieldProps: de, setSearchText: S, refreshOptions: C, getOptionValue: w, getOptionKey: T, refreshError: E } = v, fe = y(), D = g.queryOptions.idAttribute || g.lookupOptions?.idAttribute || "id", pe = g.queryOptions.labelAttribute || g.lookupOptions?.labelAttribute || "name", O = g.display || "inline", [k, A] = f(!1), [j, { open: M, close: N }] = ce(!1), [P, F] = f(""), [I, L] = f(!1), [R, z] = f({}), [B, V] = f(!1), H = ue();
-	console.log(H, "valuevaluevalue");
-	let U = H ? g.getOptionLabel ? g.getOptionLabel(H) : w(H) : "", W = ae(re), me = (e) => g.transformResult ? g.transformResult(e) || [] : Array.isArray(e) ? e : e?.result || [], G = d(void 0);
-	oe(() => {
-		if (H != null && H !== "" && typeof H != "object" && G.current !== H) {
-			G.current = H;
+function v(v) {
+	let y = g(v.queryOptions.delay || 200), b = d(null), x = ae(v.attribute, v), { getError: le, getValue: ue, setValue: S, options: de, getFieldProps: fe, setSearchText: C, refreshOptions: w, getOptionValue: T, getOptionKey: pe, refreshError: me } = x, he = le(), E = v.queryOptions.idAttribute || v.lookupOptions?.idAttribute || "id", ge = v.queryOptions.labelAttribute || v.lookupOptions?.labelAttribute || "name", D = v.display || "inline", [O, k] = f(!1), [A, { open: j, close: M }] = _(!1), [N, P] = f(""), [F, I] = f(!1), [L, R] = f({}), [_e, z] = f(!1), B = ue(), V = B ? v.getOptionLabel ? v.getOptionLabel(B) : T(B) : "", H = oe(re), ve = (e) => v.transformResult ? v.transformResult(e) || [] : Array.isArray(e) ? e : e?.result || [], U = d(void 0);
+	se(() => {
+		if (B != null && B !== "" && typeof B != "object" && U.current !== B) {
+			U.current = B;
 			try {
-				let e = W?.getLookupStore?.({}, g.queryOptions.endPoint, D);
+				let e = H?.getLookupStore?.({}, v.queryOptions.endPoint, E);
 				if (!e?.query) return;
-				e.query({ filter: { [D]: H } }).then((e) => {
-					let t = me(e)?.[0];
-					t && typeof t == "object" && b(t);
+				e.query({ filter: { [E]: B } }).then((e) => {
+					let t = ve(e)?.[0];
+					t && typeof t == "object" && S(t);
 				}).catch(() => {});
 			} catch (e) {
 				console.error("Error resolving lookup value", e);
 			}
 		}
-	}, [H]);
-	let he = () => {
-		A(!0), j ? N() : (M(), _(C));
+	}, [B]);
+	let ye = () => {
+		k(!0), A ? M() : (j(), y(w));
 	};
-	u(g.ref, () => ({
-		...l(v),
+	ce(v.ref, () => ({
+		...ie(x),
 		focus() {
-			le.current?.focus();
+			b.current?.focus();
 		}
-	}), [v]);
-	let K = g.allowAdd !== !1 && !!g.renderAddForm, q = K && !!P && P !== U && (typeof g.allowAdd != "function" || g.allowAdd(P)), J = typeof g.addTitle == "function" ? g.addTitle(P) : g.addTitle || "Create new", ge = (e) => {
-		z({ [pe]: e }), L(!0), N();
-	}, Y = () => {
-		L(!1), V(!1), z({});
-	}, _e = (e) => {
-		b(e);
-		let t = g.getOptionLabel ? g.getOptionLabel(e) : w(e);
-		F(""), g.onChange && g.onChange(t, e), g.onCreateSuccess && g.onCreateSuccess(e), g.onSaveSuccess && g.onSaveSuccess(e), Y();
-	}, X = (e) => {
-		V(!1), g.onCreateError && g.onCreateError(e), g.onSaveFailure && g.onSaveFailure(e);
-	}, ve = () => {
-		let e = g.getCreatePayload ? g.getCreatePayload(R, P) : R, t = g.createEndPoint || g.queryOptions.endPoint, n = null;
+	}), [x]);
+	let W = v.allowAdd !== !1 && !!v.renderAddForm, G = W && !!N && N !== V && (typeof v.allowAdd != "function" || v.allowAdd(N)), K = typeof v.addTitle == "function" ? v.addTitle(N) : v.addTitle || "Create new", be = (e) => {
+		R({ [ge]: e }), I(!0), M();
+	}, q = () => {
+		I(!1), z(!1), R({});
+	}, xe = (e) => {
+		S(e);
+		let t = v.getOptionLabel ? v.getOptionLabel(e) : T(e);
+		P(""), v.onChange && v.onChange(t, e), v.onCreateSuccess && v.onCreateSuccess(e), v.onSaveSuccess && v.onSaveSuccess(e), q();
+	}, J = (e) => {
+		z(!1), v.onCreateError && v.onCreateError(e), v.onSaveFailure && v.onSaveFailure(e);
+	}, Se = () => {
+		let e = v.getCreatePayload ? v.getCreatePayload(L, N) : L, t = v.createEndPoint || v.queryOptions.endPoint, n = null;
 		try {
-			if (g.onSave) n = Promise.resolve(g.onSave(e, P));
-			else if (t && W?.getFormStore) {
-				let r = W.getFormStore({}, t, D);
+			if (v.onSave) n = Promise.resolve(v.onSave(e, N));
+			else if (t && H?.getFormStore) {
+				let r = H.getFormStore({}, t, E);
 				n = Promise.resolve(r.post(e));
 			}
 		} catch (e) {
-			return X(e);
+			return J(e);
 		}
-		n && (V(!0), n.then((t) => {
+		n && (z(!0), n.then((t) => {
 			let n;
-			if (g.getCreatedRecord) n = g.getCreatedRecord(t, e);
+			if (v.getCreatedRecord) n = v.getCreatedRecord(t, e);
 			else {
-				let r = t && typeof t == "object" ? t.result || t.data || t : { [D]: t };
+				let r = t && typeof t == "object" ? t.result || t.data || t : { [E]: t };
 				n = {
 					...e,
 					...r
 				};
 			}
-			_e(n);
-		}).catch(X));
-	}, ye = {
+			xe(n);
+		}).catch(J));
+	}, Ce = {
 		onValueChange: (e, t) => {
-			b(e), F(""), g.onChange && g.onChange(t, e), N();
+			S(e), P(""), v.onChange && v.onChange(t, e), M();
 		},
 		onChange: (e) => {
-			F(e || ""), _(S, e), g.onChange && g.onChange(e);
+			P(e || ""), y(C, e), v.onChange && v.onChange(e);
 		},
 		onDropdownOpen: () => {
-			k || M(), A(!1), _(C);
+			O || j(), k(!1), y(w);
 		},
 		onDropdownClose: () => {
-			k || N(), A(!1);
+			O || M(), k(!1);
 		},
 		onBlur: (e) => {
-			E(), g.onBlur && g.onBlur(e);
+			me(), v.onBlur && v.onBlur(e);
 		}
-	}, be = () => {
-		b(null), F(""), S?.(""), g.onChange && g.onChange("", null);
-	}, xe = g.readOnly, Se = g.disabled, Ce = H && !xe && !Se ? /* @__PURE__ */ m(r, {
-		onClick: be,
+	}, we = () => {
+		S(null), P(""), C?.(""), v.onChange && v.onChange("", null);
+	}, Te = v.readOnly, Ee = v.disabled, De = B && !Te && !Ee ? /* @__PURE__ */ m(ee, {
+		onClick: we,
 		style: { cursor: "pointer" }
-	}) : /* @__PURE__ */ m(n, {
-		onClick: he,
+	}) : /* @__PURE__ */ m(i, {
+		onClick: ye,
 		style: { cursor: "pointer" }
-	}), Z = /* @__PURE__ */ m(t, {
-		readOnly: g.readOnly,
-		rightSection: Ce,
-		...de(),
-		value: U,
-		getOptionKey: T,
-		getOptionValue: w,
-		getOptionLabel: g.getOptionLabel,
-		renderOption: g.renderOption,
-		noOptionsLabel: g.noOptionsLabel,
-		data: x,
-		dropdownOpened: j,
-		label: g.label,
-		error: fe.message,
-		addText: q ? P : void 0,
-		addLabel: q && g.addLabel ? g.addLabel(P) : void 0,
-		onAddClick: ge,
-		...ye
-	}), Q = /* @__PURE__ */ h(a, {
+	}), Y = n(v), X = e(Y, he, De), Z = /* @__PURE__ */ m(r, {
+		readOnly: v.readOnly,
+		rightSection: X.rightSection,
+		...fe(),
+		value: V,
+		getOptionKey: pe,
+		getOptionValue: T,
+		getOptionLabel: v.getOptionLabel,
+		renderOption: v.renderOption,
+		noOptionsLabel: v.noOptionsLabel,
+		data: de,
+		dropdownOpened: A,
+		label: v.label,
+		error: X.error,
+		addText: G ? N : void 0,
+		addLabel: G && v.addLabel ? v.addLabel(N) : void 0,
+		onAddClick: be,
+		...Ce
+	}), Q = /* @__PURE__ */ h(o, {
 		justify: "space-between",
 		align: "center",
 		wrap: "nowrap",
 		mb: "xs",
-		children: [/* @__PURE__ */ m(te, {
+		children: [/* @__PURE__ */ m(u, {
 			size: "sm",
 			fw: 600,
-			children: J
-		}), /* @__PURE__ */ m(ee, {
+			children: K
+		}), /* @__PURE__ */ m(te, {
 			size: "sm",
 			"aria-label": "Close",
-			onClick: Y
+			onClick: q
 		})]
-	}), $ = /* @__PURE__ */ h(p, { children: [g.renderAddForm && g.renderAddForm({
-		searchText: P,
-		data: R,
-		setData: z
-	}), /* @__PURE__ */ h(a, {
+	}), $ = /* @__PURE__ */ h(p, { children: [v.renderAddForm && v.renderAddForm({
+		searchText: N,
+		data: L,
+		setData: R
+	}), /* @__PURE__ */ h(o, {
 		justify: "flex-end",
 		gap: "xs",
 		mt: "sm",
-		children: [/* @__PURE__ */ m(i, {
+		children: [/* @__PURE__ */ m(a, {
 			variant: "default",
 			size: "xs",
-			onClick: Y,
-			children: g.cancelLabel || "Cancel"
-		}), /* @__PURE__ */ m(i, {
+			onClick: q,
+			children: v.cancelLabel || "Cancel"
+		}), /* @__PURE__ */ m(a, {
 			size: "xs",
-			loading: B,
-			onClick: ve,
-			children: g.createLabel || "Create"
+			loading: _e,
+			onClick: Se,
+			children: v.createLabel || "Create"
 		})]
 	})] });
 	return /* @__PURE__ */ h(ne, {
-		label: e(g),
-		customContainerClass: g.customContainerClass,
-		colspan: g.colspan,
-		customFieldClass: g.customFieldClass,
-		customLabelClass: g.customLabelClass,
+		label: t(v),
+		customContainerClass: v.customContainerClass,
+		colspan: v.colspan,
+		customFieldClass: v.customFieldClass,
+		customLabelClass: v.customLabelClass,
 		children: [
-			O === "popover" && K ? /* @__PURE__ */ h(c, {
-				opened: I,
-				onClose: Y,
+			D === "popover" && W ? /* @__PURE__ */ h(l, {
+				opened: F,
+				onClose: q,
 				position: "bottom-start",
 				width: "target",
 				withinPortal: !0,
 				shadow: "md",
 				trapFocus: !0,
-				children: [/* @__PURE__ */ m(c.Target, { children: /* @__PURE__ */ m("div", { children: Z }) }), /* @__PURE__ */ h(c.Dropdown, { children: [Q, $] })]
+				children: [/* @__PURE__ */ m(l.Target, { children: /* @__PURE__ */ m("div", { children: Z }) }), /* @__PURE__ */ h(l.Dropdown, { children: [Q, $] })]
 			}) : Z,
-			O === "inline" && K && I && /* @__PURE__ */ h(s, {
+			D === "inline" && W && F && /* @__PURE__ */ h(c, {
 				withBorder: !0,
 				radius: "sm",
 				p: "sm",
@@ -172,10 +170,10 @@ function g(g) {
 				className: "py-smartlookup-addform",
 				children: [Q, $]
 			}),
-			O === "modal" && K && /* @__PURE__ */ m(o, {
-				opened: I,
-				onClose: Y,
-				title: J,
+			D === "modal" && W && /* @__PURE__ */ m(s, {
+				opened: F,
+				onClose: q,
+				title: K,
 				centered: !0,
 				children: $
 			})
@@ -183,4 +181,4 @@ function g(g) {
 	});
 }
 //#endregion
-export { g as MantineSmartLookup };
+export { v as MantineSmartLookup };

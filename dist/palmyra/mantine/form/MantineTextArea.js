@@ -1,53 +1,54 @@
-import { getFieldLabel as e, getLabelNode as t } from "./util.js";
-import { Text as n, Textarea as r } from "@mantine/core";
-import { FieldDecorator as i, getFieldHandler as a, useFieldManager as o } from "@palmyralabs/rt-forms";
-import { useImperativeHandle as s, useRef as c } from "react";
-import { Fragment as l, jsx as u, jsxs as d } from "react/jsx-runtime";
+import { getErrorAdornment as e, getFieldLabel as t, getLabelNode as n, useErrorVariant as r } from "./util.js";
+import { Text as i, Textarea as a } from "@mantine/core";
+import { FieldDecorator as o, getFieldHandler as s, useFieldManager as c } from "@palmyralabs/rt-forms";
+import { useImperativeHandle as l, useRef as u } from "react";
+import { Fragment as d, jsx as f, jsxs as p } from "react/jsx-runtime";
 import '../../../assets/MantineTextArea.css';//#region src/palmyra/mantine/form/MantineTextArea.tsx
-function f(f) {
-	let p = o(f.attribute, f), { getError: m, getValue: h, setValue: g, mutateOptions: _, refreshError: v } = p, y = m(), b = c(null), x = f.variant || "default";
-	s(f.ref, () => ({
-		...a(p),
+function m(m) {
+	let h = c(m.attribute, m), { getError: g, getValue: _, setValue: v, mutateOptions: y, refreshError: b } = h, x = g(), S = u(null), C = m.variant || "default";
+	l(m.ref, () => ({
+		...s(h),
 		focus() {
-			b.current.focus();
+			S.current.focus();
 		}
-	}), [p]);
-	var S = p.getFieldProps();
-	S.onChange = (e) => {
-		f.readOnly || (g(e.target.value), f.onChange && f.onChange(e));
-	}, S.onBlur = (e) => {
-		f.onBlur && f.onBlur(e);
-	}, delete S.labelInfo, delete S.showCount;
-	let C = h(), w = (C == null ? "" : String(C)).length, T = f.autosize == null || f.autosize;
-	return /* @__PURE__ */ u(l, { children: !_.visible && /* @__PURE__ */ u(i, {
-		label: e(f),
-		customContainerClass: f.customContainerClass,
-		colspan: f.colspan,
-		customFieldClass: f.customFieldClass,
-		customLabelClass: f.customLabelClass,
-		children: /* @__PURE__ */ d("div", {
-			className: "py-textarea-wrap" + (f.showCount ? " py-textarea-has-count" : ""),
-			children: [/* @__PURE__ */ u(r, {
-				variant: x,
-				ref: b,
-				defaultValue: f.defaultValue,
-				autosize: T,
-				minRows: f.minRows == null ? 2 : f.minRows,
-				maxRows: f.maxRows,
-				maxLength: f.maxLength,
-				...S,
-				label: t(f),
-				description: f.description,
-				value: C,
-				error: y.message
-			}), f.showCount && /* @__PURE__ */ d(n, {
+	}), [h]);
+	var w = h.getFieldProps();
+	w.onChange = (e) => {
+		m.readOnly || (v(e.target.value), m.onChange && m.onChange(e));
+	}, w.onBlur = (e) => {
+		m.onBlur && m.onBlur(e);
+	}, delete w.labelInfo, delete w.showCount;
+	let T = _(), E = (T == null ? "" : String(T)).length, D = m.autosize == null || m.autosize, O = r(m), k = e(O, x, w.rightSection);
+	return /* @__PURE__ */ f(d, { children: !y.visible && /* @__PURE__ */ f(o, {
+		label: t(m),
+		customContainerClass: m.customContainerClass,
+		colspan: m.colspan,
+		customFieldClass: m.customFieldClass,
+		customLabelClass: m.customLabelClass,
+		children: /* @__PURE__ */ p("div", {
+			className: "py-textarea-wrap" + (m.showCount ? " py-textarea-has-count" : ""),
+			children: [/* @__PURE__ */ f(a, {
+				variant: C,
+				ref: S,
+				defaultValue: m.defaultValue,
+				autosize: D,
+				minRows: m.minRows == null ? 2 : m.minRows,
+				maxRows: m.maxRows,
+				maxLength: m.maxLength,
+				...w,
+				label: n(m),
+				description: m.description,
+				value: T,
+				error: k.error,
+				rightSection: k.rightSection
+			}), m.showCount && /* @__PURE__ */ p(i, {
 				size: "xs",
 				c: "dimmed",
 				className: "py-textarea-count",
-				children: [w, f.maxLength ? ` / ${f.maxLength}` : ""]
+				children: [E, m.maxLength ? ` / ${m.maxLength}` : ""]
 			})]
 		})
 	}) });
 }
 //#endregion
-export { f as MantineTextArea };
+export { m as MantineTextArea };

@@ -1,66 +1,66 @@
-import { getFieldLabel as e } from "./util.js";
-import { t } from "../../../chunks/fa.js";
-import { DateUtils as n, getDefaultDatePattern as r } from "./DateUtils.js";
-import { ActionIcon as i, Popover as a, TextInput as o } from "@mantine/core";
-import { FieldDecorator as s, getFieldHandler as c, useFieldManager as l } from "@palmyralabs/rt-forms";
-import { useEffect as u, useImperativeHandle as d, useRef as f, useState as p } from "react";
-import { Fragment as m, jsx as h, jsxs as g } from "react/jsx-runtime";
-import { MonthPicker as _ } from "@mantine/dates";
-import v from "dayjs";
+import { getErrorAdornment as e, getFieldLabel as t, useErrorVariant as n } from "./util.js";
+import { t as r } from "../../../chunks/fa.js";
+import { DateUtils as i, getDefaultDatePattern as a } from "./DateUtils.js";
+import { ActionIcon as o, Popover as s, TextInput as c } from "@mantine/core";
+import { FieldDecorator as l, getFieldHandler as u, useFieldManager as d } from "@palmyralabs/rt-forms";
+import { useEffect as f, useImperativeHandle as p, useRef as m, useState as h } from "react";
+import { Fragment as g, jsx as _, jsxs as v } from "react/jsx-runtime";
+import { MonthPicker as y } from "@mantine/dates";
+import b from "dayjs";
 //#region src/palmyra/mantine/form/MantineMonthInput.tsx
-function y(y) {
-	let b = y.valueFormat || r(), { parse: x, format: S, revert: C } = n(y), w = l(y.attribute, y, {
-		format: S,
-		parse: x
-	}), { getError: T, getValue: E, setValue: D, mutateOptions: O, refreshError: k } = w, A = T(), j = E(), [M, N] = p(""), P = f(null);
-	u(() => {
-		if (j) {
-			let e = v(j).format(b);
-			N(e);
-		} else N("");
-	}, [j]), d(y.ref, () => ({
-		...c(w),
+function x(x) {
+	let S = x.valueFormat || a(), { parse: C, format: w, revert: T } = i(x), E = d(x.attribute, x, {
+		format: w,
+		parse: C
+	}), { getError: D, getValue: O, setValue: k, mutateOptions: A, refreshError: j } = E, M = D(), N = O(), [P, F] = h(""), I = m(null);
+	f(() => {
+		if (N) {
+			let e = b(N).format(S);
+			F(e);
+		} else F("");
+	}, [N]), p(x.ref, () => ({
+		...u(E),
 		focus() {
-			P.current?.focus();
+			I.current?.focus();
 		},
 		setCurrent() {}
-	}), [w]);
-	let { serverPattern: F, ...I } = w.getFieldProps();
-	I.onChange = (e) => {
-		y.readOnly || (D(e ? v(e) : void 0), y.onChange?.(e));
-	}, I.onBlur = (e) => {
-		k(), y.onBlur?.(e);
+	}), [E]);
+	let { serverPattern: L, ...R } = E.getFieldProps();
+	R.onChange = (e) => {
+		x.readOnly || (k(e ? b(e) : void 0), x.onChange?.(e));
+	}, R.onBlur = (e) => {
+		j(), x.onBlur?.(e);
 	};
-	let L = (e) => {
-		N(e);
-		let t = v(e, [b], !1);
-		t?.isValid() ? D(t.endOf("month")) : e.trim() === "" && D(void 0);
-	}, R = C(j), z = y.rightSection ?? /* @__PURE__ */ h(t, {});
-	return /* @__PURE__ */ h(m, { children: !O.visible && /* @__PURE__ */ h(s, {
-		label: e(y),
-		customContainerClass: y.customContainerClass,
-		colspan: y.colspan,
-		customFieldClass: y.customFieldClass,
-		customLabelClass: y.customLabelClass,
-		children: /* @__PURE__ */ g(a, {
+	let z = (e) => {
+		F(e);
+		let t = b(e, [S], !1);
+		t?.isValid() ? k(t.endOf("month")) : e.trim() === "" && k(void 0);
+	}, B = T(N), V = x.rightSection ?? /* @__PURE__ */ _(r, {}), H = /* @__PURE__ */ _(o, {
+		variant: "subtle",
+		children: V
+	}), U = n(x), W = e(U, M, H);
+	return /* @__PURE__ */ _(g, { children: !A.visible && /* @__PURE__ */ _(l, {
+		label: t(x),
+		customContainerClass: x.customContainerClass,
+		colspan: x.colspan,
+		customFieldClass: x.customFieldClass,
+		customLabelClass: x.customLabelClass,
+		children: /* @__PURE__ */ v(s, {
 			width: "auto",
 			position: "bottom-start",
-			children: [/* @__PURE__ */ h(a.Target, { children: /* @__PURE__ */ h(o, {
-				ref: P,
-				value: M,
-				onChange: (e) => L(e.currentTarget.value),
-				rightSection: /* @__PURE__ */ h(i, {
-					variant: "subtle",
-					children: z
-				}),
-				error: A?.message,
-				label: y.label
-			}) }), /* @__PURE__ */ h(a.Dropdown, { children: /* @__PURE__ */ h(_, {
-				value: R,
-				...I
+			children: [/* @__PURE__ */ _(s.Target, { children: /* @__PURE__ */ _(c, {
+				ref: I,
+				value: P,
+				onChange: (e) => z(e.currentTarget.value),
+				rightSection: W.rightSection,
+				error: W.error,
+				label: x.label
+			}) }), /* @__PURE__ */ _(s.Dropdown, { children: /* @__PURE__ */ _(y, {
+				value: B,
+				...R
 			}) })]
 		})
 	}) });
 }
 //#endregion
-export { y as MantineMonthInput };
+export { x as MantineMonthInput };

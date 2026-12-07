@@ -7,14 +7,14 @@ import '../../../../assets/QuickSearch.css';//#region src/palmyra/mantine/grid/c
 var f = (f) => {
 	let { width: p, queryRef: m, columns: h, attribute: g, fields: _, filterController: v, visible: y, placeholder: b, delay: x, ...S } = f, C = a(() => d(x ?? 300), [x]), [w, T] = s(""), E = o("");
 	E.current = w;
-	let D = y != 0, O = w.length > 0;
+	let D = w.length > 0;
 	i(() => {
 		if (v) return v.subscribe(() => {
 			let e = v.getGroup("quickSearch");
 			(!e || Object.keys(e).length === 0) && E.current !== "" && T("");
 		});
 	}, [v]);
-	let k = (e) => {
+	let O = (e) => {
 		let t = e && e.length > 0, n = g || "_quickSearch";
 		if (v) {
 			if (!t) {
@@ -27,12 +27,12 @@ var f = (f) => {
 		}
 		m?.current && (t ? m.current.setQuickSearch("*" + e + "*") : m.current.setQuickSearch(null));
 	};
-	return /* @__PURE__ */ u(c, { children: [" ", D && /* @__PURE__ */ l(n, {
+	return /* @__PURE__ */ u(c, { children: [" ", /* @__PURE__ */ l(n, {
 		value: w,
 		rightSection: /* @__PURE__ */ u("span", {
 			className: "py-quicksearch-adornment",
 			children: [/* @__PURE__ */ l(t, {
-				className: "py-quicksearch-icon py-quicksearch-search" + (O ? " is-hidden" : ""),
+				className: "py-quicksearch-icon py-quicksearch-search" + (D ? " is-hidden" : ""),
 				style: {
 					width: r(18),
 					height: r(18)
@@ -41,9 +41,9 @@ var f = (f) => {
 				role: "button",
 				"aria-label": "Clear search",
 				onClick: () => {
-					T(""), k("");
+					T(""), O("");
 				},
-				className: "py-quicksearch-icon py-quicksearch-clear" + (O ? " is-visible" : ""),
+				className: "py-quicksearch-icon py-quicksearch-clear" + (D ? " is-visible" : ""),
 				style: {
 					width: r(18),
 					height: r(18)
@@ -52,7 +52,7 @@ var f = (f) => {
 		}),
 		onChange: (e) => {
 			let t = e.target.value;
-			T(t), C(() => k(t));
+			T(t), C(() => O(t));
 		},
 		className: "py-dataGrid-search-field",
 		placeholder: b || "Quick Search",

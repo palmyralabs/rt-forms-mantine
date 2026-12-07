@@ -1,115 +1,116 @@
-import { getFieldLabel as e } from "./util.js";
-import { Select as t } from "@mantine/core";
-import { FieldDecorator as n, StoreFactoryContext as r, getFieldHandler as i, useFieldManager as a } from "@palmyralabs/rt-forms";
-import { useContext as o, useEffect as s, useImperativeHandle as c, useMemo as l, useRef as u, useState as d } from "react";
-import { Fragment as f, jsx as p } from "react/jsx-runtime";
-import { delayGenerator as m } from "@palmyralabs/ts-utils";
+import { getErrorAdornment as e, getFieldLabel as t, useErrorVariant as n } from "./util.js";
+import { Select as r } from "@mantine/core";
+import { FieldDecorator as i, StoreFactoryContext as a, getFieldHandler as o, useFieldManager as s } from "@palmyralabs/rt-forms";
+import { useContext as ee, useEffect as c, useImperativeHandle as l, useMemo as u, useRef as d, useState as f } from "react";
+import { Fragment as p, jsx as m } from "react/jsx-runtime";
+import { delayGenerator as h } from "@palmyralabs/ts-utils";
 //#region src/palmyra/mantine/form/LookupSelect.tsx
-var h = (e) => {
+var g = (e) => {
 	let t = /* @__PURE__ */ new Set();
 	return e.filter((e) => !t.has(e.value) && (t.add(e.value), !0));
 };
-function g(g) {
-	let _ = g.idAttribute || "id", v = g.labelAttribute || "name", y = g.queryAttribute || v, b = g.fetchLimit == null ? 15 : g.fetchLimit, x = a(g.attribute, g), { getError: S, getValue: C, setValue: w, mutateOptions: T, refreshError: E } = x, D = S(), O = u(null), k = g.variant || "default", A = o(r), [j, M] = d([]), [N, P] = d(!1), F = u({}), I = u(0), L = u(!0), R = u(!1), z = u(""), B = u(!1), V = l(() => m(300), []), H = (e) => {
-		let t = String(e[_]);
-		return F.current[t] = e, {
+function _(_) {
+	let v = _.idAttribute || "id", y = _.labelAttribute || "name", b = _.queryAttribute || y, x = _.fetchLimit == null ? 15 : _.fetchLimit, S = s(_.attribute, _), { getError: C, getValue: w, setValue: T, mutateOptions: E, refreshError: D } = S, O = C(), k = d(null), A = _.variant || "default", j = ee(a), [M, N] = f([]), [P, F] = f(!1), I = d({}), L = d(0), R = d(!0), z = d(!1), B = d(""), V = d(!1), H = u(() => h(300), []), U = (e) => {
+		let t = String(e[v]);
+		return I.current[t] = e, {
 			value: t,
-			label: g.getOptionLabel ? g.getOptionLabel(e) : String(e[v])
+			label: _.getOptionLabel ? _.getOptionLabel(e) : String(e[y])
 		};
-	}, U = (e) => {
-		if (!g.endPoint || !A?.getLookupStore || R.current || !e && !L.current) return;
-		let t = e ? 0 : I.current;
-		R.current = !0, P(!0);
+	}, W = (e) => {
+		if (!_.endPoint || !j?.getLookupStore || z.current || !e && !R.current) return;
+		let t = e ? 0 : L.current;
+		z.current = !0, F(!0);
 		try {
-			let n = A.getLookupStore({}, g.endPoint, v), r = {
+			let n = j.getLookupStore({}, _.endPoint, y), r = {
 				offset: t,
-				limit: b
+				limit: x
 			};
-			z.current && (r.filter = { [y]: "*" + z.current + "*" }), n.query(r).then((n) => {
-				let r = Array.isArray(n) ? n : n?.result || n?.data || n?.items || [], i = r.map(H);
-				I.current = t + r.length, L.current = r.length === b, M((t) => e ? i : h([...t, ...i]));
+			B.current && (r.filter = { [b]: "*" + B.current + "*" }), n.query(r).then((n) => {
+				let r = Array.isArray(n) ? n : n?.result || n?.data || n?.items || [], i = r.map(U);
+				L.current = t + r.length, R.current = r.length === x, N((t) => e ? i : g([...t, ...i]));
 			}).catch(() => {
-				e && M([]);
+				e && N([]);
 			}).finally(() => {
-				R.current = !1, P(!1);
+				z.current = !1, F(!1);
 			});
 		} catch {
-			R.current = !1, P(!1);
+			z.current = !1, F(!1);
 		}
 	};
-	s(() => {
-		z.current = "", L.current = !0, I.current = 0, M([]);
-	}, [g.endPoint]);
-	let W = C();
-	s(() => {
-		if (W != null && W !== "" && !F.current[String(W)] && g.endPoint && A?.getLookupStore) try {
-			A.getLookupStore({}, g.endPoint, v).query({
-				filter: { [_]: W },
+	c(() => {
+		B.current = "", R.current = !0, L.current = 0, N([]);
+	}, [_.endPoint]);
+	let G = w();
+	c(() => {
+		if (G != null && G !== "" && !I.current[String(G)] && _.endPoint && j?.getLookupStore) try {
+			j.getLookupStore({}, _.endPoint, y).query({
+				filter: { [v]: G },
 				limit: 1
 			}).then((e) => {
 				let t = Array.isArray(e) ? e : e?.result || e?.data || e?.items || [];
 				if (t.length > 0) {
-					let e = H(t[0]);
-					M((t) => h([e, ...t]));
+					let e = U(t[0]);
+					N((t) => g([e, ...t]));
 				}
 			}).catch(() => {});
 		} catch {}
-	}, [W]);
-	let G = () => {
-		B.current = !0, z.current = "", L.current = !0, I.current = 0, U(!0);
-	}, K = () => {
-		B.current = !1;
-	}, q = (e) => {
-		B.current && (z.current = e || "", L.current = !0, V(() => {
-			B.current && U(!0);
+	}, [G]);
+	let K = () => {
+		V.current = !0, B.current = "", R.current = !0, L.current = 0, W(!0);
+	}, q = () => {
+		V.current = !1;
+	}, J = (e) => {
+		V.current && (B.current = e || "", R.current = !0, H(() => {
+			V.current && W(!0);
 		}));
 	};
-	c(g.ref, () => ({
-		...i(x),
+	l(_.ref, () => ({
+		...o(S),
 		focus() {
-			O?.current?.focus();
+			k?.current?.focus();
 		},
 		setOptions(e) {},
 		getOptions() {
-			return j;
+			return M;
 		}
-	}), [x, j]);
-	let J = (e, t) => {
-		if (g.readOnly) return;
-		w(e || null);
-		let n = e == null ? null : F.current[String(e)];
-		g.onChange && g.onChange(e, n);
-	}, Y = (e) => {
-		E(), g.onBlur && g.onBlur(e);
-	}, X = W != null && W !== "", Z = !!g.clearable && X && !g.readOnly && !g.disabled, Q = g.renderOption ? (e) => g.renderOption(F.current[e.option.value], e.option) : void 0;
-	return /* @__PURE__ */ p(f, { children: !T.visible && /* @__PURE__ */ p(n, {
-		label: e(g),
-		customContainerClass: g.customContainerClass,
-		colspan: g.colspan,
-		customFieldClass: g.customFieldClass,
-		customLabelClass: g.customLabelClass,
-		children: /* @__PURE__ */ p(t, {
-			ref: O,
-			data: j,
-			value: W != null && W !== "" ? String(W) : null,
-			onChange: J,
-			onBlur: Y,
-			onSearchChange: q,
-			onDropdownOpen: G,
-			onDropdownClose: K,
+	}), [S, M]);
+	let Y = (e, t) => {
+		if (_.readOnly) return;
+		T(e || null);
+		let n = e == null ? null : I.current[String(e)];
+		_.onChange && _.onChange(e, n);
+	}, X = (e) => {
+		D(), _.onBlur && _.onBlur(e);
+	}, Z = G != null && G !== "", Q = !!_.clearable && Z && !_.readOnly && !_.disabled, te = _.renderOption ? (e) => _.renderOption(I.current[e.option.value], e.option) : void 0, ne = n(_), $ = e(ne, O, _.rightSection);
+	return /* @__PURE__ */ m(p, { children: !E.visible && /* @__PURE__ */ m(i, {
+		label: t(_),
+		customContainerClass: _.customContainerClass,
+		colspan: _.colspan,
+		customFieldClass: _.customFieldClass,
+		customLabelClass: _.customLabelClass,
+		children: /* @__PURE__ */ m(r, {
+			ref: k,
+			data: M,
+			value: G != null && G !== "" ? String(G) : null,
+			onChange: Y,
+			onBlur: X,
+			onSearchChange: J,
+			onDropdownOpen: K,
+			onDropdownClose: q,
 			filter: ({ options: e }) => e,
-			placeholder: N ? "Loading..." : g.placeholder,
-			label: g.label,
-			searchable: g.searchable,
-			clearable: Z,
-			disabled: g.disabled,
-			readOnly: g.readOnly,
-			variant: k,
-			error: D.message,
-			renderOption: Q,
-			nothingFoundMessage: g.nothingFoundMessage || "No options found"
+			placeholder: P ? "Loading..." : _.placeholder,
+			label: _.label,
+			searchable: _.searchable,
+			clearable: Q,
+			disabled: _.disabled,
+			readOnly: _.readOnly,
+			variant: A,
+			error: $.error,
+			rightSection: $.rightSection,
+			renderOption: te,
+			nothingFoundMessage: _.nothingFoundMessage || "No options found"
 		})
 	}) });
 }
 //#endregion
-export { g as LookupSelect };
+export { _ as LookupSelect };

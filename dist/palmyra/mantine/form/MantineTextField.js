@@ -1,41 +1,42 @@
-import { getFieldLabel as e, getLabelNode as t } from "./util.js";
-import { TextInput as n } from "@mantine/core";
-import { FieldDecorator as r, getFieldHandler as i, useFieldManager as a } from "@palmyralabs/rt-forms";
-import { useImperativeHandle as o, useRef as s } from "react";
-import { Fragment as c, jsx as l } from "react/jsx-runtime";
+import { getErrorAdornment as e, getFieldLabel as t, getLabelNode as n, useErrorVariant as r } from "./util.js";
+import { TextInput as i } from "@mantine/core";
+import { FieldDecorator as a, getFieldHandler as o, useFieldManager as s } from "@palmyralabs/rt-forms";
+import { useImperativeHandle as c, useRef as l } from "react";
+import { Fragment as u, jsx as d } from "react/jsx-runtime";
 //#region src/palmyra/mantine/form/MantineTextField.tsx
-function u(u) {
-	let d = a(u.attribute, u), { getError: f, getValue: p, setValue: m, mutateOptions: h, refreshError: g } = d, _ = f(), v = s(null), y = u.variant || "default";
-	o(u.ref, () => ({
-		...i(d),
+function f(f) {
+	let p = s(f.attribute, f), { getError: m, getValue: h, setValue: g, mutateOptions: _, refreshError: v } = p, y = m(), b = l(null), x = f.variant || "default";
+	c(f.ref, () => ({
+		...o(p),
 		focus() {
-			v.current.focus();
+			b.current.focus();
 		}
-	}), [d]);
-	var b = d.getFieldProps();
-	b.onChange = (e) => {
-		u.readOnly || (m(e.target.value), u.onChange && u.onChange(e));
-	}, b.onBlur = (e) => {
-		u.onBlur && u.onBlur(e);
-	}, delete b.labelInfo;
-	let x = p();
-	return /* @__PURE__ */ l(c, { children: !h.visible && /* @__PURE__ */ l(r, {
-		label: e(u),
-		customContainerClass: u.customContainerClass,
-		colspan: u.colspan,
-		customFieldClass: u.customFieldClass,
-		customLabelClass: u.customLabelClass,
-		children: /* @__PURE__ */ l(n, {
-			variant: y,
-			ref: v,
-			...b,
-			label: t(u),
-			description: u.description,
-			value: x,
-			placeholder: u.placeholder,
-			error: _.message
+	}), [p]);
+	var S = p.getFieldProps();
+	S.onChange = (e) => {
+		f.readOnly || (g(e.target.value), f.onChange && f.onChange(e));
+	}, S.onBlur = (e) => {
+		f.onBlur && f.onBlur(e);
+	}, delete S.labelInfo;
+	let C = h(), w = r(f), T = e(w, y, S.rightSection);
+	return /* @__PURE__ */ d(u, { children: !_.visible && /* @__PURE__ */ d(a, {
+		label: t(f),
+		customContainerClass: f.customContainerClass,
+		colspan: f.colspan,
+		customFieldClass: f.customFieldClass,
+		customLabelClass: f.customLabelClass,
+		children: /* @__PURE__ */ d(i, {
+			variant: x,
+			ref: b,
+			...S,
+			label: n(f),
+			description: f.description,
+			value: C,
+			placeholder: f.placeholder,
+			error: T.error,
+			rightSection: T.rightSection
 		})
 	}) });
 }
 //#endregion
-export { u as MantineTextField };
+export { f as MantineTextField };

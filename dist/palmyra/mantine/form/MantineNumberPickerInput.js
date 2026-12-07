@@ -1,37 +1,40 @@
-import { getFieldLabel as e } from "./util.js";
-import { NumberPickerInput as t } from "./internal/NumberPickerInput.js";
-import { FieldDecorator as n, getFieldHandler as r, useFieldManager as i } from "@palmyralabs/rt-forms";
-import { useImperativeHandle as a } from "react";
-import { Fragment as o, jsx as s } from "react/jsx-runtime";
+import { getErrorAdornment as e, getFieldLabel as t, useErrorVariant as n } from "./util.js";
+import { NumberPickerInput as r } from "./internal/NumberPickerInput.js";
+import { FieldDecorator as i, getFieldHandler as a, useFieldManager as o } from "@palmyralabs/rt-forms";
+import { useImperativeHandle as s } from "react";
+import { Fragment as c, jsx as l } from "react/jsx-runtime";
 //#region src/palmyra/mantine/form/MantineNumberPickerInput.tsx
-function c(c) {
-	let l = i(c.attribute, c), { getError: u, getValue: d, setValue: f, mutateOptions: p, refreshError: m } = l, h = u(), g = c.variant || "default";
-	var _ = d();
-	a(c.ref, () => ({
-		...r(l),
+function u(u) {
+	let d = o(u.attribute, u), { getError: f, getValue: p, setValue: m, mutateOptions: h, refreshError: g } = d, _ = f(), v = u.variant || "default";
+	var y = p();
+	s(u.ref, () => ({
+		...a(d),
 		focus() {}
-	}), [l]);
-	var v = l.getFieldProps();
-	return v.onChange = (e) => {
-		f(e);
-	}, v.onBlur = (e) => {
-		c.onBlur && c.onBlur(e);
-	}, /* @__PURE__ */ s(o, { children: !p.visible && /* @__PURE__ */ s(n, {
-		label: e(c),
-		customContainerClass: c.customContainerClass,
-		colspan: c.colspan,
-		customFieldClass: c.customFieldClass,
-		customLabelClass: c.customLabelClass,
-		children: /* @__PURE__ */ s(t, {
-			defaultValue: c.defaultValue,
-			label: c.label,
-			variant: g,
-			...v,
-			placeholder: c.placeholder,
-			value: _,
-			error: h.message
+	}), [d]);
+	var b = d.getFieldProps();
+	b.onChange = (e) => {
+		m(e);
+	}, b.onBlur = (e) => {
+		u.onBlur && u.onBlur(e);
+	};
+	let x = n(u), S = e(x, _, b.rightSection);
+	return /* @__PURE__ */ l(c, { children: !h.visible && /* @__PURE__ */ l(i, {
+		label: t(u),
+		customContainerClass: u.customContainerClass,
+		colspan: u.colspan,
+		customFieldClass: u.customFieldClass,
+		customLabelClass: u.customLabelClass,
+		children: /* @__PURE__ */ l(r, {
+			defaultValue: u.defaultValue,
+			label: u.label,
+			variant: v,
+			...b,
+			placeholder: u.placeholder,
+			value: y,
+			error: S.error,
+			rightSection: S.rightSection
 		})
 	}) });
 }
 //#endregion
-export { c as MantineNumberPickerInput };
+export { u as MantineNumberPickerInput };

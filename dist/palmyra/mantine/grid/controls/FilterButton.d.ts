@@ -4,7 +4,7 @@ interface IFilterInput extends DataGridPluginOptions {
     width?: string;
     onFilter?: (filter: any, controller?: any) => void;
     onReset?: (controller?: any) => void;
-    filterProps: IFilterControl | undefined;
+    filterProps?: IFilterControl;
 }
 declare const FilterButton: (o: IFilterInput) => import('react').JSX.Element;
 export { FilterButton };

@@ -1,49 +1,49 @@
-import { getFieldLabel as e } from "./util.js";
-import { t } from "../../../chunks/io.js";
-import { MantineAutoComplete as n } from "./internal/MantineAutoComplete.js";
-import { FieldDecorator as r, getFieldHandler as i, useServerAutoComplete as a } from "@palmyralabs/rt-forms";
-import { useImperativeHandle as o, useRef as s } from "react";
-import { Fragment as c, jsx as l } from "react/jsx-runtime";
-import { delayGenerator as u } from "@palmyralabs/ts-utils";
+import { getErrorAdornment as e, getFieldLabel as t, useErrorVariant as n } from "./util.js";
+import { t as r } from "../../../chunks/io.js";
+import { MantineAutoComplete as i } from "./internal/MantineAutoComplete.js";
+import { FieldDecorator as a, getFieldHandler as o, useServerAutoComplete as s } from "@palmyralabs/rt-forms";
+import { useImperativeHandle as c, useRef as l } from "react";
+import { Fragment as u, jsx as d } from "react/jsx-runtime";
+import { delayGenerator as f } from "@palmyralabs/ts-utils";
 //#region src/palmyra/mantine/form/MantineServerAutoComplete.tsx
-function d(d) {
-	let f = u(d.queryOptions.delay || 250), p = s(null), m = a(d.attribute, d), { getError: h, getValue: g, setValue: _, options: v, getFieldProps: y, setSearchText: b, refreshOptions: x, getOptionValue: S } = m, C = h(), w = g() || "";
-	o(d.ref, () => ({
-		...i(m),
+function p(p) {
+	let m = f(p.queryOptions.delay || 250), h = l(null), g = s(p.attribute, p), { getError: _, getValue: v, setValue: y, options: b, getFieldProps: x, setSearchText: S, refreshOptions: C, getOptionValue: w } = g, T = _(), E = v() || "";
+	c(p.ref, () => ({
+		...o(g),
 		focus() {
-			p.current.focus();
+			h.current.focus();
 		}
-	}), [m]);
-	let T = {
+	}), [g]);
+	let D = {
 		onValueChange: (e, t) => {
-			_(t), d.onChange && d.onChange(t, e);
+			y(t), p.onChange && p.onChange(t, e);
 		},
 		onChange: (e) => {
-			f(b, e), _(e), d.onChange && d.onChange(e);
+			m(S, e), y(e), p.onChange && p.onChange(e);
 		},
 		onDropdownOpen: () => {
-			f(x);
+			m(C);
 		},
 		onDropdownClose: () => {}
-	};
-	return /* @__PURE__ */ l(c, { children: /* @__PURE__ */ l(r, {
-		label: e(d),
-		customContainerClass: d.customContainerClass,
-		colspan: d.colspan,
-		customFieldClass: d.customFieldClass,
-		customLabelClass: d.customLabelClass,
-		children: /* @__PURE__ */ l(n, {
-			readOnly: d.readOnly,
-			...y(),
-			value: w,
-			rightSection: /* @__PURE__ */ l(t, {}),
-			data: v,
-			getOptionValue: S,
-			label: d.label,
-			error: C.message,
-			...T
+	}, O = n(p), k = e(O, T, /* @__PURE__ */ d(r, {}));
+	return /* @__PURE__ */ d(u, { children: /* @__PURE__ */ d(a, {
+		label: t(p),
+		customContainerClass: p.customContainerClass,
+		colspan: p.colspan,
+		customFieldClass: p.customFieldClass,
+		customLabelClass: p.customLabelClass,
+		children: /* @__PURE__ */ d(i, {
+			readOnly: p.readOnly,
+			...x(),
+			value: E,
+			rightSection: k.rightSection,
+			data: b,
+			getOptionValue: w,
+			label: p.label,
+			error: k.error,
+			...D
 		})
 	}) });
 }
 //#endregion
-export { d as MantineServerAutoComplete };
+export { p as MantineServerAutoComplete };
