@@ -111,7 +111,7 @@ function d({ state: d }) {
 				children: [
 					w === "right" && V,
 					U,
-					f.showGoTo && x === "xl" && /* @__PURE__ */ u(i, {
+					f.showGoTo && (x === "xl" || x === "lg") && /* @__PURE__ */ u(i, {
 						gap: 6,
 						wrap: "nowrap",
 						children: [/* @__PURE__ */ l(s, {
