@@ -76,21 +76,6 @@ interface ICalendarDefinition extends MantineInputFieldOptions, ILayoutOptions, 
     serverPattern?: string
 }
 
-interface ILookupSelectDefinition extends MantineInputFieldOptions, ILayoutOptions, ITextFieldProps {
-    endPoint: string,
-    idAttribute?: string,
-    labelAttribute?: string,
-    queryAttribute?: string,
-    searchable?: boolean,
-    clearable?: boolean,
-    disabled?: boolean,
-    placeholder?: string,
-    getOptionLabel?: (data: any) => string,
-    renderOption?: (data: any, option: any) => any,
-    fetchLimit?: number,
-    nothingFoundMessage?: string
-}
-
 interface ILookupViewOptions extends MantineInputFieldOptions, ILayoutOptions, ITextFieldProps {
     lookupOptions?: {
         idAttribute: string;
@@ -201,7 +186,7 @@ export type {
     ISwitchDefinition, IRadioGroupDefinition, ICheckBoxDefinition, ICheckBoxGroupDefinition,
     ISliderDefinition, IServerCheckboxDefinition, IRatingDefinition, IDateTimePickerDefinition,
     IRadioDefinition, ICalendarDefinition, ILookupViewOptions, IServerAutoCompleteDefinition,
-    IPinInputDefinition, IMonthInputDefinition, IYearInputDefinition, ILookupSelectDefinition
+    IPinInputDefinition, IMonthInputDefinition, IYearInputDefinition
 }
 
 export type { MantineInputFieldOptions, IEventListeners, ValueLabel, TextViewAttributeDefinition }

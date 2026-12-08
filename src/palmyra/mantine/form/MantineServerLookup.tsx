@@ -18,6 +18,7 @@ function MantineServerLookup(props: IServerLookupDefinition & Omit<AutocompleteP
     const error: IFormFieldError = getError();
 
     const [iconClick, setIconClick] = useState<any>(false)
+    const [inputText, setInputText] = useState<string>('');
     const [dropdownOpened, { open, close }] = useDisclosure(false);
 
     const value = getValue();
@@ -26,6 +27,10 @@ function MantineServerLookup(props: IServerLookupDefinition & Omit<AutocompleteP
             ? value
             : (props.getOptionLabel ? props.getOptionLabel(value) : getOptionValue(value)))
         : '';
+
+    useEffect(() => {
+        setInputText(label || '');
+    }, [label]);
 
     const storeFactory: any = useContext(StoreFactoryContext);
     const resolvedIdRef = useRef<any>(undefined);
@@ -74,10 +79,12 @@ function MantineServerLookup(props: IServerLookupDefinition & Omit<AutocompleteP
     const callbacks = {
         onValueChange: (d: any, label: string) => {
             setValue(d);
+            setInputText(label);
             props.onChange && props.onChange(label, d)
             close();
         },
         onChange: (label: string) => {
+            setInputText(label);
             delay(setSearchText, label);
             props.onChange && props.onChange(label)
         },
@@ -105,6 +112,7 @@ function MantineServerLookup(props: IServerLookupDefinition & Omit<AutocompleteP
 
     const handleClearValue = () => {
         setValue(null);
+        setInputText('');
         setSearchText?.('');
         props.onChange && props.onChange('', null);
     };
@@ -112,7 +120,10 @@ function MantineServerLookup(props: IServerLookupDefinition & Omit<AutocompleteP
     const readOnly = props.readOnly;
     const disabled = props.disabled;
 
-    const rightSectionIcon = value && !readOnly && !disabled ? <RxCross2 onClick={handleClearValue} style={{ cursor: 'pointer' }} /> :
+    const clearable = props.clearable !== false;
+    const hasContent = clearable && (value || inputText) && !readOnly && !disabled;
+    const rightSectionIcon = hasContent ?
+        <RxCross2 onMouseDown={(e) => { e.preventDefault(); handleClearValue(); }} style={{ cursor: 'pointer' }} /> :
         <IoMdArrowDropdown onClick={handleToggleDropdown} style={{ cursor: 'pointer' }} />
 
     const errorVariant = useErrorVariant(props);
@@ -124,7 +135,7 @@ function MantineServerLookup(props: IServerLookupDefinition & Omit<AutocompleteP
             readOnly={props.readOnly}
             rightSection={errAdorn.rightSection}
             {...getFieldProps()}
-            value={label}
+            value={inputText}
             getOptionKey={getOptionKey}
             getOptionValue={getOptionValue}
             getOptionLabel={props.getOptionLabel}

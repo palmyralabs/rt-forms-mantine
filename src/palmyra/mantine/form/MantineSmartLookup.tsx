@@ -59,6 +59,10 @@ function MantineSmartLookup(
         ? props.getOptionLabel ? props.getOptionLabel(value) : getOptionValue(value)
         : "";
 
+    useEffect(() => {
+        setTyped(label || "");
+    }, [label]);
+
     const storeFactory: any = useContext(StoreFactoryContext);
 
     const parseRows = (res: any): any[] =>
@@ -125,7 +129,7 @@ function MantineSmartLookup(
     const applyCreated = (record: any) => {
         setValue(record);
         const l = props.getOptionLabel ? props.getOptionLabel(record) : getOptionValue(record);
-        setTyped("");
+        setTyped(l);
         props.onChange && props.onChange(l, record);
         props.onCreateSuccess && props.onCreateSuccess(record);
         props.onSaveSuccess && props.onSaveSuccess(record);
@@ -171,7 +175,7 @@ function MantineSmartLookup(
     const callbacks = {
         onValueChange: (d: any, l: string) => {
             setValue(d);
-            setTyped("");
+            setTyped(l);
             props.onChange && props.onChange(l, d);
             close();
         },
@@ -205,12 +209,13 @@ function MantineSmartLookup(
     const readOnly = props.readOnly;
     const disabled = props.disabled;
 
-    const rightSectionIcon =
-        value && !readOnly && !disabled ? (
-            <RxCross2 onClick={handleClearValue} style={{ cursor: "pointer" }} />
-        ) : (
-            <IoMdArrowDropdown onClick={handleToggleDropdown} style={{ cursor: "pointer" }} />
-        );
+    const clearable = props.clearable !== false;
+    const hasContent = clearable && (value || typed) && !readOnly && !disabled;
+    const rightSectionIcon = hasContent ? (
+        <RxCross2 onMouseDown={(e) => { e.preventDefault(); handleClearValue(); }} style={{ cursor: "pointer" }} />
+    ) : (
+        <IoMdArrowDropdown onClick={handleToggleDropdown} style={{ cursor: "pointer" }} />
+    );
 
     const errorVariant = useErrorVariant(props);
     const errAdorn = getErrorAdornment(errorVariant, error, rightSectionIcon);
@@ -226,7 +231,7 @@ function MantineSmartLookup(
             readOnly={props.readOnly}
             rightSection={errAdorn.rightSection}
             {...cleanFieldProps()}
-            value={label}
+            value={typed}
             getOptionKey={getOptionKey}
             getOptionValue={getOptionValue}
             getOptionLabel={props.getOptionLabel}

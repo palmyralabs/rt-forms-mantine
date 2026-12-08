@@ -11,7 +11,7 @@ const getLabelNode = (props: any): ReactNode => {
     return (
         <Group gap={4} wrap="nowrap" component="span" display="inline-flex">
             <span>{label}</span>
-            <Tooltip label={props.labelInfo} multiline w={220} withArrow
+            <Tooltip label={props.labelInfo} multiline w={220} withArrow zIndex={10000}
                 events={{ hover: true, focus: true, touch: true }}>
                 <ThemeIcon size={14} radius="xl" variant="light" color="gray" className="py-field-info-icon">
                     <FiInfo size={10} />
@@ -61,7 +61,7 @@ const getErrorAdornment = (errorVariant: 'text' | 'tooltip' | undefined, error: 
         return { error: false, rightSection };
 
     const errorIcon = (
-        <Tooltip label={message} multiline w={220} withArrow
+        <Tooltip label={message} multiline w={220} withArrow zIndex={10000}
             events={{ hover: true, focus: true, touch: true }}>
             <ThemeIcon size={18} radius="xl" variant="light" color="red" className="py-field-error-icon">
                 <FiAlertCircle size={12} />

@@ -1,5 +1,4 @@
 import { Autocomplete, AutocompleteProps } from "@mantine/core";
-import { useEffect, useState } from "react";
 
 interface helper {
     onValueChange: (d: any, label: string) => void,
@@ -12,12 +11,9 @@ interface helper {
 
 const ServerLookup = (function MantineServerLookup(props: Omit<AutocompleteProps, 'renderOption'> & helper) {
 
-    const [displayValue, setDisplayValue] = useState<string>(props.value)
+    const displayValue = props.value || '';
     const options = props.data || [];
-    const { onValueChange, getOptionKey, getOptionValue, getOptionLabel, renderOption, ...o } = props;
-    useEffect(() => {
-        setDisplayValue(props.value);
-    }, [props.value]);
+    const { onValueChange, getOptionKey, getOptionValue, getOptionLabel, renderOption, clearable, ...o } = props as any;
 
     const optLabel = (option: any) => getOptionLabel ? getOptionLabel(option) : (getOptionValue(option) + '');
 
@@ -49,7 +45,6 @@ const ServerLookup = (function MantineServerLookup(props: Omit<AutocompleteProps
             const d = options.find((v: any) => {
                 return label == optLabel(v);
             });
-            setDisplayValue(label);
             if (d) {
                 props.onValueChange(d, label);
             } else {

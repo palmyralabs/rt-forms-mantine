@@ -1,5 +1,4 @@
 import { Autocomplete, AutocompleteProps, Button } from "@mantine/core";
-import { useEffect, useState } from "react";
 import { FiPlus } from "react-icons/fi";
 
 const ADD_VALUE = "__add__";
@@ -18,16 +17,12 @@ interface helper {
 
 const SmartLookup = (function SmartLookupInternal(props: Omit<AutocompleteProps, 'renderOption'> & helper) {
 
-    const [displayValue, setDisplayValue] = useState<string>(props.value);
+    const displayValue = props.value || '';
     const options = props.data || [];
     const {
         onValueChange, getOptionKey, getOptionValue, getOptionLabel, renderOption,
-        addText, addLabel, onAddClick, noOptionsLabel, ...o
-    } = props;
-
-    useEffect(() => {
-        setDisplayValue(props.value);
-    }, [props.value]);
+        addText, addLabel, onAddClick, noOptionsLabel, clearable, ...o
+    } = props as any;
 
     const optLabel = (option: any) => getOptionLabel ? getOptionLabel(option) : (getOptionValue(option) + '');
 
@@ -69,7 +64,6 @@ const SmartLookup = (function SmartLookupInternal(props: Omit<AutocompleteProps,
         onChange: (label: any) => {
             if (showAdd && label === addItem[0].label) return;
             const d = options.find((v: any) => label == optLabel(v));
-            setDisplayValue(label);
             if (d) {
                 onValueChange(d, label);
             } else if (props.onChange) {

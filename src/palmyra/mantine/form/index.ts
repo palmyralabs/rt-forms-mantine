@@ -2,7 +2,6 @@
 export * from './MantineCheckBox';
 export * from './MantineCurrencyField';
 export * from './SearchFilterField';
-export * from './LookupSelect';
 export * from './MantineSmartLookup';
 // export * from './MantineCheckBoxGroup';
 export * from './MantineDateInput';

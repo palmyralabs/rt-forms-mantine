@@ -11,6 +11,7 @@ import { SampleEditGrid } from './components/SampleEditGrid';
 import { SampleViewForm } from './components/SampleViewForm';
 import { SampleUpload } from './components/SampleUpload';
 import { SampleHierarchy } from './components/SampleHierarchy';
+import { SampleModalForm } from './components/SampleModalForm';
 
 function App() {
   const [tab, setTab] = useState<string | null>('grid');
@@ -34,6 +35,7 @@ function App() {
           <Container size="lg">
             <Tabs.List>
               <Tabs.Tab value="new">New Form</Tabs.Tab>
+              <Tabs.Tab value="modal">Modal Form</Tabs.Tab>
               <Tabs.Tab value="edit">Edit Form</Tabs.Tab>
               <Tabs.Tab value="view">View Form</Tabs.Tab>
               <Tabs.Tab value="grid">Data Grid</Tabs.Tab>
@@ -46,6 +48,7 @@ function App() {
 
         <Container size="lg" py="md">
           <Tabs.Panel value="new"><SampleNewForm /></Tabs.Panel>
+          <Tabs.Panel value="modal"><SampleModalForm /></Tabs.Panel>
           <Tabs.Panel value="edit"><SampleForm /></Tabs.Panel>
           <Tabs.Panel value="view"><SampleViewForm /></Tabs.Panel>
           <Tabs.Panel value="grid"><SampleGrid /></Tabs.Panel>
