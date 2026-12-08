@@ -17,6 +17,7 @@ interface IPaginationOptions {
     siblings?: number;
     boundaries?: number;
     jumpInterval?: number;
+    beforePageChange?: (page: number) => boolean;
     onPageChange?: (page: number) => void;
 }
 

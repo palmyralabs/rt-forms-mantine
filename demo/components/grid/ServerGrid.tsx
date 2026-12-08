@@ -177,10 +177,10 @@ const ServerGrid = () => {
             },
             filter: {
                 helper: { visible: true }, buttonPosition: 'top',
-                indicator: { color: 'green' ,showCount:true},
+                indicator: { color: 'green', showCount: true },
                 // onKeyDown: { onApplyFilter: 'Enter', onReset: 'Ctrl + x',disabled:true }
             },
-            quickSearch: { placeholder: 'Search name, email…' ,visible:true},
+            quickSearch: { placeholder: 'Search name, email…', visible: true },
         }
     }
 
@@ -260,7 +260,7 @@ const ServerGrid = () => {
                     setEvents((prev) => [e, ...prev].slice(0, 6));
                     coordinateFilters(e);
                 }}
-                
+
                 selectable="multi" idProperty="id"
                 defaultSelectBy={{ attribute: 'loginName', values: ['satish', 'adarsh'] }}
                 // isRowSelectable={(row: any) => selected.includes(row.id)}
@@ -276,8 +276,8 @@ const ServerGrid = () => {
                     </Group>
                 )}
                 groupBy={groupBy || undefined} groupCollapsible={false}
-               
-                 maxHeight="calc(82vh - 230px)"
+
+                maxHeight="calc(82vh - 230px)"
                 rowPinning={pinRows ? { bottom: topIds } : undefined}
                 onDataChange={(d: any[]) => { const ids = (d || []).slice(0, 2).map((r: any) => String(r.id)); setTopIds((prev) => prev.join() === ids.join() ? prev : ids); }}
                 // aggregations={{ phoneNumber: 'min' }} summaryLabel="Total"
@@ -286,13 +286,23 @@ const ServerGrid = () => {
                 DataGridControls={DataGridDefaultControls}
                 // DataGridPagination={MyPagination}
                 // paginationPosition="top" 
-                paginationOptions={{ pageSizePosition: 'left',variant:'default',
-                     keyboardNavigation: true, responsive: true, showGoTo: true, 
-                     withEdges:false,boundaries:1,siblings:1,
-                     onPageChange(page) {
-                         console.log(page,'page')
-                     },
-                     disableOnLoading: true}}
+                paginationOptions={{
+                    pageSizePosition: 'left', variant: 'default',
+                    keyboardNavigation: true, responsive: true, showGoTo: true,
+                    withEdges: false, boundaries: 1, siblings: 1,
+                    beforePageChange(page) {
+                        // const allow = window.confirm(`Load page ${page}?`);
+                        // console.log('beforePageChange', page, allow ? 'allowed' : 'blocked (no API call)');
+                        // return allow;   // block navigation
+                        if (page > 2) return false;           // restrict to first 10 pages
+                        return true;
+                    },
+                    onPageChange(page) {
+                        console.log(page, 'page')
+                    },
+
+                    disableOnLoading: true
+                }}
                 loadingOverlay
                 loader={<GridLoader />}
                 pageSize={[20, 30, 1000]}

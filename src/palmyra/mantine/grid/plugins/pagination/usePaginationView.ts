@@ -57,6 +57,7 @@ function usePaginationView(o: PaginationProps): IPaginationView | null {
         if (page1Based == 0) pageQuery.gotoPage(0);
         if (page1Based < 1 || page1Based > totalPages) return;
         if (target === (pageQuery.getPageNo?.() || 0)) return;
+        if (opts.beforePageChange && opts.beforePageChange(page1Based) === false) return;
         pageQuery.gotoPage(target);
         opts.onPageChange?.(page1Based);
     };
