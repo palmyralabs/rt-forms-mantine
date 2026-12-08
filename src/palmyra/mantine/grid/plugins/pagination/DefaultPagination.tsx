@@ -74,7 +74,7 @@ function DefaultPagination({ state }: { state: IPaginationView }) {
                 <Group gap="md" wrap="nowrap" className={controlsClass}>
                     {pageSizePosition === 'right' && sizeSelect}
                     {pagerGroup}
-                    {opts.showGoTo && tier === 'xl' && (
+                    {opts.showGoTo && (tier === 'xl' || tier === 'lg') && (
                         <Group gap={6} wrap="nowrap">
                             <Text size="xs" c="dimmed">Go to</Text>
                             <NumberInput size="xs" className="py-pagination-goto"

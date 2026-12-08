@@ -1,4 +1,4 @@
-import { ActionIcon, Group, Pagination, Text } from "@mantine/core";
+import { ActionIcon, Group, NumberInput, Pagination, Text } from "@mantine/core";
 import { FiChevronLeft, FiChevronRight } from "react-icons/fi";
 import { PageSizeSelect } from "./PageSizeSelect";
 import { IPaginationView } from "./types";
@@ -6,14 +6,18 @@ import { IPaginationView } from "./types";
 function SecondaryPagination({ state }: { state: IPaginationView }) {
     const {
         opts, loading, totalRecords, rowsPerPage, currentPage, totalPages, startRecord, endRecord,
-        pageSizeOptions, tier, kb, showSizeSelect, showRange, goto, onPageSizeChange, onKeyDown
+        pageSizeOptions, tier, kb, pageSizePosition, showSizeSelect, showRange, justify,
+        goInput, goto, onPageSizeChange, onGoChange, onKeyDown
     } = state;
 
     const isMini = tier === 'xs';
     const showWording = tier === 'xl';
     const secWithEdges = opts.withEdges ?? (tier === 'xl' || tier === 'lg');
     const secSiblings = opts.siblings ?? (tier === 'sm' ? 0 : 1);
+    const secRadius = (opts.radius as any) ?? 'xl';
     const showSecRange = showRange && (tier === 'xl' || tier === 'lg' || isMini);
+    const showGoTo = !!opts.showGoTo && (tier === 'xl' || tier === 'lg');
+    const sizeOnLeft = pageSizePosition !== 'right';
 
     const secSize = showSizeSelect ? (
         <Group gap={6} wrap="nowrap">
@@ -34,13 +38,13 @@ function SecondaryPagination({ state }: { state: IPaginationView }) {
     const secPill = isMini ? (
         <div className="py-pagination-pill">
             <Group gap={6} wrap="nowrap" align="center">
-                <ActionIcon variant="subtle" radius="xl" size="md" color="gray"
+                <ActionIcon variant="subtle" radius={secRadius} size="md" color="gray"
                     disabled={loading || currentPage <= 0}
                     onClick={() => goto(currentPage)} aria-label="Previous page">
                     <FiChevronLeft size={16} />
                 </ActionIcon>
                 <Text size="sm" fw={600} className="py-pagination-pill-label">{currentPage + 1}/{totalPages}</Text>
-                <ActionIcon variant="subtle" radius="xl" size="md" color="gray"
+                <ActionIcon variant="subtle" radius={secRadius} size="md" color="gray"
                     disabled={loading || currentPage + 1 >= totalPages}
                     onClick={() => goto(currentPage + 2)} aria-label="Next page">
                     <FiChevronRight size={16} />
@@ -55,7 +59,7 @@ function SecondaryPagination({ state }: { state: IPaginationView }) {
                 onChange={goto}
                 disabled={loading}
                 size={(opts.size as any) || 'sm'}
-                radius="xl"
+                radius={secRadius}
                 withControls={opts.withControls !== false}
                 withEdges={secWithEdges}
                 siblings={secSiblings}
@@ -63,18 +67,33 @@ function SecondaryPagination({ state }: { state: IPaginationView }) {
         </div>
     );
 
+    const goToNode = showGoTo ? (
+        <Group gap={6} wrap="nowrap">
+            <Text size="xs" c="dimmed">Go to</Text>
+            <NumberInput size="xs" className="py-pagination-goto"
+                min={1} max={totalPages} value={goInput}
+                onChange={onGoChange}
+                disabled={loading}
+                hideControls clampBehavior="strict" />
+        </Group>
+    ) : null;
+
     return (
         <div className="py-pagination-wrapper">
-            <Group justify="space-between" align="center" wrap="wrap" gap="sm" w="100%"
+            <Group justify={justify} align="center" wrap="wrap" gap="sm" w="100%"
                 className="py-pagination py-pagination-secondary"
                 tabIndex={kb ? 0 : undefined} onKeyDown={onKeyDown}>
                 <Group gap="xs" wrap="nowrap">
-                    {secSize}
-                    {showWording && secRange && <Text size="sm" c="dimmed">·</Text>}
+                    {sizeOnLeft && secSize}
+                    {sizeOnLeft && showWording && secRange && <Text size="sm" c="dimmed">·</Text>}
                     {!isMini && secRange}
                 </Group>
                 {isMini && secRange}
-                {secPill}
+                <Group gap="sm" wrap="nowrap">
+                    {!sizeOnLeft && secSize}
+                    {secPill}
+                    {goToNode}
+                </Group>
             </Group>
         </div>
     );

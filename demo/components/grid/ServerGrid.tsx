@@ -286,12 +286,13 @@ const ServerGrid = () => {
                 DataGridControls={DataGridDefaultControls}
                 // DataGridPagination={MyPagination}
                 // paginationPosition="top" 
-                paginationOptions={{ pageSizePosition: 'left',
+                paginationOptions={{ pageSizePosition: 'left',variant:'default',
                      keyboardNavigation: true, responsive: true, showGoTo: true, 
+                     withEdges:false,boundaries:1,siblings:1,
                      onPageChange(page) {
                          console.log(page,'page')
                      },
-                     disableOnLoading: true, jumpInterval:15}}
+                     disableOnLoading: true}}
                 loadingOverlay
                 loader={<GridLoader />}
                 pageSize={[20, 30, 1000]}
