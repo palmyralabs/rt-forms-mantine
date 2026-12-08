@@ -276,7 +276,8 @@ const ServerGrid = () => {
                     </Group>
                 )}
                 groupBy={groupBy || undefined} groupCollapsible={false}
-                stickyHeader={true} maxHeight="calc(82vh - 230px)"
+               
+                 maxHeight="calc(82vh - 230px)"
                 rowPinning={pinRows ? { bottom: topIds } : undefined}
                 onDataChange={(d: any[]) => { const ids = (d || []).slice(0, 2).map((r: any) => String(r.id)); setTopIds((prev) => prev.join() === ids.join() ? prev : ids); }}
                 // aggregations={{ phoneNumber: 'min' }} summaryLabel="Total"
@@ -285,12 +286,12 @@ const ServerGrid = () => {
                 DataGridControls={DataGridDefaultControls}
                 // DataGridPagination={MyPagination}
                 // paginationPosition="top" 
-                paginationOptions={{ pageSizePosition: 'right',
+                paginationOptions={{ pageSizePosition: 'left',
                      keyboardNavigation: true, responsive: true, showGoTo: true, 
                      onPageChange(page) {
                          console.log(page,'page')
                      },
-                     disableOnLoading: true, variant: 'default',jumpInterval:15}}
+                     disableOnLoading: true, jumpInterval:15}}
                 loadingOverlay
                 loader={<GridLoader />}
                 pageSize={[20, 30, 1000]}

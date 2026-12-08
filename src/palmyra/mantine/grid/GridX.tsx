@@ -7,6 +7,7 @@ import { ApiDataTable } from "./base/ApiDataTable";
 import './DataGrid.css';
 import { FilterForm } from "./plugins/filter/FilterForm";
 import { SelectablePagination } from "./plugins/pagination/SelectablePagination";
+import { IPagination } from "./plugins/pagination/types";
 import { buildFetchFailureStoreOptions } from "./util/buildFetchFailureHook";
 import { useFilterGroups, FilterCombiner, FilterEvent, IFilterGroupController } from "./base/useFilterGroups";
 import { IGridInlineEditProps } from "./base/useGridInlineEdit";
@@ -176,7 +177,7 @@ function GridX<ControlPropsType>(props: GridXProps<ControlPropsType>) {
         </div>
         {showTop && <Pagination {...pluginOptions} ref={paginationTopRef} />}
         <div className="py-data-grid-table">
-            <ApiDataTable {...props} quickSearch={props.quickSearch as any} storeOptions={storeOptions} onDataChange={onDataChange} ref={queryRef} tableRef={tableRef} />
+            <ApiDataTable {...props} stickyHeader={props.stickyHeader !== false} quickSearch={props.quickSearch as any} storeOptions={storeOptions} onDataChange={onDataChange} ref={queryRef} tableRef={tableRef} />
         </div>
         {showBottom && <Pagination {...pluginOptions} ref={paginationRef} />}
     </>

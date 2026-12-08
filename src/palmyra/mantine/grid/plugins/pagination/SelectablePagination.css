@@ -43,3 +43,47 @@
 .py-pagination-controls-inline {
     margin-left: 0;
 }
+
+.py-pagination-compact {
+    width: 100%;
+}
+
+.py-pagination .mantine-Pagination-control {
+    border-color: transparent;
+}
+
+.py-pagination-jump {
+    border-color: transparent;
+}
+
+.py-pagination:not(.py-pagination-secondary) .mantine-Pagination-control[data-active] {
+    background-color: var(--mantine-primary-color-light);
+    color: var(--mantine-primary-color-light-color);
+    border-color: transparent;
+}
+
+.py-pagination:not(.py-pagination-secondary) .mantine-Pagination-control[data-active]:hover {
+    background-color: var(--mantine-primary-color-light-hover);
+}
+
+.py-pagination-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 8px;
+    background-color: var(--mantine-color-gray-1);
+    border-radius: 999px;
+}
+
+[data-mantine-color-scheme='dark'] .py-pagination-pill {
+    background-color: var(--mantine-color-dark-6);
+}
+
+.py-pagination-pill-label {
+    padding: 0 4px;
+}
+
+.py-pagination-muted {
+    color: var(--mantine-color-dimmed);
+    font-weight: 400;
+}
