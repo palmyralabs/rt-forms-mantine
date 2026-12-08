@@ -72,40 +72,7 @@ const columns: ColumnDefinition[] = [
         sortable: true, width: '200px',
         queryOptions: { endPoint: 'api/palmyra/masterdata/userType', labelAttribute: 'userType' },
         lookupOptions: { idAttribute: 'id', labelAttribute: 'userType' }
-    },
-
-
-
-     {
-        attribute: 'loginName', label: 'loginName', type: 'string', searchable: true,
-        sortable: true, width: '220px', quickSearch: true,
-    },
-    { attribute: 'phoneNumber', label: 'Phone Number', type: 'string', searchable: true, sortable: true, width: '200px' },
-    { attribute: 'email', label: 'Email', type: 'string', width: '240px' },
-    {
-        attribute: 'dob', label: 'Date of Birth', type: 'date', searchable: true,
-        sortable: true, width: '200px', serverPattern: 'YYYY-MM-DD', displayPattern: 'DD-MM-YYYY',
-    },
-     {
-        attribute: 'loginName', label: 'loginName', type: 'string', searchable: true,
-        sortable: true, width: '220px', quickSearch: true,
-    },
-    { attribute: 'phoneNumber', label: 'Phone Number', type: 'string', searchable: true, sortable: true, width: '200px' },
-    { attribute: 'email', label: 'Email', type: 'string', width: '240px' },
-    {
-        attribute: 'dob', label: 'Date of Birth', type: 'date', searchable: true,
-        sortable: true, width: '200px', serverPattern: 'YYYY-MM-DD', displayPattern: 'DD-MM-YYYY',
-    },
-     {
-        attribute: 'loginName', label: 'loginName', type: 'string', searchable: true,
-        sortable: true, width: '220px', quickSearch: true,
-    },
-    { attribute: 'phoneNumber', label: 'Phone Number', type: 'string', searchable: true, sortable: true, width: '200px' },
-    { attribute: 'email', label: 'Email', type: 'string', width: '240px' },
-    {
-        attribute: 'dob', label: 'Date of Birth', type: 'date', searchable: true,
-        sortable: true, width: '200px', serverPattern: 'YYYY-MM-DD', displayPattern: 'DD-MM-YYYY',
-    },
+    }
 ]
 
 const GRID_ENDPOINTS = ['api/palmyra/userManagement', 'api/palmyra/masterdata/project',
@@ -323,7 +290,7 @@ const ServerGrid = () => {
                      onPageChange(page) {
                          console.log(page,'page')
                      },
-                     disableOnLoading: true, variant: 'secondary',jumpInterval:15}}
+                     disableOnLoading: true, variant: 'default',jumpInterval:15}}
                 loadingOverlay
                 loader={<GridLoader />}
                 pageSize={[20, 30, 1000]}

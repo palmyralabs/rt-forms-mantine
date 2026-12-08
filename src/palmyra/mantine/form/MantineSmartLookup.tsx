@@ -16,6 +16,16 @@ import { ISmartLookupDefinition } from "./smartLookupTypes";
 import { getErrorAdornment, getFieldLabel, useErrorVariant } from "./util";
 import { SmartLookup } from "./SmartLookup";
 
+const SMART_LOOKUP_OMIT = [
+    'renderAddForm', 'allowAdd', 'display', 'addLabel', 'addTitle', 'createEndPoint',
+    'getCreatePayload', 'onSave', 'getCreatedRecord', 'createLabel', 'cancelLabel',
+    'onSaveSuccess', 'onSaveFailure', 'onCreateSuccess', 'onCreateError', 'transformResult',
+    'labelInfo', 'getOptionLabel', 'getOptionValue', 'getOptionKey', 'renderOption',
+    'noOptionsLabel', 'queryOptions', 'lookupOptions', 'fetchDefault', 'defaultParams',
+    'initParams', 'colspan', 'customContainerClass', 'customFieldClass', 'customLabelClass',
+    'customLabel'
+];
+
 function MantineSmartLookup(
     props: ISmartLookupDefinition &
         Omit<AutocompleteProps, "defaultValue" | "ref" | "onChange"> & {
@@ -205,11 +215,17 @@ function MantineSmartLookup(
     const errorVariant = useErrorVariant(props);
     const errAdorn = getErrorAdornment(errorVariant, error, rightSectionIcon);
 
+    const cleanFieldProps = () => {
+        const fp: any = { ...getFieldProps() };
+        SMART_LOOKUP_OMIT.forEach((k) => delete fp[k]);
+        return fp;
+    };
+
     const lookupEl = (
         <SmartLookup
             readOnly={props.readOnly}
             rightSection={errAdorn.rightSection}
-            {...getFieldProps()}
+            {...cleanFieldProps()}
             value={label}
             getOptionKey={getOptionKey}
             getOptionValue={getOptionValue}

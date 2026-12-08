@@ -305,7 +305,7 @@ const FilterForm = (o: FilterOptions) => {
             </div>
             <div className="py-filter-button-right">
                 <Button
-                    className="py-reset-button"
+                    className={`py-reset-button${!canAct ? ' py-reset-button-disabled' : ''}`}
                     onClick={reset}
                     disabled={!canAct}
                     leftSection={<TbRefresh size={14} />}
@@ -314,7 +314,7 @@ const FilterForm = (o: FilterOptions) => {
                 </Button>
 
                 <Button
-                    className="py-filter-button"
+                    className={`py-filter-button${!canAct ? ' py-filter-button-disabled' : ''}`}
                     onClick={assignFilter}
                     disabled={!canAct}
                     leftSection={<TbFilterShare size={14} />}

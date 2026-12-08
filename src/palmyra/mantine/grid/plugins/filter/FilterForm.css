@@ -37,6 +37,34 @@
     align-items: center;
     gap: 5px;
     text-transform: none !important;
+    cursor: pointer;
+}
+
+.py-reset-button {
+    --button-bg: #696d7734;
+    --button-hover: #696d7749;
+    color: #070708;
+}
+
+.py-reset-button:hover {
+    color: #070708;
+}
+
+.py-reset-button-disabled:hover {
+    /* background-color: ; */
+     color: #07070858;
+}
+
+.py-reset-button-disabled {
+    /* background-color: ; */
+      color: #07070858;
+}
+
+[data-mantine-color-scheme='dark'] .py-reset-button {
+    --button-bg: var(--mantine-color-dark-6);
+    --button-hover: var(--mantine-color-dark-5);
+    --button-color: var(--mantine-color-gray-3);
+    --button-bd: 1px solid var(--mantine-color-dark-4);
 }
 
 
@@ -406,6 +434,17 @@
 .py-filter-button {
     font-size: 12px;
     font-weight: 600;
+}
+
+.py-reset-button-disabled,
+.py-filter-button-disabled,
+.py-reset-button:disabled,
+.py-filter-button:disabled,
+.py-reset-button[data-disabled],
+.py-filter-button[data-disabled] {
+    opacity: 0.55;
+    cursor: not-allowed;
+    box-shadow: none;
 }
 
 @media (max-width: 600px) {
