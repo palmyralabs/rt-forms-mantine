@@ -1,4 +1,4 @@
-import { c as e, s as t, t as n, v as ee, y as te } from "../../../chunks/fi.js";
+import { b as e, l as t, t as n, u as ee, x as te } from "../../../chunks/fi.js";
 import { GridX as r } from "./GridX.js";
 import '../../../assets/EditableGrid.css';/* empty css                           */
 import { ActionIcon as i, Badge as a, Button as o, Group as s, Popover as c, ScrollArea as ne, Table as l, Text as u, Tooltip as d, UnstyledButton as re } from "@mantine/core";
@@ -140,7 +140,7 @@ function v(v) {
 						"aria-label": "Redo",
 						disabled: !I.canRedo || B,
 						onClick: J,
-						children: /* @__PURE__ */ h(e, { size: 14 })
+						children: /* @__PURE__ */ h(ee, { size: 14 })
 					})
 				})]
 			}),
@@ -155,7 +155,7 @@ function v(v) {
 			/* @__PURE__ */ h(o, {
 				size: "xs",
 				variant: "default",
-				leftSection: /* @__PURE__ */ h(ee, { size: 14 }),
+				leftSection: /* @__PURE__ */ h(e, { size: 14 }),
 				disabled: !W || B,
 				onClick: K,
 				children: C

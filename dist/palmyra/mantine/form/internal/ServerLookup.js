@@ -1,37 +1,32 @@
 import { Autocomplete as e } from "@mantine/core";
-import { useEffect as t, useState as n } from "react";
-import { jsx as r } from "react/jsx-runtime";
+import { jsx as t } from "react/jsx-runtime";
 //#region src/palmyra/mantine/form/internal/ServerLookup.tsx
-var i = (function(i) {
-	let [a, o] = n(i.value), s = i.data || [], { onValueChange: c, getOptionKey: l, getOptionValue: u, getOptionLabel: d, renderOption: f, ...p } = i;
-	t(() => {
-		o(i.value);
-	}, [i.value]);
-	let m = (e) => d ? d(e) : u(e) + "", h = !s || s.length === 0, g = typeof i.noOptionsLabel == "function" ? i.noOptionsLabel(a) : i.noOptionsLabel || "--No options available--", _ = {}, v = h ? [{
-		label: g,
+var n = (function(n) {
+	let r = n.value || "", i = n.data || [], { onValueChange: a, getOptionKey: o, getOptionValue: s, getOptionLabel: c, renderOption: l, clearable: u, ...d } = n, f = (e) => c ? c(e) : s(e) + "", p = !i || i.length === 0, m = typeof n.noOptionsLabel == "function" ? n.noOptionsLabel(r) : n.noOptionsLabel || "--No options available--", h = {}, g = p ? [{
+		label: m,
 		value: "__empty__",
-		inputValue: a,
-		disabled: !f
-	}] : s.map((e) => {
-		let t = l(e) + "";
-		return _[t] = e, {
-			label: m(e),
+		inputValue: r,
+		disabled: !l
+	}] : i.map((e) => {
+		let t = o(e) + "";
+		return h[t] = e, {
+			label: f(e),
 			value: t,
 			disabled: e?.disabled || !1
 		};
-	}), y = { onChange: (e) => {
-		let t = s.find((t) => e == m(t));
-		o(e), t ? i.onValueChange(t, e) : i.onChange && i.onChange(e);
-	} }, b = f ? (e) => _[e.option.value] ? f(_[e.option.value], e.option) : e.option.label : void 0;
-	return /* @__PURE__ */ r(e, {
-		...p,
+	}), _ = { onChange: (e) => {
+		let t = i.find((t) => e == f(t));
+		t ? n.onValueChange(t, e) : n.onChange && n.onChange(e);
+	} }, v = l ? (e) => h[e.option.value] ? l(h[e.option.value], e.option) : e.option.label : void 0;
+	return /* @__PURE__ */ t(e, {
+		...d,
 		filter: ({ options: e }) => e,
-		data: v,
-		renderOption: b,
-		dropdownOpened: i.dropdownOpened,
-		value: a,
-		...y
+		data: g,
+		renderOption: v,
+		dropdownOpened: n.dropdownOpened,
+		value: r,
+		..._
 	});
 });
 //#endregion
-export { i as ServerLookup };
+export { n as ServerLookup };

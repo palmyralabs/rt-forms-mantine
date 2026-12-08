@@ -1,54 +1,49 @@
-import { _ as e } from "../../../chunks/fi.js";
+import { y as e } from "../../../chunks/fi.js";
 import { Autocomplete as t, Button as n } from "@mantine/core";
-import { useEffect as r, useState as i } from "react";
-import { jsx as a } from "react/jsx-runtime";
+import { jsx as r } from "react/jsx-runtime";
 //#region src/palmyra/mantine/form/SmartLookup.tsx
-var o = "__add__", s = (function(s) {
-	let [c, l] = i(s.value), u = s.data || [], { onValueChange: d, getOptionKey: f, getOptionValue: p, getOptionLabel: m, renderOption: h, addText: g, addLabel: _, onAddClick: v, noOptionsLabel: y, ...b } = s;
-	r(() => {
-		l(s.value);
-	}, [s.value]);
-	let x = (e) => m ? m(e) : p(e) + "", S = !u || u.length === 0, C = typeof y == "function" ? y(c) : y || "--No options available--", w = {}, T = !!g && u.some((e) => x(e) === g), E = !!g && !T, D = E ? [{
-		label: _ || `Add "${g}"`,
-		value: o,
+var i = "__add__", a = (function(a) {
+	let o = a.value || "", s = a.data || [], { onValueChange: c, getOptionKey: l, getOptionValue: u, getOptionLabel: d, renderOption: f, addText: p, addLabel: m, onAddClick: h, noOptionsLabel: g, clearable: _, ...v } = a, y = (e) => d ? d(e) : u(e) + "", b = !s || s.length === 0, x = typeof g == "function" ? g(o) : g || "--No options available--", S = {}, C = !!p && s.some((e) => y(e) === p), w = !!p && !C, T = w ? [{
+		label: m || `Add "${p}"`,
+		value: i,
 		disabled: !1
-	}] : [], O = u.map((e) => {
-		let t = f(e) + "";
-		return w[t] = e, {
-			label: x(e),
+	}] : [], E = s.map((e) => {
+		let t = l(e) + "";
+		return S[t] = e, {
+			label: y(e),
 			value: t,
 			disabled: e?.disabled || !1
 		};
-	}), k = S && !E ? [{
-		label: C,
+	}), D = b && !w ? [{
+		label: x,
 		value: "__empty__",
-		inputValue: c,
-		disabled: !h
-	}] : [...O, ...D], A = {
+		inputValue: o,
+		disabled: !f
+	}] : [...E, ...T], O = {
 		onChange: (e) => {
-			if (E && e === D[0].label) return;
-			let t = u.find((t) => e == x(t));
-			l(e), t ? d(t, e) : s.onChange && s.onChange(e);
+			if (w && e === T[0].label) return;
+			let t = s.find((t) => e == y(t));
+			t ? c(t, e) : a.onChange && a.onChange(e);
 		},
 		onOptionSubmit: (e) => {
-			e === o && v && v(g || "");
+			e === i && h && h(p || "");
 		}
-	}, j = (t) => t.option.value === o ? /* @__PURE__ */ a(n, {
+	}, k = (t) => t.option.value === i ? /* @__PURE__ */ r(n, {
 		variant: "light",
 		size: "xs",
 		fullWidth: !0,
-		leftSection: /* @__PURE__ */ a(e, { size: 14 }),
+		leftSection: /* @__PURE__ */ r(e, { size: 14 }),
 		children: t.option.label
-	}) : h && w[t.option.value] ? h(w[t.option.value], t.option) : t.option.label;
-	return /* @__PURE__ */ a(t, {
-		...b,
+	}) : f && S[t.option.value] ? f(S[t.option.value], t.option) : t.option.label;
+	return /* @__PURE__ */ r(t, {
+		...v,
 		filter: ({ options: e }) => e,
-		data: k,
-		renderOption: j,
-		dropdownOpened: s.dropdownOpened,
-		value: c,
-		...A
+		data: D,
+		renderOption: k,
+		dropdownOpened: a.dropdownOpened,
+		value: o,
+		...O
 	});
 });
 //#endregion
-export { s as SmartLookup };
+export { a as SmartLookup };

@@ -1,5 +1,5 @@
 import { t as e } from "./tusUploadService.js";
-import { S as t, d as n, f as r, g as i, x as a } from "./fi.js";
+import { C as t, m as n, p as r, v as i, w as a } from "./fi.js";
 import { n as o, t as s } from "./bi.js";
 import { n as c } from "./io.js";
 import { ActionIcon as l, Badge as u, Box as d, Button as f, Group as p, LoadingOverlay as m, Modal as h, OptionalPortal as ee, Progress as te, Stack as g, Text as _, ThemeIcon as v, Tooltip as ne, createSafeContext as y, createVarsResolver as b, factory as x, getDefaultZIndex as S, getRadius as C, isElement as w, rem as re, useProps as ie, useResolvedStylesApi as ae, useStyles as oe } from "@mantine/core";
@@ -1038,10 +1038,10 @@ var wt = Q, Tt = [
 	return `${(e / 1024 ** n).toFixed(n === 0 ? 0 : 1)} ${t[n]}`;
 }, Ot = (e, t = 20) => {
 	let i = e.split(".").pop()?.toLowerCase() ?? "";
-	return i === "pdf" ? /* @__PURE__ */ N(n, {
+	return i === "pdf" ? /* @__PURE__ */ N(r, {
 		size: t,
 		color: "var(--mantine-color-red-6)"
-	}) : i === "docx" || i === "doc" ? /* @__PURE__ */ N(r, {
+	}) : i === "docx" || i === "doc" ? /* @__PURE__ */ N(n, {
 		size: t,
 		color: "var(--mantine-color-blue-6)"
 	}) : [
@@ -1052,7 +1052,7 @@ var wt = Q, Tt = [
 	].includes(i) ? /* @__PURE__ */ N(o, {
 		size: t,
 		color: "var(--mantine-color-green-6)"
-	}) : /* @__PURE__ */ N(n, {
+	}) : /* @__PURE__ */ N(r, {
 		size: t,
 		color: "var(--mantine-color-gray-6)"
 	});
@@ -1309,13 +1309,13 @@ var wt = Q, Tt = [
 				children: [/* @__PURE__ */ N(f, {
 					variant: "default",
 					size: m === "compact" ? "xs" : "sm",
-					leftSection: /* @__PURE__ */ N(a, { size: 14 }),
+					leftSection: /* @__PURE__ */ N(t, { size: 14 }),
 					onClick: K,
 					children: m === "compact" ? "Clear" : "Remove All"
 				}), /* @__PURE__ */ N(f, {
 					size: m === "compact" ? "xs" : "sm",
 					loading: z,
-					leftSection: /* @__PURE__ */ N(t, { size: 14 }),
+					leftSection: /* @__PURE__ */ N(a, { size: 14 }),
 					onClick: () => q(I),
 					children: z ? "Uploading…" : "Upload"
 				})]

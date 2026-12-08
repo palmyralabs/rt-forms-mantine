@@ -1,4 +1,4 @@
-import { c as e, l as t, s as n, t as r, v as i, y as a } from "../../../chunks/fi.js";
+import { b as e, d as t, l as n, t as r, u as i, x as a } from "../../../chunks/fi.js";
 import '../../../assets/EditableGrid.css';/* empty css                           */
 import { ActionIcon as o, Badge as s, Button as c, Group as l, Indicator as u, Popover as d, ScrollArea as f, Stack as p, Table as m, Text as h, Tooltip as g } from "@mantine/core";
 import { useCallback as _, useRef as v, useState as y } from "react";
@@ -130,7 +130,7 @@ function T(_) {
 						"aria-label": "Redo",
 						disabled: !v.canRedo || v.saving,
 						onClick: v.redo,
-						children: /* @__PURE__ */ x(e, { size: 14 })
+						children: /* @__PURE__ */ x(i, { size: 14 })
 					})
 				})]
 			}),
@@ -145,7 +145,7 @@ function T(_) {
 			/* @__PURE__ */ x(c, {
 				size: "xs",
 				variant: "default",
-				leftSection: /* @__PURE__ */ x(i, { size: 14 }),
+				leftSection: /* @__PURE__ */ x(e, { size: 14 }),
 				disabled: !E || v.saving,
 				onClick: v.discard,
 				children: _.discardLabel || "Discard"

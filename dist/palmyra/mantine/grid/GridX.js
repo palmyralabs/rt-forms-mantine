@@ -88,6 +88,7 @@ function m(m) {
 			className: "py-data-grid-table",
 			children: /* @__PURE__ */ f(e, {
 				...m,
+				stickyHeader: m.stickyHeader !== !1,
 				quickSearch: m.quickSearch,
 				storeOptions: j,
 				onDataChange: E,

@@ -1,4 +1,4 @@
-import { _ as e, b as t, h as n, i as r, m as i, o as a, r as o, u as s, x as c } from "../../../chunks/fi.js";
+import { C as e, S as t, _ as n, f as r, g as i, i as a, o, r as s, y as c } from "../../../chunks/fi.js";
 import { childrenOf as l, collectIds as u, findNode as d, findParent as f, indexOfChild as ee, insertNode as p, isDescendant as m, removeNode as te, setChildren as ne, toId as re, updateNode as ie } from "./treeUtils.js";
 import { ActionIcon as h, Button as ae, Checkbox as oe, Loader as se, Text as ce, TextInput as g } from "@mantine/core";
 import { useEffect as le, useImperativeHandle as ue, useMemo as de, useRef as fe, useState as _ } from "react";
@@ -171,16 +171,16 @@ var b = (b) => {
 			color: "teal",
 			onMouseDown: (e) => e.preventDefault(),
 			onClick: $,
-			children: /* @__PURE__ */ v(o, { size: 12 })
+			children: /* @__PURE__ */ v(s, { size: 12 })
 		}),
 		"data-parent": e ?? "root"
 	}), Ke = (t, n) => {
-		let i = O(t), o = Ae(t), l = Ie(i), u = F.has(i), d = Ce.has(i), f = z === i, ee = {
+		let i = O(t), s = Ae(t), l = Ie(i), u = F.has(i), d = Ce.has(i), f = z === i, ee = {
 			id: i,
 			depth: n,
 			expanded: l,
 			selected: u,
-			hasChildren: o,
+			hasChildren: s,
 			loading: d
 		}, p = ["py-hmap-node"];
 		u && p.push("py-hmap-node-selected"), G === i && p.push("py-hmap-node-dragging"), Z && Q.size && !Q.has(i) && p.push("py-hmap-node-dim"), q && q.id === i && p.push("py-hmap-drop-" + q.pos);
@@ -212,7 +212,7 @@ var b = (b) => {
 			},
 			onClick: () => !f && Le(t),
 			children: [
-				o && (d ? /* @__PURE__ */ v(se, { size: 13 }) : /* @__PURE__ */ v(h, {
+				s && (d ? /* @__PURE__ */ v(se, { size: 13 }) : /* @__PURE__ */ v(h, {
 					variant: "subtle",
 					color: "gray",
 					size: "xs",
@@ -220,7 +220,7 @@ var b = (b) => {
 						e.stopPropagation(), Me(t);
 					},
 					"aria-label": l ? "Collapse" : "Expand",
-					children: v(l ? r : a, { size: 13 })
+					children: v(l ? a : o, { size: 13 })
 				})),
 				w === "multiple" && !f && !b.renderNode && /* @__PURE__ */ v(oe, {
 					size: "xs",
@@ -243,7 +243,7 @@ var b = (b) => {
 							onClick: (e) => {
 								e.stopPropagation(), Be(i);
 							},
-							children: /* @__PURE__ */ v(e, { size: 12 })
+							children: /* @__PURE__ */ v(c, { size: 12 })
 						}),
 						me && /* @__PURE__ */ v(h, {
 							variant: "subtle",
@@ -253,7 +253,7 @@ var b = (b) => {
 							onClick: (e) => {
 								e.stopPropagation(), Re(t);
 							},
-							children: /* @__PURE__ */ v(s, { size: 12 })
+							children: /* @__PURE__ */ v(r, { size: 12 })
 						}),
 						he && /* @__PURE__ */ v(h, {
 							variant: "subtle",
@@ -263,7 +263,7 @@ var b = (b) => {
 							onClick: (e) => {
 								e.stopPropagation(), Ve(t);
 							},
-							children: /* @__PURE__ */ v(c, { size: 12 })
+							children: /* @__PURE__ */ v(e, { size: 12 })
 						})
 					]
 				})
@@ -307,7 +307,7 @@ var b = (b) => {
 				E && /* @__PURE__ */ v(ae, {
 					size: "xs",
 					variant: "light",
-					leftSection: /* @__PURE__ */ v(e, { size: 14 }),
+					leftSection: /* @__PURE__ */ v(c, { size: 14 }),
 					onClick: () => Be(null),
 					children: "Add root"
 				})

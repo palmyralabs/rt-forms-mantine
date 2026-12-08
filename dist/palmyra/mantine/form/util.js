@@ -1,4 +1,4 @@
-import { p as e, t } from "../../../chunks/fi.js";
+import { h as e, t } from "../../../chunks/fi.js";
 import { Group as n, ThemeIcon as r, Tooltip as i } from "@mantine/core";
 import { FormManagerContext as a } from "@palmyralabs/rt-forms";
 import { useContext as o } from "react";
@@ -16,6 +16,7 @@ var u = (t) => {
 			multiline: !0,
 			w: 220,
 			withArrow: !0,
+			zIndex: 1e4,
 			events: {
 				hover: !0,
 				focus: !0,
@@ -59,6 +60,7 @@ var u = (t) => {
 		multiline: !0,
 		w: 220,
 		withArrow: !0,
+		zIndex: 1e4,
 		events: {
 			hover: !0,
 			focus: !0,

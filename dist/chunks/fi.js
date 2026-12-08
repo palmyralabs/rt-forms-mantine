@@ -548,7 +548,11 @@ function v(t) {
 		},
 		child: [{
 			tag: "polyline",
-			attr: { points: "9 18 15 12 9 6" },
+			attr: { points: "13 17 18 12 13 7" },
+			child: []
+		}, {
+			tag: "polyline",
+			attr: { points: "6 17 11 12 6 7" },
 			child: []
 		}]
 	})(t);
@@ -566,7 +570,11 @@ function y(t) {
 		},
 		child: [{
 			tag: "polyline",
-			attr: { points: "15 18 9 12 15 6" },
+			attr: { points: "11 17 6 12 11 7" },
+			child: []
+		}, {
+			tag: "polyline",
+			attr: { points: "18 17 13 12 18 7" },
 			child: []
 		}]
 	})(t);
@@ -584,7 +592,7 @@ function b(t) {
 		},
 		child: [{
 			tag: "polyline",
-			attr: { points: "6 9 12 15 18 9" },
+			attr: { points: "9 18 15 12 9 6" },
 			child: []
 		}]
 	})(t);
@@ -602,12 +610,48 @@ function x(t) {
 		},
 		child: [{
 			tag: "polyline",
-			attr: { points: "20 6 9 17 4 12" },
+			attr: { points: "15 18 9 12 15 6" },
 			child: []
 		}]
 	})(t);
 }
 function S(t) {
+	return e({
+		tag: "svg",
+		attr: {
+			viewBox: "0 0 24 24",
+			fill: "none",
+			stroke: "currentColor",
+			strokeWidth: "2",
+			strokeLinecap: "round",
+			strokeLinejoin: "round"
+		},
+		child: [{
+			tag: "polyline",
+			attr: { points: "6 9 12 15 18 9" },
+			child: []
+		}]
+	})(t);
+}
+function C(t) {
+	return e({
+		tag: "svg",
+		attr: {
+			viewBox: "0 0 24 24",
+			fill: "none",
+			stroke: "currentColor",
+			strokeWidth: "2",
+			strokeLinecap: "round",
+			strokeLinejoin: "round"
+		},
+		child: [{
+			tag: "polyline",
+			attr: { points: "20 6 9 17 4 12" },
+			child: []
+		}]
+	})(t);
+}
+function w(t) {
 	return e({
 		tag: "svg",
 		attr: {
@@ -647,7 +691,7 @@ function S(t) {
 		]
 	})(t);
 }
-function C(t) {
+function T(t) {
 	return e({
 		tag: "svg",
 		attr: {
@@ -692,4 +736,4 @@ function C(t) {
 	})(t);
 }
 //#endregion
-export { t as C, n as S, s as _, y as a, i as b, g as c, f as d, p as f, c as g, l as h, b as i, m as l, u as m, S as n, v as o, d as p, x as r, _ as s, C as t, h as u, o as v, r as x, a as y };
+export { r as C, i as S, t as T, l as _, x as a, o as b, v as c, m as d, h as f, u as g, d as h, S as i, _ as l, p as m, w as n, b as o, f as p, C as r, y as s, T as t, g as u, c as v, n as w, a as x, s as y };
