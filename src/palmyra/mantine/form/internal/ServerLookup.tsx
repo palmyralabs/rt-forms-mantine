@@ -60,6 +60,7 @@ const ServerLookup = (function MantineServerLookup(props: Omit<AutocompleteProps
 
     return <Autocomplete
         {...o}
+        comboboxProps={{ withinPortal: true, zIndex: 10000, ...(o as any).comboboxProps }}
         filter={({ options }) => options}
         data={data}
         renderOption={optionRenderer}

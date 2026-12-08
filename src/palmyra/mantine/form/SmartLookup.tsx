@@ -78,8 +78,8 @@ const SmartLookup = (function SmartLookupInternal(props: Omit<AutocompleteProps,
     const optionRenderer = (input: any) => {
         if (input.option.value === ADD_VALUE) {
             return (
-                  <Button variant="light" size="xs" fullWidth leftSection={<FiPlus size={14} />}>
-                  {input.option.label}
+                <Button variant="light" size="xs" fullWidth leftSection={<FiPlus size={14} />}>
+                    {input.option.label}
                 </Button>
             );
         }
@@ -90,6 +90,7 @@ const SmartLookup = (function SmartLookupInternal(props: Omit<AutocompleteProps,
 
     return <Autocomplete
         {...o}
+        comboboxProps={{ withinPortal: true, zIndex: 10000, ...(o as any).comboboxProps }}
         filter={({ options }) => options}
         data={data}
         renderOption={optionRenderer}

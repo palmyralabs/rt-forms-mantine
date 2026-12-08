@@ -3,7 +3,7 @@ import { ISaveForm, PalmyraNewForm } from "@palmyralabs/rt-forms";
 import { Button, Group, Modal, SimpleGrid, Stack, Text } from "@mantine/core";
 import { useMemo, useRef, useState } from "react";
 import {
-    MantineNumberField, MantineSelect, MantineTextArea, MantineTextField
+    MantineNumberField, MantineSelect, MantineServerLookup, MantineTextArea, MantineTextField
 } from "../../src/main";
 import { DemoShell } from "./DemoShell";
 import { DemoSection } from "./DemoSection";
@@ -11,6 +11,7 @@ import { DemoSection } from "./DemoSection";
 const SampleModalForm = () => {
     const [opened, setOpened] = useState(false);
     const [baseUrl] = useState("/api/palmyra");
+    const lookupEndPoint = "/userManagement";
     const storeFactory = useMemo(() => new PalmyraStoreFactory({ baseUrl }), [baseUrl]);
     const formRef = useRef<ISaveForm>(null);
 
@@ -41,6 +42,9 @@ const SampleModalForm = () => {
                             <MantineNumberField attribute="population" label="Population" required />
                             <MantineSelect attribute="state" label="State" required clearable
                                 options={{ 1: 'Tamil Nadu', 2: 'Kerala', 3: 'Maharastra', 4: 'Karnataka' }} />
+                            <MantineServerLookup attribute="userLookup" label="User (ServerLookup)" required clearable
+                                lookupOptions={{ labelAttribute: 'email', idAttribute: 'id' }}
+                                queryOptions={{ endPoint: lookupEndPoint as any, labelAttribute: 'email', idAttribute: 'id' }} />
                             <MantineTextArea attribute="area" label="About" placeholder="Short description"
                                 required autosize minRows={2} maxRows={6} />
                         </SimpleGrid>
