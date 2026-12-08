@@ -11,6 +11,7 @@
   overflow-x: auto;
   max-width: 100%;
   width: 100%;
+  position: relative;
 }
 
 
@@ -52,8 +53,13 @@
 .py-grid-footer {
   justify-content: right;
   margin-left: auto;
-  position: relative;
-  margin-top: 10px;
+  position: sticky;
+  bottom: 0;
+  z-index: 3;
+}
+
+.py-grid-footer .py-grid-footer-cell {
+  background-color: rgb(248, 248, 248);
 }
 
 .py-grid-data-row-even {
@@ -72,6 +78,11 @@
 .py-grid-header,
 .py-grid-footer {
   background-color: rgba(248, 248, 248);
+}
+
+.py-grid-header .py-baseGrid-header-cell {
+  background-color: rgb(248, 248, 248);
+  z-index: 3;
 }
 
 .py-grid-data-cell-type-number {

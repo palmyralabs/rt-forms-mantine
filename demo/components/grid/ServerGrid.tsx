@@ -293,6 +293,7 @@ const ServerGrid = () => {
                     setEvents((prev) => [e, ...prev].slice(0, 6));
                     coordinateFilters(e);
                 }}
+                
                 selectable="multi" idProperty="id"
                 defaultSelectBy={{ attribute: 'loginName', values: ['satish', 'adarsh'] }}
                 // isRowSelectable={(row: any) => selected.includes(row.id)}
@@ -308,7 +309,7 @@ const ServerGrid = () => {
                     </Group>
                 )}
                 groupBy={groupBy || undefined} groupCollapsible={false}
-                stickyHeader
+                stickyHeader={true} maxHeight="calc(82vh - 230px)"
                 rowPinning={pinRows ? { bottom: topIds } : undefined}
                 onDataChange={(d: any[]) => { const ids = (d || []).slice(0, 2).map((r: any) => String(r.id)); setTopIds((prev) => prev.join() === ids.join() ? prev : ids); }}
                 // aggregations={{ phoneNumber: 'min' }} summaryLabel="Total"
@@ -317,7 +318,12 @@ const ServerGrid = () => {
                 DataGridControls={DataGridDefaultControls}
                 // DataGridPagination={MyPagination}
                 // paginationPosition="top" 
-                paginationOptions={{ pageSizePosition: 'right', keyboardNavigation: true, responsive: true, showGoTo: false, disableOnLoading: true, variant: 'default' }}
+                paginationOptions={{ pageSizePosition: 'right',
+                     keyboardNavigation: true, responsive: true, showGoTo: true, 
+                     onPageChange(page) {
+                         console.log(page,'page')
+                     },
+                     disableOnLoading: true, variant: 'secondary',jumpInterval:15}}
                 loadingOverlay
                 loader={<GridLoader />}
                 pageSize={[20, 30, 1000]}

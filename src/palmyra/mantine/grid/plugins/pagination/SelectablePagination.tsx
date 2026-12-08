@@ -2,8 +2,8 @@ import { ActionIcon, Group, NumberInput, Pagination, Select, Text } from "@manti
 import { useViewportSize } from "@mantine/hooks";
 import { DataGridPluginOptions } from "@palmyralabs/rt-forms";
 import { delayGenerator } from "@palmyralabs/ts-utils";
-import { RefObject, useCallback, useImperativeHandle, useState } from "react";
-import { FiChevronLeft, FiChevronRight } from "react-icons/fi";
+import { RefObject, useCallback, useImperativeHandle, useRef, useState } from "react";
+import { FiChevronLeft, FiChevronRight, FiChevronsLeft, FiChevronsRight } from "react-icons/fi";
 import './SelectablePagination.css';
 
 interface IPaginationOptions {
@@ -24,6 +24,8 @@ interface IPaginationOptions {
     withControls?: boolean;
     siblings?: number;
     boundaries?: number;
+    jumpInterval?: number;
+    onPageChange?: (page: number) => void;
 }
 
 function SelectablePagination(o: DataGridPluginOptions & { ref?: RefObject<{ refresh: () => void }> }) {
@@ -32,6 +34,7 @@ function SelectablePagination(o: DataGridPluginOptions & { ref?: RefObject<{ ref
     const pageQuery: any = o.queryRef?.current;
     const [, setCount] = useState<number>(0);
     const [goInput, setGoInput] = useState<string | number>('');
+    const goInputRef = useRef<string | number>('');
     const { width } = useViewportSize();
 
     useImperativeHandle(o.ref, () => ({
@@ -68,10 +71,15 @@ function SelectablePagination(o: DataGridPluginOptions & { ref?: RefObject<{ ref
 
     const goto = (page1Based: number) => {
         const target = page1Based - 1;
+        if (page1Based == 0) pageQuery.gotoPage(0);
         if (page1Based < 1 || page1Based > totalPages) return;
         if (target === (pageQuery.getPageNo?.() || 0)) return;
         pageQuery.gotoPage(target);
+        opts.onPageChange?.(page1Based);
     };
+    const jumpInterval = opts.jumpInterval && opts.jumpInterval > 0 ? Math.floor(opts.jumpInterval) : 0;
+    const jumpBack = () => goto(Math.max(currentPage + 1 - jumpInterval, 1));
+    const jumpForward = () => goto(Math.min(currentPage + 1 + jumpInterval, totalPages));
     const onPageSizeChange = (value: string | null) => {
         if (!value) return;
         const next = parseInt(value, 10);
@@ -80,8 +88,13 @@ function SelectablePagination(o: DataGridPluginOptions & { ref?: RefObject<{ ref
     };
     const onGoChange = (v: any) => {
         setGoInput(v);
-        const n = Number(v);
-        if (n >= 1 && n <= totalPages) goDelay(() => goto(n));
+        goInputRef.current = v;
+        goDelay(() => {
+            const cur = goInputRef.current;
+            if (cur === '' || cur === null || cur === undefined) goto(0);
+            const n = Number(cur);
+            if (n >= 1 && n <= totalPages) goto(n);
+        });
     };
 
     const onKeyDown = kb ? (e: any) => {
@@ -139,17 +152,37 @@ function SelectablePagination(o: DataGridPluginOptions & { ref?: RefObject<{ ref
                             </ActionIcon>
                         </Group>
                     ) : (
-                        <Pagination
-                            total={totalPages}
-                            value={currentPage + 1}
-                            onChange={goto}
-                            disabled={loading}
-                            size={(opts.size as any) || 'sm'}
-                            radius={paginationRadius}
-                            withControls={opts.withControls !== false}
-                            withEdges={paginationWithEdges}
-                            siblings={opts.siblings ?? 1}
-                            boundaries={opts.boundaries ?? 1} />
+                        <Group gap={6} wrap="nowrap">
+                            {jumpInterval > 0 && (
+                                <ActionIcon variant="default" size={(opts.size as any) || 'md'}
+                                    radius={paginationRadius}
+                                    disabled={loading || currentPage <= 0}
+                                    onClick={jumpBack} aria-label={`Back ${jumpInterval} pages`}
+                                    title={`Back ${jumpInterval} pages`}>
+                                    <FiChevronsLeft size={16} />
+                                </ActionIcon>
+                            )}
+                            <Pagination
+                                total={totalPages}
+                                value={currentPage + 1}
+                                onChange={goto}
+                                disabled={loading}
+                                size={(opts.size as any) || 'sm'}
+                                radius={paginationRadius}
+                                withControls={opts.withControls !== false}
+                                withEdges={paginationWithEdges && jumpInterval === 0}
+                                siblings={opts.siblings ?? 1}
+                                boundaries={opts.boundaries ?? 1} />
+                            {jumpInterval > 0 && (
+                                <ActionIcon variant="default" size={(opts.size as any) || 'md'}
+                                    radius={paginationRadius}
+                                    disabled={loading || currentPage + 1 >= totalPages}
+                                    onClick={jumpForward} aria-label={`Forward ${jumpInterval} pages`}
+                                    title={`Forward ${jumpInterval} pages`}>
+                                    <FiChevronsRight size={16} />
+                                </ActionIcon>
+                            )}
+                        </Group>
                     )}
 
                     {!compact && opts.showGoTo && (
