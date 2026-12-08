@@ -20,6 +20,11 @@ var n = (function(n) {
 	} }, v = l ? (e) => h[e.option.value] ? l(h[e.option.value], e.option) : e.option.label : void 0;
 	return /* @__PURE__ */ t(e, {
 		...d,
+		comboboxProps: {
+			withinPortal: !0,
+			zIndex: 1e4,
+			...d.comboboxProps
+		},
 		filter: ({ options: e }) => e,
 		data: g,
 		renderOption: v,

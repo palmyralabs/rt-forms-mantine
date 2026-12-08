@@ -37,6 +37,11 @@ var i = "__add__", a = (function(a) {
 	}) : f && S[t.option.value] ? f(S[t.option.value], t.option) : t.option.label;
 	return /* @__PURE__ */ r(t, {
 		...v,
+		comboboxProps: {
+			withinPortal: !0,
+			zIndex: 1e4,
+			...v.comboboxProps
+		},
 		filter: ({ options: e }) => e,
 		data: D,
 		renderOption: k,
