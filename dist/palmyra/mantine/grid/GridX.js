@@ -1,106 +1,106 @@
 import { ApiDataTable as e } from "./base/ApiDataTable.js";
-import { n as t } from "../../../chunks/tb.js";
+import { a as t } from "../../../chunks/tb.js";
 import { FilterForm as n } from "./plugins/filter/FilterForm.js";
 import { SelectablePagination as r } from "./plugins/pagination/SelectablePagination.js";
 import { useFilterGroups as i } from "./base/useFilterGroups.js";
 import { n as a } from "../../../chunks/InfoTooltip.js";
 import { DropdownButton as o } from "../widget/DropdownButton.js";
 import { buildFetchFailureStoreOptions as s } from "./util/buildFetchFailureHook.js";
-import { useEffect as c, useMemo as l, useRef as u } from "react";
-import { Fragment as d, jsx as f, jsxs as p } from "react/jsx-runtime";
+import { useEffect as c, useMemo as l, useRef as u, useState as d } from "react";
+import { Fragment as f, jsx as p, jsxs as m } from "react/jsx-runtime";
 import '../../../assets/GridX.css';//#region src/palmyra/mantine/grid/GridX.tsx
-function m(m) {
-	let h = u(null), g = m.ref ?? h, _ = i(g, m.filterStrategy);
-	m.filterControllerRef && (m.filterControllerRef.current = _);
-	let v = l(() => {
+function h(h) {
+	let g = u(null), _ = h.ref ?? g, v = i(_, h.filterStrategy);
+	h.filterControllerRef && (h.filterControllerRef.current = v);
+	let y = l(() => {
 		try {
-			return JSON.stringify(m.filter);
+			return JSON.stringify(h.filter);
 		} catch {
-			return String(m.filter);
+			return String(h.filter);
 		}
-	}, [m.filter]), y = u(!0);
-	c(() => {
-		if (y.current) {
-			y.current = !1, _.seedGroup("search", m.filter || {});
-			return;
-		}
-		_.setGroup("search", m.filter || {});
-	}, [v]);
-	let b = u(!0);
+	}, [h.filter]), b = u(!0);
 	c(() => {
 		if (b.current) {
-			b.current = !1;
+			b.current = !1, v.seedGroup("search", h.filter || {});
 			return;
 		}
-		_.apply();
-	}, [m.filterStrategy]);
-	let x = u(m.onFilterEvent);
-	x.current = m.onFilterEvent, c(() => _.subscribe((e) => {
-		x.current?.(e);
-	}), [_]);
-	let S = u(null), C = u(null), w = u(null), T = m.topic || l(() => "id" + Math.random(), []), E = (e, t) => {
-		if ([S, C].forEach((e) => {
+		v.setGroup("search", h.filter || {});
+	}, [y]);
+	let x = u(!0);
+	c(() => {
+		if (x.current) {
+			x.current = !1;
+			return;
+		}
+		v.apply();
+	}, [h.filterStrategy]);
+	let S = u(h.onFilterEvent);
+	S.current = h.onFilterEvent, c(() => v.subscribe((e) => {
+		S.current?.(e);
+	}), [v]);
+	let C = u(null), w = u(null), T = u(null), E = h.topic || l(() => "id" + Math.random(), []), D = (e, t) => {
+		if ([C, w].forEach((e) => {
 			if (e.current && e.current.refresh) try {
 				e.current.refresh();
 			} catch (e) {
 				console.error(e);
 			}
-		}), m.onDataChange) try {
-			m.onDataChange(e, t);
+		}), h.onDataChange) try {
+			h.onDataChange(e, t);
 		} catch (e) {
 			console.error(e);
 		}
-	}, D = m.pagination?.ignoreSinglePage, O = {
-		...m.DataGridControlProps,
-		queryRef: g,
-		columns: m.columns,
-		getPluginOptions: m.getPluginOptions,
-		pageSize: m.pageSize,
-		quickSearch: m.quickSearch,
-		topic: T,
-		ignoreSinglePage: D
+	}, O = h.pagination?.ignoreSinglePage, k = h.getPluginOptions?.()?.density?.default || "standard", [A, j] = d(k), M = {
+		...h.DataGridControlProps,
+		queryRef: _,
+		columns: h.columns,
+		getPluginOptions: h.getPluginOptions,
+		pageSize: h.pageSize,
+		quickSearch: h.quickSearch,
+		topic: E,
+		ignoreSinglePage: O
 	};
-	O.tableRef = w, O.paginationOptions = m.paginationOptions, O.filterController = _;
-	let k = m.DataGridControls || ((e) => /* @__PURE__ */ f(d, { children: /* @__PURE__ */ f(o, {
+	M.tableRef = T, M.paginationOptions = h.paginationOptions, M.filterController = v, M.density = A, M.setDensity = j;
+	let N = h.DataGridControls || ((e) => /* @__PURE__ */ p(f, { children: /* @__PURE__ */ p(o, {
 		title: "Filter",
-		PrefixAdornment: /* @__PURE__ */ f(t, {}),
-		children: /* @__PURE__ */ f(n, { ...e })
-	}) })), A = m.DataGridPagination || r, j = l(() => s(m.onFetchFailure, m.storeOptions), [m.onFetchFailure, m.storeOptions]), M = m.paginationPosition || "bottom", N = M === "top" || M === "both", P = M === "bottom" || M === "both";
-	return /* @__PURE__ */ p(d, { children: [
-		/* @__PURE__ */ p("div", {
+		PrefixAdornment: /* @__PURE__ */ p(t, {}),
+		children: /* @__PURE__ */ p(n, { ...e })
+	}) })), P = h.DataGridPagination || r, F = l(() => s(h.onFetchFailure, h.storeOptions), [h.onFetchFailure, h.storeOptions]), I = h.paginationPosition || "bottom", L = I === "top" || I === "both", R = I === "bottom" || I === "both";
+	return /* @__PURE__ */ m(f, { children: [
+		/* @__PURE__ */ m("div", {
 			className: "py-datagrid-header",
-			children: [/* @__PURE__ */ f("div", {
+			children: [/* @__PURE__ */ p("div", {
 				className: "py-datagrid-header-right-container",
-				children: /* @__PURE__ */ f("div", {
+				children: /* @__PURE__ */ p("div", {
 					className: "py-datagrid-title",
-					children: a(m.title)
+					children: a(h.title)
 				})
-			}), /* @__PURE__ */ f("div", {
+			}), /* @__PURE__ */ p("div", {
 				className: "py-datagrid-header-left-container",
-				children: /* @__PURE__ */ f(k, { ...O })
+				children: /* @__PURE__ */ p(N, { ...M })
 			})]
 		}),
-		N && /* @__PURE__ */ f(A, {
-			...O,
-			ref: C
+		L && /* @__PURE__ */ p(P, {
+			...M,
+			ref: w
 		}),
-		/* @__PURE__ */ f("div", {
-			className: "py-data-grid-table",
-			children: /* @__PURE__ */ f(e, {
-				...m,
-				stickyHeader: m.stickyHeader !== !1,
-				quickSearch: m.quickSearch,
-				storeOptions: j,
-				onDataChange: E,
-				ref: g,
-				tableRef: w
+		/* @__PURE__ */ p("div", {
+			className: `py-data-grid-table py-density-${A}`,
+			children: /* @__PURE__ */ p(e, {
+				...h,
+				stickyHeader: h.stickyHeader !== !1,
+				quickSearch: h.quickSearch,
+				storeOptions: F,
+				onDataChange: D,
+				ref: _,
+				tableRef: T
 			})
 		}),
-		P && /* @__PURE__ */ f(A, {
-			...O,
-			ref: S
+		R && /* @__PURE__ */ p(P, {
+			...M,
+			ref: C
 		})
 	] });
 }
 //#endregion
-export { m as GridX };
+export { h as GridX };

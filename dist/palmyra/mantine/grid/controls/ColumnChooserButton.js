@@ -1,5 +1,5 @@
 import { n as e } from "../../../../chunks/md.js";
-import { a as t, t as n } from "../../../../chunks/tb.js";
+import { c as t, i as n } from "../../../../chunks/tb.js";
 import { DropdownButton as r } from "../../widget/DropdownButton.js";
 import { getColumnId as i } from "./useColumnChooser.js";
 import { Checkbox as a, TextInput as o } from "@mantine/core";

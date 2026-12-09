@@ -57,6 +57,7 @@ type GridXExtraProps = {
         siblings?: number;
         boundaries?: number;
         jumpInterval?: number;
+        beforePageChange?: (page: number) => boolean;
         onPageChange?: (page: number) => void;
     };
     aggregations?: Record<string, 'sum' | 'avg' | 'count' | 'min' | 'max' | ((rows: any[], attribute: string) => any)>;

@@ -10,6 +10,11 @@ interface IColumnChooserControl extends IPluginBtnControl {
     ungroupedLabel?: string;
     width?: string;
 }
+type DensityMode = 'compact' | 'standard' | 'comfortable';
+interface IDensityControl extends IPluginBtnControl {
+    title?: string;
+    default?: DensityMode;
+}
 interface IQuickSearchControl extends IPluginBtnControl {
     placeholder?: string;
     delay?: number;
@@ -48,6 +53,7 @@ interface IDataGridDefaultControlConfig {
     quickSearch?: IQuickSearchControl;
     columnChooser?: IColumnChooserControl;
     filter?: IFilterControl | undefined;
+    density?: IDensityControl;
     filterField?: ReactNode;
     customBtn?: ReactNode;
     aclCode?: string;
@@ -59,4 +65,4 @@ interface IDataGridDefaultControlConfig {
     onFilter?: (filter: any, controller?: IFilterGroupController) => void;
     onReset?: (controller?: IFilterGroupController) => void;
 }
-export type { FilterButtonPosition, IBackOption, IColumnChooserControl, IDataGridDefaultControlConfig, IFilterControl, IFilterIndicator, IPluginBtnControl, IPluginHelperControl, IQuickSearchControl };
+export type { DensityMode, FilterButtonPosition, IBackOption, IColumnChooserControl, IDataGridDefaultControlConfig, IDensityControl, IFilterControl, IFilterIndicator, IPluginBtnControl, IPluginHelperControl, IQuickSearchControl };

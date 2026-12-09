@@ -11,7 +11,7 @@ function o(o) {
 	if (isNaN(T) || T <= k) return null;
 	let A = m > 0 ? m : 1200, j = _ ? A >= 1200 ? "xl" : A >= 700 ? "lg" : A >= 768 ? "md" : A >= 576 ? "sm" : "xs" : "xl", M = j === "xl" || j === "lg", N = !!h.compact || j === "xs", P = h.radius ?? "md", F = h.withEdges ?? M, I = h.siblings ?? (j === "sm" ? 0 : 1), L = h.boundaries ?? 1, R = (e) => {
 		let t = e - 1;
-		e == 0 && l.gotoPage(0), !(e < 1 || e > T) && t !== (l.getPageNo?.() || 0) && (l.gotoPage(t), h.onPageChange?.(e));
+		e == 0 && l.gotoPage(0), !(e < 1 || e > T) && t !== (l.getPageNo?.() || 0) && (h.beforePageChange && h.beforePageChange(e) === !1 || (l.gotoPage(t), h.onPageChange?.(e)));
 	}, z = h.jumpInterval && h.jumpInterval > 0 ? Math.floor(h.jumpInterval) : 0, B = () => R(Math.max(w + 1 - z, 1)), V = () => R(Math.min(w + 1 + z, T)), H = (e) => {
 		if (!e) return;
 		let t = parseInt(e, 10);

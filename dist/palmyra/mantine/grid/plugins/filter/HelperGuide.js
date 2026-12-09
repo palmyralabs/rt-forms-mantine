@@ -1,4 +1,4 @@
-import { r as e } from "../../../../../chunks/tb.js";
+import { o as e } from "../../../../../chunks/tb.js";
 import { jsx as t, jsxs as n } from "react/jsx-runtime";
 //#region src/palmyra/mantine/grid/plugins/filter/HelperGuide.tsx
 var r = () => {

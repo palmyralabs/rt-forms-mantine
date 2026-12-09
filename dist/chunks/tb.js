@@ -199,5 +199,92 @@ function o(t) {
 		]
 	})(t);
 }
+function s(t) {
+	return e({
+		tag: "svg",
+		attr: {
+			viewBox: "0 0 24 24",
+			fill: "none",
+			stroke: "currentColor",
+			strokeWidth: "2",
+			strokeLinecap: "round",
+			strokeLinejoin: "round"
+		},
+		child: [
+			{
+				tag: "path",
+				attr: { d: "M4 3h16" },
+				child: []
+			},
+			{
+				tag: "path",
+				attr: { d: "M4 9h16" },
+				child: []
+			},
+			{
+				tag: "path",
+				attr: { d: "M4 15h16" },
+				child: []
+			},
+			{
+				tag: "path",
+				attr: { d: "M4 21h16" },
+				child: []
+			}
+		]
+	})(t);
+}
+function c(t) {
+	return e({
+		tag: "svg",
+		attr: {
+			viewBox: "0 0 24 24",
+			fill: "none",
+			stroke: "currentColor",
+			strokeWidth: "2",
+			strokeLinecap: "round",
+			strokeLinejoin: "round"
+		},
+		child: [
+			{
+				tag: "path",
+				attr: { d: "M4 20h16" },
+				child: []
+			},
+			{
+				tag: "path",
+				attr: { d: "M4 12h16" },
+				child: []
+			},
+			{
+				tag: "path",
+				attr: { d: "M4 4h16" },
+				child: []
+			}
+		]
+	})(t);
+}
+function l(t) {
+	return e({
+		tag: "svg",
+		attr: {
+			viewBox: "0 0 24 24",
+			fill: "none",
+			stroke: "currentColor",
+			strokeWidth: "2",
+			strokeLinecap: "round",
+			strokeLinejoin: "round"
+		},
+		child: [{
+			tag: "path",
+			attr: { d: "M4 4h16" },
+			child: []
+		}, {
+			tag: "path",
+			attr: { d: "M4 20h16" },
+			child: []
+		}]
+	})(t);
+}
 //#endregion
-export { n as a, r as i, a as n, t as o, i as r, o as t };
+export { a, n as c, o as i, t as l, c as n, i as o, s as r, r as s, l as t };
