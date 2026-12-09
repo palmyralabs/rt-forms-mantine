@@ -1,4 +1,5 @@
 import { DataGridPluginOptions, GridXOptions, IPageQueryable } from "@palmyralabs/rt-forms";
+import type { TableOptions } from "@tanstack/react-table";
 import { JSX, ReactNode, RefObject, useEffect, useMemo, useRef, useState } from "react";
 import { TbFilterShare } from "react-icons/tb";
 import { renderTitle } from "../widget";
@@ -78,7 +79,7 @@ type GridXExtraProps =
         stickyHeader?: boolean,
         maxHeight?: number | string,
         quickSearch?: string | boolean,
-        tableOptions?: any,
+        tableOptions?: Partial<TableOptions<any>>,
         persist?: { mode?: 'localStorage' | 'sessionStorage' | 'urlParams' | 'none', key?: string }
     }
     & IGridInlineEditProps

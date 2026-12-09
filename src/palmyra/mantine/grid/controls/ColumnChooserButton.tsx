@@ -1,6 +1,6 @@
 import { Checkbox, TextInput } from "@mantine/core";
 import { ColumnDefinition } from "@palmyralabs/rt-forms";
-import { RefObject, useMemo, useRef, useState } from "react";
+import { RefObject, useEffect, useMemo, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import { MdKeyboardArrowDown } from "react-icons/md";
 import { TbColumns, TbSearch } from "react-icons/tb";
@@ -57,6 +57,9 @@ const ColumnChooserButton = (props: ColumnChooserButtonProps) => {
     const { columns } = props;
     const ungroupedLabel = props.ungroupedLabel || 'Columns';
     const searchable = props.searchable !== false;
+
+    const [, setTableReady] = useState(false);
+    useEffect(() => { setTableReady(true); }, []);
 
     const [search, setSearch] = useState('');
     const [collapsed, setCollapsed] = useState<Record<string, boolean>>({});
