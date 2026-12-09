@@ -22,7 +22,11 @@ var s = ({ header: s, children: c, sortMode: l, onSortChange: u, resizeEnabled: 
 		className: "py-grid-resizer" + (s.column.getIsResizing() ? " py-grid-resizer-active" : ""),
 		onMouseDown: s.getResizeHandler(),
 		onTouchStart: s.getResizeHandler(),
-		onClick: (e) => e.stopPropagation()
+		onClick: (e) => e.stopPropagation(),
+		onDoubleClick: (e) => {
+			e.stopPropagation(), s.column.resetSize();
+		},
+		title: "Double-click to reset width"
 	}) : null;
 	return s.column.columnDef.columns ? /* @__PURE__ */ o(n.Td, {
 		className: "py-baseGrid-header-cell py-baseGrid-header-group-cell" + S,

@@ -1,152 +1,182 @@
-import { a as e, o as t } from "../../../../../chunks/fi.js";
-import { PageSizeSelect as n } from "./PageSizeSelect.js";
-import { ActionIcon as r, Group as i, NumberInput as a, Pagination as o, Text as s } from "@mantine/core";
-import { Fragment as c, jsx as l, jsxs as u } from "react/jsx-runtime";
+import { a as e, c as t, o as n, s as r } from "../../../../../chunks/fi.js";
+import { PageSizeSelect as i } from "./PageSizeSelect.js";
+import { ActionIcon as a, Group as o, NumberInput as s, Pagination as c, Text as l } from "@mantine/core";
+import { Fragment as u, jsx as d, jsxs as f } from "react/jsx-runtime";
 //#region src/palmyra/mantine/grid/plugins/pagination/SecondaryPagination.tsx
-function d({ state: d }) {
-	let { opts: f, loading: p, totalRecords: m, rowsPerPage: h, currentPage: g, totalPages: _, startRecord: v, endRecord: y, pageSizeOptions: b, tier: x, kb: S, pageSizePosition: C, showSizeSelect: w, showRange: T, justify: E, goInput: D, goto: O, onPageSizeChange: k, onGoChange: A, onKeyDown: j } = d, M = x === "xs", N = x === "xl", P = f.withEdges ?? (x === "xl" || x === "lg"), F = f.siblings ?? (x === "sm" ? 0 : 1), I = f.radius ?? "xl", L = T && (x === "xl" || x === "lg" || M), R = !!f.showGoTo && (x === "xl" || x === "lg"), z = C !== "right", B = w ? /* @__PURE__ */ u(i, {
+function p({ state: p }) {
+	let { opts: m, loading: h, totalRecords: g, rowsPerPage: _, currentPage: v, totalPages: y, startRecord: b, endRecord: x, pageSizeOptions: S, tier: C, bigScreen: w, kb: T, pageSizePosition: E, showSizeSelect: D, showRange: O, justify: k, jumpInterval: A, goInput: j, goto: M, jumpBack: N, jumpForward: P, onPageSizeChange: F, onGoChange: I, onKeyDown: L } = p, R = C === "xs", z = C === "xl", B = m.withEdges ?? (C === "xl" || C === "lg"), V = m.siblings ?? (C === "sm" ? 0 : 1), H = m.radius ?? "xl", U = O && (C === "xl" || C === "lg" || R), W = !!m.showGoTo && (C === "xl" || C === "lg"), G = A > 0 && w && !R, K = E !== "right", q = D ? /* @__PURE__ */ f(o, {
 		gap: 6,
 		wrap: "nowrap",
 		children: [
-			N && /* @__PURE__ */ l(s, {
+			z && /* @__PURE__ */ d(l, {
 				size: "sm",
 				c: "dimmed",
 				children: "Show"
 			}),
-			/* @__PURE__ */ l(n, {
-				value: h,
-				options: b,
-				disabled: p,
-				onChange: k
+			/* @__PURE__ */ d(i, {
+				value: _,
+				options: S,
+				disabled: h,
+				onChange: F
 			}),
-			N && /* @__PURE__ */ l(s, {
+			z && /* @__PURE__ */ d(l, {
 				size: "sm",
 				c: "dimmed",
 				children: "per page"
 			})
 		]
-	}) : null, V = L ? /* @__PURE__ */ l(s, {
+	}) : null, J = U ? /* @__PURE__ */ d(l, {
 		size: "sm",
 		c: "dimmed",
 		className: "py-pagination-info",
-		children: M ? /* @__PURE__ */ u(c, { children: [
-			/* @__PURE__ */ u("b", { children: [
-				v,
+		children: R ? /* @__PURE__ */ f(u, { children: [
+			/* @__PURE__ */ f("b", { children: [
+				b,
 				"–",
-				y
+				x
 			] }),
 			"/",
-			m
-		] }) : /* @__PURE__ */ u(c, { children: [
-			/* @__PURE__ */ u("b", { children: [
-				v,
+			g
+		] }) : /* @__PURE__ */ f(u, { children: [
+			/* @__PURE__ */ f("b", { children: [
+				b,
 				" – ",
-				y
+				x
 			] }),
 			" of ",
-			/* @__PURE__ */ l("b", { children: m })
+			/* @__PURE__ */ d("b", { children: g })
 		] })
-	}) : null, H = M ? /* @__PURE__ */ l("div", {
+	}) : null, Y = R ? /* @__PURE__ */ d("div", {
 		className: "py-pagination-pill",
-		children: /* @__PURE__ */ u(i, {
+		children: /* @__PURE__ */ f(o, {
 			gap: 6,
 			wrap: "nowrap",
 			align: "center",
 			children: [
-				/* @__PURE__ */ l(r, {
+				/* @__PURE__ */ d(a, {
 					variant: "subtle",
-					radius: I,
+					radius: H,
 					size: "md",
 					color: "gray",
-					disabled: p || g <= 0,
-					onClick: () => O(g),
+					disabled: h || v <= 0,
+					onClick: () => M(v),
 					"aria-label": "Previous page",
-					children: /* @__PURE__ */ l(e, { size: 16 })
+					children: /* @__PURE__ */ d(e, { size: 16 })
 				}),
-				/* @__PURE__ */ u(s, {
+				/* @__PURE__ */ f(l, {
 					size: "sm",
 					fw: 600,
 					className: "py-pagination-pill-label",
 					children: [
-						g + 1,
+						v + 1,
 						"/",
-						_
+						y
 					]
 				}),
-				/* @__PURE__ */ l(r, {
+				/* @__PURE__ */ d(a, {
 					variant: "subtle",
-					radius: I,
+					radius: H,
 					size: "md",
 					color: "gray",
-					disabled: p || g + 1 >= _,
-					onClick: () => O(g + 2),
+					disabled: h || v + 1 >= y,
+					onClick: () => M(v + 2),
 					"aria-label": "Next page",
-					children: /* @__PURE__ */ l(t, { size: 16 })
+					children: /* @__PURE__ */ d(n, { size: 16 })
 				})
 			]
 		})
-	}) : /* @__PURE__ */ l("div", {
+	}) : /* @__PURE__ */ d("div", {
 		className: "py-pagination-pill",
-		children: /* @__PURE__ */ l(o, {
-			total: _,
-			value: g + 1,
-			onChange: O,
-			disabled: p,
-			size: f.size || "sm",
-			radius: I,
-			withControls: f.withControls !== !1,
-			withEdges: P,
-			siblings: F,
-			boundaries: f.boundaries ?? 1
+		children: /* @__PURE__ */ d(c, {
+			total: y,
+			value: v + 1,
+			onChange: M,
+			disabled: h,
+			size: m.size || "sm",
+			radius: H,
+			withControls: m.withControls !== !1,
+			withEdges: B && !G,
+			siblings: V,
+			boundaries: m.boundaries ?? 1
 		})
-	});
-	return /* @__PURE__ */ l("div", {
+	}), X = G ? /* @__PURE__ */ d(a, {
+		variant: "subtle",
+		radius: H,
+		size: "md",
+		color: "gray",
+		className: "py-pagination-jump",
+		disabled: h || v <= 0,
+		onClick: N,
+		"aria-label": `Back ${A} pages`,
+		title: `Back ${A} pages`,
+		children: /* @__PURE__ */ d(r, { size: 16 })
+	}) : null, Z = G ? /* @__PURE__ */ d(a, {
+		variant: "subtle",
+		radius: H,
+		size: "md",
+		color: "gray",
+		className: "py-pagination-jump",
+		disabled: h || v + 1 >= y,
+		onClick: P,
+		"aria-label": `Forward ${A} pages`,
+		title: `Forward ${A} pages`,
+		children: /* @__PURE__ */ d(t, { size: 16 })
+	}) : null;
+	return /* @__PURE__ */ d("div", {
 		className: "py-pagination-wrapper",
-		children: /* @__PURE__ */ u(i, {
-			justify: E,
+		children: /* @__PURE__ */ f(o, {
+			justify: k,
 			align: "center",
 			wrap: "wrap",
 			gap: "sm",
 			w: "100%",
 			className: "py-pagination py-pagination-secondary",
-			tabIndex: S ? 0 : void 0,
-			onKeyDown: j,
+			tabIndex: T ? 0 : void 0,
+			onKeyDown: L,
 			children: [
-				/* @__PURE__ */ u(i, {
+				/* @__PURE__ */ f(o, {
 					gap: "xs",
 					wrap: "nowrap",
 					children: [
-						z && B,
-						z && N && V && /* @__PURE__ */ l(s, {
+						K && q,
+						K && z && J && /* @__PURE__ */ d(l, {
 							size: "sm",
 							c: "dimmed",
 							children: "·"
 						}),
-						!M && V
+						!R && J
 					]
 				}),
-				M && V,
-				/* @__PURE__ */ u(i, {
+				R && J,
+				/* @__PURE__ */ f(o, {
 					gap: "sm",
 					wrap: "nowrap",
 					children: [
-						!z && B,
-						H,
-						R ? /* @__PURE__ */ u(i, {
+						!K && q,
+						/* @__PURE__ */ f(o, {
 							gap: 6,
 							wrap: "nowrap",
-							children: [/* @__PURE__ */ l(s, {
+							children: [
+								X,
+								Y,
+								Z
+							]
+						}),
+						W ? /* @__PURE__ */ f(o, {
+							gap: 6,
+							wrap: "nowrap",
+							children: [/* @__PURE__ */ d(l, {
 								size: "xs",
 								c: "dimmed",
 								children: "Go to"
-							}), /* @__PURE__ */ l(a, {
+							}), /* @__PURE__ */ d(s, {
 								size: "xs",
 								className: "py-pagination-goto",
 								min: 1,
-								max: _,
-								value: D,
-								onChange: A,
-								disabled: p,
+								max: y,
+								value: j,
+								onChange: I,
+								disabled: h,
 								hideControls: !0,
 								clampBehavior: "strict"
 							})]
@@ -158,4 +188,4 @@ function d({ state: d }) {
 	});
 }
 //#endregion
-export { d as SecondaryPagination };
+export { p as SecondaryPagination };

@@ -1,8 +1,10 @@
 interface IPaginationOptions {
     variant?: 'default' | 'secondary';
+    mode?: 'pages' | 'loadMore';
+    loadMoreLabel?: string;
+    endLabel?: string;
     compact?: boolean;
     responsive?: boolean;
-    compactWidth?: number;
     pageSizePosition?: 'left' | 'right';
     keyboardNavigation?: boolean;
     showGoTo?: boolean;

@@ -65,7 +65,7 @@ function h(h) {
 		title: "Filter",
 		PrefixAdornment: /* @__PURE__ */ p(t, {}),
 		children: /* @__PURE__ */ p(n, { ...e })
-	}) })), P = h.DataGridPagination || r, F = l(() => s(h.onFetchFailure, h.storeOptions), [h.onFetchFailure, h.storeOptions]), I = h.paginationPosition || "bottom", L = I === "top" || I === "both", R = I === "bottom" || I === "both";
+	}) })), P = h.DataGridPagination || r, F = l(() => s(h.onFetchFailure, h.storeOptions), [h.onFetchFailure, h.storeOptions]), I = (h.paginationOptions?.mode || "pages") === "loadMore", L = h.paginationPosition || "bottom", R = !I && (L === "top" || L === "both"), z = !I && (L === "bottom" || L === "both");
 	return /* @__PURE__ */ m(f, { children: [
 		/* @__PURE__ */ m("div", {
 			className: "py-datagrid-header",
@@ -80,7 +80,7 @@ function h(h) {
 				children: /* @__PURE__ */ p(N, { ...M })
 			})]
 		}),
-		L && /* @__PURE__ */ p(P, {
+		R && /* @__PURE__ */ p(P, {
 			...M,
 			ref: w
 		}),
@@ -96,7 +96,7 @@ function h(h) {
 				tableRef: T
 			})
 		}),
-		R && /* @__PURE__ */ p(P, {
+		z && /* @__PURE__ */ p(P, {
 			...M,
 			ref: C
 		})

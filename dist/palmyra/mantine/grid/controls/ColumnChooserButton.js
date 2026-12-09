@@ -168,14 +168,19 @@ var p = (e) => {
 						}, t.name);
 					})]
 				}),
-				/* @__PURE__ */ u("div", {
+				/* @__PURE__ */ d("div", {
 					className: "py-cc-footer",
-					children: /* @__PURE__ */ u("button", {
+					children: [/* @__PURE__ */ u("button", {
 						type: "button",
 						className: "py-cc-reset",
 						onClick: () => R(!0),
 						children: "Show all"
-					})
+					}), f.tableRef?.current?.options?.enableColumnResizing && /* @__PURE__ */ u("button", {
+						type: "button",
+						className: "py-cc-reset",
+						onClick: () => f.tableRef?.current?.resetColumnSizing?.(),
+						children: "Reset widths"
+					})]
 				})
 			]
 		})

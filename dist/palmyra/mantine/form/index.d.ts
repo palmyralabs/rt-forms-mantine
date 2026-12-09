@@ -24,5 +24,6 @@ export * from './MantineTextArea';
 export * from './MantineTextField';
 export * from './MantineTimeInput';
 export * from './MantinePinInput';
+export * from './useUnsavedChangesGuard';
 export * from '../form/view/index';
 export * from '../ext/TriStateCheckBox';

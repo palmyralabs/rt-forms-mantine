@@ -40,9 +40,11 @@ type GridXExtraProps = {
     loadingText?: string;
     paginationOptions?: {
         variant?: 'default' | 'secondary';
+        mode?: 'pages' | 'loadMore';
+        loadMoreLabel?: string;
+        endLabel?: string;
         compact?: boolean;
         responsive?: boolean;
-        compactWidth?: number;
         pageSizePosition?: 'left' | 'right';
         keyboardNavigation?: boolean;
         showGoTo?: boolean;
@@ -81,6 +83,11 @@ type GridXExtraProps = {
     stickyHeader?: boolean;
     maxHeight?: number | string;
     quickSearch?: string | boolean;
+    tableOptions?: any;
+    persist?: {
+        mode?: 'localStorage' | 'sessionStorage' | 'urlParams' | 'none';
+        key?: string;
+    };
 } & IGridInlineEditProps & IGridExpansionProps;
 type GridXProps<ControlPropsType> = Omit<GridXOptions<ControlPropsType>, 'quickSearch'> & {
     ref?: RefObject<IPageQueryable>;
