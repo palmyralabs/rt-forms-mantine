@@ -1,4 +1,5 @@
 import { GridXOptions, IPageQueryable } from '@palmyralabs/rt-forms';
+import { TableOptions } from '@tanstack/react-table';
 import { JSX, ReactNode, RefObject } from 'react';
 import { FilterCombiner, FilterEvent, IFilterGroupController } from './base/useFilterGroups';
 import { IGridInlineEditProps } from './base/useGridInlineEdit';
@@ -83,7 +84,7 @@ type GridXExtraProps = {
     stickyHeader?: boolean;
     maxHeight?: number | string;
     quickSearch?: string | boolean;
-    tableOptions?: any;
+    tableOptions?: Partial<TableOptions<any>>;
     persist?: {
         mode?: 'localStorage' | 'sessionStorage' | 'urlParams' | 'none';
         key?: string;

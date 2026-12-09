@@ -3,14 +3,14 @@ import { c as t, i as n } from "../../../../chunks/tb.js";
 import { DropdownButton as r } from "../../widget/DropdownButton.js";
 import { getColumnId as i } from "./useColumnChooser.js";
 import { Checkbox as a, TextInput as o } from "@mantine/core";
-import { useMemo as s, useRef as c, useState as l } from "react";
-import { jsx as u, jsxs as d } from "react/jsx-runtime";
-import { flushSync as f } from "react-dom";
+import { useEffect as s, useMemo as c, useRef as l, useState as u } from "react";
+import { jsx as d, jsxs as f } from "react/jsx-runtime";
+import { flushSync as p } from "react-dom";
 import '../../../../assets/ColumnChooserButton.css';//#region src/palmyra/mantine/grid/controls/ColumnChooserButton.tsx
-var p = (e) => {
+var m = (e) => {
 	let t = typeof document < "u" ? document : null, n = typeof window < "u" && !!window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-	t && typeof t.startViewTransition == "function" && !n ? t.startViewTransition(() => f(e)) : e();
-}, m = (e, t) => {
+	t && typeof t.startViewTransition == "function" && !n ? t.startViewTransition(() => p(e)) : e();
+}, h = (e, t) => {
 	let n = [], r = {};
 	return e.forEach((e) => {
 		let i = e.columnGroup || t;
@@ -19,166 +19,170 @@ var p = (e) => {
 		name: e,
 		columns: r[e]
 	}));
-}, h = (e, t) => e[t] !== !1, g = (f) => {
-	let g = c(null), { columns: _ } = f, v = f.ungroupedLabel || "Columns", y = f.searchable !== !1, [b, x] = l(""), [S, C] = l({}), w = (e) => C((t) => ({
+}, g = (e, t) => e[t] !== !1, _ = (p) => {
+	let _ = l(null), { columns: v } = p, y = p.ungroupedLabel || "Columns", b = p.searchable !== !1, [, x] = u(!1);
+	s(() => {
+		x(!0);
+	}, []);
+	let [S, C] = u(""), [w, T] = u({}), E = (e) => T((t) => ({
 		...t,
 		[e]: !t[e]
-	})), T = !!f.onVisibilityChange, [E, D] = l({}), O = T ? f.visibility || {} : E, k = (e) => {
-		p(() => {
-			if (T) f.onVisibilityChange(e);
+	})), D = !!p.onVisibilityChange, [O, k] = u({}), A = D ? p.visibility || {} : O, j = (e) => {
+		m(() => {
+			if (D) p.onVisibilityChange(e);
 			else {
-				D(e);
-				let t = f.tableRef?.current;
+				k(e);
+				let t = p.tableRef?.current;
 				t && typeof t.setColumnVisibility == "function" && t.setColumnVisibility(e);
 			}
 		});
-	}, A = b.trim().toLowerCase(), j = (e) => !A || String(e.label || i(e)).toLowerCase().includes(A) || i(e).toLowerCase().includes(A), M = s(() => m(_, v), [_, v]), N = M.map((e) => ({
+	}, M = S.trim().toLowerCase(), N = (e) => !M || String(e.label || i(e)).toLowerCase().includes(M) || i(e).toLowerCase().includes(M), P = c(() => h(v, y), [v, y]), F = P.map((e) => ({
 		name: e.name,
-		columns: e.columns.filter(j)
-	})).filter((e) => e.columns.length > 0), P = _.reduce((e, t) => h(O, i(t)) ? e + 1 : e, 0), F = P === _.length, I = P > 0 && P < _.length, L = (e, t) => {
-		k({
-			...O,
+		columns: e.columns.filter(N)
+	})).filter((e) => e.columns.length > 0), I = v.reduce((e, t) => g(A, i(t)) ? e + 1 : e, 0), L = I === v.length, R = I > 0 && I < v.length, z = (e, t) => {
+		j({
+			...A,
 			[e]: t
 		});
-	}, R = (e) => {
-		if (e) k({});
+	}, B = (e) => {
+		if (e) j({});
 		else {
 			let e = {};
-			_.forEach((t) => {
+			v.forEach((t) => {
 				e[i(t)] = !1;
-			}), k(e);
+			}), j(e);
 		}
-	}, z = (e, t) => {
-		let n = { ...O };
+	}, V = (e, t) => {
+		let n = { ...A };
 		e.columns.forEach((e) => {
 			n[i(e)] = t;
-		}), k(n);
-	}, B = (e) => {
-		let t = e.columns.filter((e) => h(O, i(e))).length;
+		}), j(n);
+	}, H = (e) => {
+		let t = e.columns.filter((e) => g(A, i(e))).length;
 		return {
 			all: t === e.columns.length,
 			some: t > 0 && t < e.columns.length
 		};
-	}, V = M.filter((e) => e.name !== v).map((e) => e.name), H = V.some((e) => !S[e]), U = () => {
-		if (H) {
+	}, U = P.filter((e) => e.name !== y).map((e) => e.name), W = U.some((e) => !w[e]), G = () => {
+		if (W) {
 			let e = {};
-			V.forEach((t) => {
+			U.forEach((t) => {
 				e[t] = !0;
-			}), C(e);
-		} else C({});
-	}, W = (e, t) => {
-		let n = i(e), r = h(O, n);
-		return /* @__PURE__ */ d("div", {
+			}), T(e);
+		} else T({});
+	}, K = (e, t) => {
+		let n = i(e), r = g(A, n);
+		return /* @__PURE__ */ f("div", {
 			className: "py-cc-row" + (t ? " py-cc-row-child" : ""),
-			children: [/* @__PURE__ */ u(a, {
+			children: [/* @__PURE__ */ d(a, {
 				radius: "sm",
 				size: "sm",
 				className: "py-cc-cb",
 				checked: r,
-				onChange: (e) => L(n, e.currentTarget.checked)
-			}), /* @__PURE__ */ u("span", {
+				onChange: (e) => z(n, e.currentTarget.checked)
+			}), /* @__PURE__ */ d("span", {
 				className: "py-cc-name",
-				onClick: () => L(n, !r),
+				onClick: () => z(n, !r),
 				children: e.label || n
 			})]
 		}, n);
 	};
-	return /* @__PURE__ */ u(r, {
-		title: f.title || "Columns",
-		ref: g,
-		PrefixAdornment: /* @__PURE__ */ u(n, {}),
-		width: f.width || "300",
-		children: /* @__PURE__ */ d("div", {
+	return /* @__PURE__ */ d(r, {
+		title: p.title || "Columns",
+		ref: _,
+		PrefixAdornment: /* @__PURE__ */ d(n, {}),
+		width: p.width || "300",
+		children: /* @__PURE__ */ f("div", {
 			className: "py-column-chooser",
 			onMouseDown: (e) => e.stopPropagation(),
 			children: [
-				/* @__PURE__ */ d("div", {
+				/* @__PURE__ */ f("div", {
 					className: "py-cc-top",
 					children: [
-						V.length > 0 && /* @__PURE__ */ u("button", {
+						U.length > 0 && /* @__PURE__ */ d("button", {
 							type: "button",
 							className: "py-cc-arrow-btn",
-							"aria-label": H ? "Collapse all" : "Expand all",
-							"aria-expanded": H,
-							onClick: U,
-							children: /* @__PURE__ */ u(e, { className: "py-cc-arrow" + (H ? " open" : "") })
+							"aria-label": W ? "Collapse all" : "Expand all",
+							"aria-expanded": W,
+							onClick: G,
+							children: /* @__PURE__ */ d(e, { className: "py-cc-arrow" + (W ? " open" : "") })
 						}),
-						/* @__PURE__ */ u(a, {
+						/* @__PURE__ */ d(a, {
 							radius: "sm",
 							size: "sm",
 							className: "py-cc-cb py-cc-master",
-							checked: F,
-							indeterminate: I,
+							checked: L,
+							indeterminate: R,
 							"aria-label": "Select all columns",
-							onChange: (e) => R(e.currentTarget.checked)
+							onChange: (e) => B(e.currentTarget.checked)
 						}),
-						y && /* @__PURE__ */ u(o, {
+						b && /* @__PURE__ */ d(o, {
 							className: "py-cc-search",
 							size: "xs",
 							radius: "md",
 							placeholder: "Search...",
-							value: b,
-							leftSection: /* @__PURE__ */ u(t, { size: 14 }),
-							onChange: (e) => x(e.currentTarget.value)
+							value: S,
+							leftSection: /* @__PURE__ */ d(t, { size: 14 }),
+							onChange: (e) => C(e.currentTarget.value)
 						})
 					]
 				}),
-				/* @__PURE__ */ d("div", {
+				/* @__PURE__ */ f("div", {
 					className: "py-cc-scroll",
-					children: [N.length === 0 && /* @__PURE__ */ u("div", {
+					children: [F.length === 0 && /* @__PURE__ */ d("div", {
 						className: "py-cc-empty",
 						children: "No columns found"
-					}), N.map((t) => {
-						if (t.name === v) return /* @__PURE__ */ u("div", { children: t.columns.map((e) => W(e, !1)) }, t.name);
-						let n = B(t), r = !!A || !S[t.name];
-						return /* @__PURE__ */ d("div", {
+					}), F.map((t) => {
+						if (t.name === y) return /* @__PURE__ */ d("div", { children: t.columns.map((e) => K(e, !1)) }, t.name);
+						let n = H(t), r = !!M || !w[t.name];
+						return /* @__PURE__ */ f("div", {
 							className: "py-cc-group",
-							children: [/* @__PURE__ */ d("div", {
+							children: [/* @__PURE__ */ f("div", {
 								className: "py-cc-row py-cc-row-group",
 								children: [
-									/* @__PURE__ */ u("button", {
+									/* @__PURE__ */ d("button", {
 										type: "button",
 										className: "py-cc-arrow-btn",
 										"aria-label": r ? "Collapse" : "Expand",
 										"aria-expanded": r,
-										onClick: () => w(t.name),
-										children: /* @__PURE__ */ u(e, { className: "py-cc-arrow" + (r ? " open" : "") })
+										onClick: () => E(t.name),
+										children: /* @__PURE__ */ d(e, { className: "py-cc-arrow" + (r ? " open" : "") })
 									}),
-									/* @__PURE__ */ u(a, {
+									/* @__PURE__ */ d(a, {
 										radius: "sm",
 										size: "sm",
 										className: "py-cc-cb",
 										checked: n.all,
 										indeterminate: n.some,
-										onChange: (e) => z(t, e.currentTarget.checked)
+										onChange: (e) => V(t, e.currentTarget.checked)
 									}),
-									/* @__PURE__ */ u("span", {
+									/* @__PURE__ */ d("span", {
 										className: "py-cc-name py-cc-group-name",
-										onClick: () => z(t, !n.all),
+										onClick: () => V(t, !n.all),
 										children: t.name
 									})
 								]
-							}), /* @__PURE__ */ u("div", {
+							}), /* @__PURE__ */ d("div", {
 								className: "py-cc-collapse" + (r ? " open" : ""),
-								children: /* @__PURE__ */ u("div", {
+								children: /* @__PURE__ */ d("div", {
 									className: "py-cc-collapse-inner",
-									children: t.columns.map((e) => W(e, !0))
+									children: t.columns.map((e) => K(e, !0))
 								})
 							})]
 						}, t.name);
 					})]
 				}),
-				/* @__PURE__ */ d("div", {
+				/* @__PURE__ */ f("div", {
 					className: "py-cc-footer",
-					children: [/* @__PURE__ */ u("button", {
+					children: [/* @__PURE__ */ d("button", {
 						type: "button",
 						className: "py-cc-reset",
-						onClick: () => R(!0),
+						onClick: () => B(!0),
 						children: "Show all"
-					}), f.tableRef?.current?.options?.enableColumnResizing && /* @__PURE__ */ u("button", {
+					}), p.tableRef?.current?.options?.enableColumnResizing && /* @__PURE__ */ d("button", {
 						type: "button",
 						className: "py-cc-reset",
-						onClick: () => f.tableRef?.current?.resetColumnSizing?.(),
+						onClick: () => p.tableRef?.current?.resetColumnSizing?.(),
 						children: "Reset widths"
 					})]
 				})
@@ -187,4 +191,4 @@ var p = (e) => {
 	});
 };
 //#endregion
-export { g as ColumnChooserButton };
+export { _ as ColumnChooserButton };
