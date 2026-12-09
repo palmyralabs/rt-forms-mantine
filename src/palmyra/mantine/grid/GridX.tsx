@@ -46,7 +46,6 @@ type GridXExtraProps =
             variant?: 'default' | 'secondary',
             compact?: boolean,
             responsive?: boolean,
-            compactWidth?: number,
             pageSizePosition?: 'left' | 'right',
             keyboardNavigation?: boolean,
             showGoTo?: boolean,

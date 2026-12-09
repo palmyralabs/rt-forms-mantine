@@ -1,13 +1,13 @@
 import { ActionIcon, Group, NumberInput, Pagination, Text } from "@mantine/core";
-import { FiChevronLeft, FiChevronRight } from "react-icons/fi";
+import { FiChevronLeft, FiChevronRight, FiChevronsLeft, FiChevronsRight } from "react-icons/fi";
 import { PageSizeSelect } from "./PageSizeSelect";
 import { IPaginationView } from "./types";
 
 function SecondaryPagination({ state }: { state: IPaginationView }) {
     const {
         opts, loading, totalRecords, rowsPerPage, currentPage, totalPages, startRecord, endRecord,
-        pageSizeOptions, tier, kb, pageSizePosition, showSizeSelect, showRange, justify,
-        goInput, goto, onPageSizeChange, onGoChange, onKeyDown
+        pageSizeOptions, tier, bigScreen, kb, pageSizePosition, showSizeSelect, showRange, justify,
+        jumpInterval, goInput, goto, jumpBack, jumpForward, onPageSizeChange, onGoChange, onKeyDown
     } = state;
 
     const isMini = tier === 'xs';
@@ -17,6 +17,7 @@ function SecondaryPagination({ state }: { state: IPaginationView }) {
     const secRadius = (opts.radius as any) ?? 'xl';
     const showSecRange = showRange && (tier === 'xl' || tier === 'lg' || isMini);
     const showGoTo = !!opts.showGoTo && (tier === 'xl' || tier === 'lg');
+    const showJump = jumpInterval > 0 && bigScreen && !isMini;
     const sizeOnLeft = pageSizePosition !== 'right';
 
     const secSize = showSizeSelect ? (
@@ -61,11 +62,29 @@ function SecondaryPagination({ state }: { state: IPaginationView }) {
                 size={(opts.size as any) || 'sm'}
                 radius={secRadius}
                 withControls={opts.withControls !== false}
-                withEdges={secWithEdges}
+                withEdges={secWithEdges && !showJump}
                 siblings={secSiblings}
                 boundaries={opts.boundaries ?? 1} />
         </div>
     );
+
+    const jumpBackBtn = showJump ? (
+        <ActionIcon variant="subtle" radius={secRadius} size="md" color="gray"
+            className="py-pagination-jump"
+            disabled={loading || currentPage <= 0}
+            onClick={jumpBack} aria-label={`Back ${jumpInterval} pages`} title={`Back ${jumpInterval} pages`}>
+            <FiChevronsLeft size={16} />
+        </ActionIcon>
+    ) : null;
+
+    const jumpForwardBtn = showJump ? (
+        <ActionIcon variant="subtle" radius={secRadius} size="md" color="gray"
+            className="py-pagination-jump"
+            disabled={loading || currentPage + 1 >= totalPages}
+            onClick={jumpForward} aria-label={`Forward ${jumpInterval} pages`} title={`Forward ${jumpInterval} pages`}>
+            <FiChevronsRight size={16} />
+        </ActionIcon>
+    ) : null;
 
     const goToNode = showGoTo ? (
         <Group gap={6} wrap="nowrap">
@@ -91,7 +110,11 @@ function SecondaryPagination({ state }: { state: IPaginationView }) {
                 {isMini && secRange}
                 <Group gap="sm" wrap="nowrap">
                     {!sizeOnLeft && secSize}
-                    {secPill}
+                    <Group gap={6} wrap="nowrap">
+                        {jumpBackBtn}
+                        {secPill}
+                        {jumpForwardBtn}
+                    </Group>
                     {goToNode}
                 </Group>
             </Group>

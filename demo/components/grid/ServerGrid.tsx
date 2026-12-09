@@ -288,14 +288,14 @@ const ServerGrid = () => {
                 // DataGridPagination={MyPagination}
                 // paginationPosition="top" 
                 paginationOptions={{
-                    pageSizePosition: 'left', variant: 'default',
+                    pageSizePosition: 'left', variant: 'secondary',
                     keyboardNavigation: true, responsive: true, showGoTo: true,
-                    withEdges: false, boundaries: 1, siblings: 1,
+                    withEdges: true,
                     beforePageChange(page) {
                         // const allow = window.confirm(`Load page ${page}?`);
                         // console.log('beforePageChange', page, allow ? 'allowed' : 'blocked (no API call)');
                         // return allow;   // block navigation
-                        if (page > 2) return false;           // restrict to first 10 pages
+                        // if (page > 2) return false;     
                         return true;
                     },
                     onPageChange(page) {
