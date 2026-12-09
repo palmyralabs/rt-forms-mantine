@@ -11,6 +11,24 @@
     border: 1px solid;
 }
 
+.py-density-compact .py-baseGrid td,
+.py-density-compact .py-baseGrid th {
+    padding-top: 3px;
+    padding-bottom: 3px;
+}
+
+.py-density-standard .py-baseGrid td,
+.py-density-standard .py-baseGrid th {
+    padding-top: 8px;
+    padding-bottom: 8px;
+}
+
+.py-density-comfortable .py-baseGrid td,
+.py-density-comfortable .py-baseGrid th {
+    padding-top: 15px;
+    padding-bottom: 15px;
+}
+
 .py-datagrid-header-right-container {
     display: flex;
     margin-right: auto;

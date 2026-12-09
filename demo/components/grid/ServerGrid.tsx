@@ -181,6 +181,7 @@ const ServerGrid = () => {
                 // onKeyDown: { onApplyFilter: 'Enter', onReset: 'Ctrl + x',disabled:true }
             },
             quickSearch: { placeholder: 'Search name, email…', visible: true },
+            density: { visible: true, default: 'standard' },
         }
     }
 

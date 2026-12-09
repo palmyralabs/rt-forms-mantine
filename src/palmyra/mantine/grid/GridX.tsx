@@ -1,5 +1,5 @@
 import { DataGridPluginOptions, GridXOptions, IPageQueryable } from "@palmyralabs/rt-forms";
-import { JSX, ReactNode, RefObject, useEffect, useMemo, useRef } from "react";
+import { JSX, ReactNode, RefObject, useEffect, useMemo, useRef, useState } from "react";
 import { TbFilterShare } from "react-icons/tb";
 import { renderTitle } from "../widget";
 import { DropdownButton } from "../widget/DropdownButton";
@@ -8,6 +8,7 @@ import './DataGrid.css';
 import { FilterForm } from "./plugins/filter/FilterForm";
 import { SelectablePagination } from "./plugins/pagination/SelectablePagination";
 import { IPagination } from "./plugins/pagination/types";
+import { DensityMode } from "./controls/types";
 import { buildFetchFailureStoreOptions } from "./util/buildFetchFailureHook";
 import { useFilterGroups, FilterCombiner, FilterEvent, IFilterGroupController } from "./base/useFilterGroups";
 import { IGridInlineEditProps } from "./base/useGridInlineEdit";
@@ -143,6 +144,9 @@ function GridX<ControlPropsType>(props: GridXProps<ControlPropsType>) {
 
     const ignoreSinglePage = props.pagination?.ignoreSinglePage;
 
+    const densityDefault: DensityMode = props.getPluginOptions?.()?.density?.default || 'standard';
+    const [density, setDensity] = useState<DensityMode>(densityDefault);
+
     const pluginOptions: DataGridPluginOptions = {
         ...props.DataGridControlProps, queryRef, columns: props.columns, getPluginOptions: props.getPluginOptions,
         pageSize: props.pageSize, quickSearch: props.quickSearch as any, topic, ignoreSinglePage
@@ -150,6 +154,8 @@ function GridX<ControlPropsType>(props: GridXProps<ControlPropsType>) {
     (pluginOptions as any).tableRef = tableRef;
     (pluginOptions as any).paginationOptions = props.paginationOptions;
     (pluginOptions as any).filterController = filterController;
+    (pluginOptions as any).density = density;
+    (pluginOptions as any).setDensity = setDensity;
 
     const Controls: (props: any) => JSX.Element = props.DataGridControls ||
         ((o: DataGridPluginOptions) => <><DropdownButton title="Filter" PrefixAdornment={<TbFilterShare />}>
@@ -177,7 +183,7 @@ function GridX<ControlPropsType>(props: GridXProps<ControlPropsType>) {
             </div>
         </div>
         {showTop && <Pagination {...pluginOptions} ref={paginationTopRef} />}
-        <div className="py-data-grid-table">
+        <div className={`py-data-grid-table py-density-${density}`}>
             <ApiDataTable {...props} stickyHeader={props.stickyHeader !== false} quickSearch={props.quickSearch as any} storeOptions={storeOptions} onDataChange={onDataChange} ref={queryRef} tableRef={tableRef} />
         </div>
         {showBottom && <Pagination {...pluginOptions} ref={paginationRef} />}

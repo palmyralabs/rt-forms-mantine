@@ -1,10 +1,11 @@
 import { DataGridPluginOptions } from "@palmyralabs/rt-forms";
 import { NewButton } from "./ActionButton";
 import { ColumnChooserButton } from "./ColumnChooserButton";
+import { DensityButton } from "./DensityButton";
 import { ExportDataButton } from "./ExportDataButton";
 import { FilterButton } from "./FilterButton";
 import { QuickSearch } from "./QuickSearch";
-import { IDataGridDefaultControlConfig } from "./types";
+import { DensityMode, IDataGridDefaultControlConfig } from "./types";
 
 const DataGridDefaultControls = (props: DataGridPluginOptions) => {
 
@@ -18,6 +19,10 @@ const DataGridDefaultControls = (props: DataGridPluginOptions) => {
     const filterCfg = pluginOptions.filter || {};
     const showFilter = filterCfg.visible !== false;
     const FilterLet: any = pluginOptions?.filterField;
+
+    const densityCfg = pluginOptions.density || {};
+    const showDensity = densityCfg.visible === true
+        && typeof (o as any).setDensity === 'function';
 
     return (<>
         {(o.quickSearch || pluginOptions.quickSearch?.visible) && (
@@ -48,6 +53,14 @@ const DataGridDefaultControls = (props: DataGridPluginOptions) => {
                 title={columnChooser.title}
                 ungroupedLabel={columnChooser.ungroupedLabel}
                 width={columnChooser.width} />
+        )}
+
+        {showDensity && (
+            <DensityButton
+                density={(o as any).density as DensityMode}
+                setDensity={(o as any).setDensity}
+                title={densityCfg.title}
+                disabled={densityCfg.disabled} />
         )}
 
         <NewButton
