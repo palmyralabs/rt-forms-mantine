@@ -1,12 +1,13 @@
 import { ActionIcon, Badge, Group as MGroup, Table } from '@mantine/core';
 import { BaseTableOptions, IReactTanstackTable, useBaseGridManager } from '@palmyralabs/rt-forms';
 import { flexRender, useReactTable, } from '@tanstack/react-table';
-import { Fragment, RefObject, useEffect, useRef, useState } from 'react';
+import { Fragment, RefObject, useEffect, useMemo, useRef, useState } from 'react';
 import { FiChevronDown, FiChevronRight } from 'react-icons/fi';
 import './BaseTable.css';
 import ColumnHeader from './ColumnHeader';
 import LoadingChild from './LoadingChild';
 import { getByPath } from './useGridInlineEdit';
+import { getGridStore, GridPersistenceMode } from './gridPersistence';
 
 type AggSpecB = 'sum' | 'avg' | 'count' | 'min' | 'max' | ((rows: any[], attribute: string) => any);
 type BaseTableExtra = {
@@ -18,6 +19,7 @@ type BaseTableExtra = {
   idProperty?: string;
   stickyHeader?: boolean;
   maxHeight?: number | string;
+  columnWidthPersist?: { key: string; mode: GridPersistenceMode };
 };
 
 const orderByPin = (cells: any[]): any[] => {
@@ -85,6 +87,22 @@ export default function BaseTable(props: BaseTableOptions & BaseTableExtra) {
   const tableOptions: any = props.tableOptions || {};
   const resizeEnabled = !!tableOptions.enableColumnResizing;
 
+  const widthPersist = resizeEnabled ? props.columnWidthPersist : undefined;
+  const widthStore = useMemo(
+    () => (widthPersist ? getGridStore(widthPersist.mode) : null),
+    [widthPersist?.mode]
+  );
+  const widthStoreKey = widthPersist ? widthPersist.key + '::cols' : '';
+  const [columnSizing, setColumnSizing] = useState<Record<string, number>>(() => {
+    if (!widthPersist || !widthStore) return {};
+    const saved = widthStore.read(widthStoreKey);
+    return (saved && saved.columnSizing) || {};
+  });
+  useEffect(() => {
+    if (!widthPersist || !widthStore) return;
+    widthStore.write(widthStoreKey, Object.keys(columnSizing).length ? { columnSizing } : {});
+  }, [columnSizing, widthStoreKey]);
+
   const parsePx = (w: any): number | undefined => {
     if (typeof w === 'number') return w;
     if (typeof w === 'string') {
@@ -125,6 +143,10 @@ export default function BaseTable(props: BaseTableOptions & BaseTableExtra) {
   };
   if (resizeEnabled && !mergedOptions.columnResizeMode) {
     mergedOptions.columnResizeMode = 'onChange';
+  }
+  if (resizeEnabled) {
+    mergedOptions.state = { ...(mergedOptions.state || {}), columnSizing };
+    mergedOptions.onColumnSizingChange = setColumnSizing;
   }
   if (colPinEnabled || rowPinEnabled) {
     mergedOptions.state = {

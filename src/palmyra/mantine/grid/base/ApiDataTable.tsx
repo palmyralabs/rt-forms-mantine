@@ -7,8 +7,8 @@ import {
   StoreFactoryContext,
   useServerQuery
 } from "@palmyralabs/rt-forms";
-import { RefObject, useContext, useEffect, useImperativeHandle, useMemo, useRef } from 'react';
-import { Anchor, Group, Loader, LoadingOverlay, Stack, Text } from '@mantine/core';
+import { RefObject, useContext, useEffect, useImperativeHandle, useMemo, useRef, useState } from 'react';
+import { Anchor, Button, Center, Group, Loader, LoadingOverlay, Stack, Text } from '@mantine/core';
 import BaseTable from './BaseTable';
 import { useLSQueryOptions } from './useLSQueryOptions';
 import { resolveGridPersistence } from './gridPersistence';
@@ -169,8 +169,27 @@ function ApiDataTable(props: ApiDataTableOptions & SelectionProps & IGridInlineE
   }
   const data = (Array.isArray(rawData) || rawData == null) ? rawData : [];
 
+  const pagMode: string = (props as any).paginationOptions?.mode || 'pages';
+  const accumulate = pagMode === 'loadMore';
+  const [acc, setAcc] = useState<any[]>([]);
+  const lastPageRef = useRef<number>(-1);
+  useEffect(() => {
+    if (!accumulate || data == null) return;
+    const pageNo = serverQuery.getPageNo?.() ?? 0;
+    setAcc((prev) => {
+      if (pageNo > lastPageRef.current) {
+        lastPageRef.current = pageNo;
+        return pageNo <= 0 ? [...data] : [...prev, ...data];
+      }
+      lastPageRef.current = pageNo;
+      if (pageNo <= 0) return [...data];
+      return prev;
+    });
+  }, [data, accumulate]);
+  const baseData = accumulate ? acc : data;
+
   const dataRef = useRef<any[]>([]);
-  dataRef.current = Array.isArray(data) ? data : [];
+  dataRef.current = Array.isArray(baseData) ? baseData : [];
 
   const idProperty = props.idProperty || 'id';
   const storeFactory: any = useContext(StoreFactoryContext);
@@ -315,10 +334,15 @@ function ApiDataTable(props: ApiDataTableOptions & SelectionProps & IGridInlineE
 
   const setSortColumns = currentRef.current?.setSortColumns || serverQuery.setSortColumns;
 
-  const treeData = useMemo(() => expansion.decorateData(data), [data, expansion.childrenState]);
+  const treeData = useMemo(() => expansion.decorateData(baseData), [baseData, expansion.childrenState]);
 
   const banner = selection.banner;
   const overlayVisible = props.loadingOverlay !== false && !!serverQuery.isLoading;
+
+  const lmPageNo = accumulate ? (serverQuery.getPageNo?.() ?? 0) : 0;
+  const lmTotalPages = accumulate ? (serverQuery.getTotalPages?.() ?? 0) : 0;
+  const hasMore = accumulate && lmTotalPages > 0 && (lmPageNo + 1 < lmTotalPages);
+  const triggerNext = () => { currentRef.current?.nextPage?.(); };
 
   const loaderContent = props.loader || (
     <Stack align="center" gap={10} className="py-grid-loader">
@@ -357,7 +381,23 @@ function ApiDataTable(props: ApiDataTableOptions & SelectionProps & IGridInlineE
         aggregations={props.aggregations}
         columnPinning={props.columnPinning} rowPinning={props.rowPinning} idProperty={idProperty}
         stickyHeader={props.stickyHeader} maxHeight={props.maxHeight}
+        columnWidthPersist={persist.enabled ? { key: persist.key, mode: persist.mode } : undefined}
       />
+      {accumulate && (
+        <Center className="py-grid-loadmore">
+          {serverQuery.isLoading && <Loader size="sm" type="dots" />}
+          {!serverQuery.isLoading && hasMore && (
+            <Button variant="light" size="xs" radius="xl" onClick={triggerNext}>
+              {(props as any).paginationOptions?.loadMoreLabel || 'Load more'}
+            </Button>
+          )}
+          {!hasMore && !serverQuery.isLoading && (dataRef.current?.length || 0) > 0 && (
+            <Text size="xs" c="dimmed">
+              {(props as any).paginationOptions?.endLabel || 'No more records'}
+            </Text>
+          )}
+        </Center>
+      )}
     </div>
   )
 }

@@ -39,6 +39,8 @@ const ColumnHeader = ({ header, children, sortMode, onSortChange, resizeEnabled,
             onMouseDown={header.getResizeHandler()}
             onTouchStart={header.getResizeHandler()}
             onClick={(e) => e.stopPropagation()}
+            onDoubleClick={(e) => { e.stopPropagation(); header.column.resetSize(); }}
+            title="Double-click to reset width"
         />
     ) : null;
 

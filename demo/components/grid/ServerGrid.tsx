@@ -55,21 +55,21 @@ function MyPagination(o: DataGridPluginOptions & { ref?: RefObject<{ refresh: ()
 const columns: ColumnDefinition[] = [
     {
         attribute: 'displayName', label: 'name', type: 'string', sortable: true,
-        width: '220px', quickSearch: true, searchable: true,
+        width: '220px', quickSearch: true, searchable: true, enableResizing: true,
     },
     {
         attribute: 'loginName', label: 'loginName', type: 'string', searchable: true,
-        sortable: true, width: '220px', quickSearch: true,
+        sortable: true, width: '220px', quickSearch: true, enableResizing: true,
     },
-    { attribute: 'phoneNumber', label: 'Phone Number', type: 'string', searchable: true, sortable: true, width: '200px' },
-    { attribute: 'email', label: 'Email', type: 'string', width: '240px' },
+    { attribute: 'phoneNumber', label: 'Phone Number', type: 'string', searchable: true, sortable: true, width: '200px', enableResizing: true },
+    { attribute: 'email', label: 'Email', type: 'string', width: '240px', enableResizing: true },
     {
         attribute: 'dob', label: 'Date of Birth', type: 'date', searchable: true,
-        sortable: true, width: '200px', serverPattern: 'YYYY-MM-DD', displayPattern: 'DD-MM-YYYY',
+        sortable: true, width: '200px', serverPattern: 'YYYY-MM-DD', displayPattern: 'DD-MM-YYYY', enableResizing: true,
     },
     {
         attribute: 'userType.userType', label: 'User Type', type: 'serverlookup', searchable: true,
-        sortable: true, width: '200px',
+        sortable: true, width: '200px', enableResizing: true,
         queryOptions: { endPoint: 'api/palmyra/masterdata/userType', labelAttribute: 'userType' },
         lookupOptions: { idAttribute: 'id', labelAttribute: 'userType' }
     }
@@ -255,6 +255,8 @@ const ServerGrid = () => {
                     </Stack>}
             </Paper>
             <GridX key={baseUrl + '|' + endPoint + '|' + resetKey} columns={columns} endPoint={endPoint} lsKey="uniqueKey"
+                tableOptions={{ enableColumnResizing: true }}
+                // persist={{ mode: 'localStorage' }}
                 filter={gridFilter}
                 filterControllerRef={filterCtrlRef}
                 onFilterEvent={(e) => {

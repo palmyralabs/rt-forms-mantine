@@ -230,6 +230,12 @@ const ColumnChooserButton = (props: ColumnChooserButtonProps) => {
                     <button type="button" className="py-cc-reset" onClick={() => setAll(true)}>
                         Show all
                     </button>
+                    {props.tableRef?.current?.options?.enableColumnResizing && (
+                        <button type="button" className="py-cc-reset"
+                            onClick={() => props.tableRef?.current?.resetColumnSizing?.()}>
+                            Reset widths
+                        </button>
+                    )}
                 </div>
             </div>
         </DropdownButton>

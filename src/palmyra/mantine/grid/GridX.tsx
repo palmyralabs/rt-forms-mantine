@@ -44,6 +44,9 @@ type GridXExtraProps =
         loadingText?: string,
         paginationOptions?: {
             variant?: 'default' | 'secondary',
+            mode?: 'pages' | 'loadMore',
+            loadMoreLabel?: string,
+            endLabel?: string,
             compact?: boolean,
             responsive?: boolean,
             pageSizePosition?: 'left' | 'right',
@@ -74,7 +77,9 @@ type GridXExtraProps =
         rowPinning?: { top?: string[], bottom?: string[] },
         stickyHeader?: boolean,
         maxHeight?: number | string,
-        quickSearch?: string | boolean
+        quickSearch?: string | boolean,
+        tableOptions?: any,
+        persist?: { mode?: 'localStorage' | 'sessionStorage' | 'urlParams' | 'none', key?: string }
     }
     & IGridInlineEditProps
     & IGridExpansionProps;
@@ -168,9 +173,11 @@ function GridX<ControlPropsType>(props: GridXProps<ControlPropsType>) {
         [props.onFetchFailure, (props as any).storeOptions]
     );
 
+    const pagMode = props.paginationOptions?.mode || 'pages';
+    const accumulateMode = pagMode === 'loadMore';
     const paginationPosition = props.paginationPosition || 'bottom';
-    const showTop = paginationPosition === 'top' || paginationPosition === 'both';
-    const showBottom = paginationPosition === 'bottom' || paginationPosition === 'both';
+    const showTop = !accumulateMode && (paginationPosition === 'top' || paginationPosition === 'both');
+    const showBottom = !accumulateMode && (paginationPosition === 'bottom' || paginationPosition === 'both');
 
     return <>
         <div className='py-datagrid-header'>

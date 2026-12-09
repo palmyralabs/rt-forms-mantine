@@ -11,6 +11,11 @@
     border: 1px solid;
 }
 
+.py-grid-loadmore {
+    padding: 12px 0;
+    gap: 8px;
+}
+
 .py-density-compact {
     --py-grid-density-py: 3px;
     --py-grid-density-px: 6px;
